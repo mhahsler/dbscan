@@ -83,7 +83,7 @@
 #' undefined (`Inf`) for the first point in the ordering and is otherwise
 #' drawn at the top of the plot.
 #' @param type plot type passed on to `plot()`. The default `"h"` draws
-#' vertical bars.
+#' vertical bars. You can increase `lwd` to increase the width of the bars.
 #' @param ...  for `plot()` graphical parameters are passed on to
 #'   [graphics::plot.default()].
 #'   or arguments for other methods.
@@ -122,6 +122,7 @@
 #'
 #' ### plot produces a reachability plot.
 #' plot(res)
+#' plot(res, lwd = 20, lend = 1)
 #'
 #' ### Manually extract reachability components from OPTICS
 #' reach <- as.reachability(res)

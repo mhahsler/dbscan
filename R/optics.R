@@ -206,6 +206,8 @@
 #' res
 #'
 #' plot(res)  ## black is noise
+#' plot(res, lwd = 2, lend = 0)
+#'
 #' hullplot(x, res, asp = 1)
 #'
 #' ### re-cut at a higher eps threshold
@@ -218,7 +220,7 @@
 #' res <- extractXi(res, xi = 0.01)
 #' res
 #'
-#' plot(res)
+#' plot(res, lwd =2)
 #' hullplot(x, res, asp = 1)
 #'
 #' # Xi cluster structure

@@ -265,6 +265,7 @@ Clustering in Spatial Databases: The Algorithm GDBSCAN and Its Applications.
 }
 \seealso{
 Other clustering functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},

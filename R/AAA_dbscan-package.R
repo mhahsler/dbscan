@@ -11,7 +11,7 @@
 #' @import Rcpp
 #' @importFrom graphics plot points lines text abline polygon par segments matplot
 #' @importFrom grDevices palette chull adjustcolor
-#' @importFrom stats dist hclust dendrapply as.dendrogram is.leaf prcomp
+#' @importFrom stats dist as.dist hclust dendrapply as.dendrogram is.leaf prcomp
 #' @importFrom utils tail
 #'
 #' @useDynLib dbscan, .registration=TRUE

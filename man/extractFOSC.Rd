@@ -219,6 +219,7 @@ Discovery} 27(3): 344-371.
 \code{\link[=hclust]{hclust()}}, \code{\link[=hdbscan]{hdbscan()}}, \code{\link[stats:cutree]{stats::cutree()}}
 
 Other clustering functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
@@ -227,9 +228,10 @@ Other clustering functions:
 \code{\link[=sNNclust]{sNNclust()}}
 
 Other HDBSCAN functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=glosh]{glosh()}},
 \code{\link[=hdbscan]{hdbscan()}},
-\code{\link[=mst_dist]{mst_dist()}}
+\code{\link[=mst_hclust]{mst_hclust()}}
 }
 \author{
 Matt Piekenbrock

@@ -5,8 +5,6 @@
 \alias{HDBSCAN}
 \alias{print.hdbscan}
 \alias{plot.hdbscan}
-\alias{coredist}
-\alias{mrdist}
 \alias{predict.hdbscan}
 \title{Hierarchical DBSCAN (HDBSCAN)}
 \usage{
@@ -35,19 +33,13 @@ hdbscan(
   ...
 )
 
-coredist(x, minPts, ...)
-
-mrdist(x, minPts, coredist = NULL)
-
 \method{predict}{hdbscan}(object, newdata, data, ...)
 }
 \arguments{
 \item{x}{a data matrix (Euclidean distances are used) or a \link{dist} object
 calculated with an arbitrary distance metric.}
 
-\item{minPts}{integer; Main parameter to control density estimate smoothing.
-For \code{mrdist()} (and
-\code{\link[=mst_mrdist]{mst_mrdist()}}) it can be omitted if \code{coredist} is specified.}
+\item{minPts}{integer; Main parameter to control density estimate smoothing.}
 
 \item{min_cluster_size}{integer; The minimum clusters size used for stability
 calculation. HDBSCAN* uses \code{min_cluster_size=minPts}, but
@@ -55,7 +47,7 @@ it can be decoupled for better results. See Details Section.}
 
 \item{cluster_selection_epsilon}{double; a distance threshold below which
 no clusters should be selected (see Malzer & Baum 2020). The threshold is
-specified in mutual reachability distance (see \code{mrdist()}). The default of
+specified in mutual reachability distance (see \code{\link[=mrdist]{mrdist()}}). The default of
 0.0 means this feature is not used.}
 
 \item{gen_hdbscan_tree}{logical; should the robust single linkage tree be
@@ -98,8 +90,6 @@ points and \code{"lambda"} shows its inverse, \eqn{\lambda = 1/\epsilon}.}
 \item{colorbar}{logical; show a color bar (legend) that maps the colors of
 the \code{gradient} to the number of points in a cluster?}
 
-\item{coredist}{numeric vector with precomputed core distances (optional).}
-
 \item{object}{clustering object.}
 
 \item{newdata}{new data points for which the cluster membership should be
@@ -118,7 +108,7 @@ noise points.}
 \item{membership_prob }{The probability or individual stability of a
 point within its clusters. Between 0 and 1.}
 \item{outlier_scores }{The GLOSH outlier score of each point. }
-\item{coredist }{ The core distance of each data point (see \code{coredist()}).}
+\item{coredist }{ The core distance of each data point (see \code{\link[=coredist]{coredist()}}).}
 \item{hc }{An \link{hclust} object of the HDBSCAN hierarchy (the single-linkage
 hierarchy of the minimum spanning tree of the mutual reachability
 distances before condensing). It also stores the used \code{minPts} value
@@ -127,10 +117,6 @@ and can be used as input for \code{\link[=extractFOSC]{extractFOSC()}}.}
 \code{gen_hdbscan_tree = TRUE}.}
 \item{simplified_tree }{ A \link{dendrogram} of the simplified hierarchy.
 Only present if \code{gen_simplified_tree = TRUE}.}
-
-\code{coredist()} returns a vector with the core distance for each data point.
-
-\code{mrdist()} returns a \link{dist} object containing pairwise mutual reachability distances.
 }
 \description{
 Fast C++ implementation of the HDBSCAN (Hierarchical DBSCAN) and its related
@@ -164,28 +150,16 @@ The individual steps are described in the following.
 
 \subsection{Core and mutual reachability distances}{
 
-These can be calculated using the following two exposed functions:
-\itemize{
-\item \code{coredist()}: The core distance is defined for each point as
-the distance to the (\code{minPts - 1})-th nearest neighbor.
-It produces a density estimate where larger values for \code{minPts} lead to
-larger and smoother estimates. The core distance is
-For matrix data, a fast k-d tree based on Euclidean distance is used.
-Additional parameters to \code{coredist()} are passed on to \code{kNNdist()}. A
-core distance vector is returned.
-\item \code{mrdist()}: The mutual reachability distance is defined between two points as
-\code{mrd(a, b) = max(coredist(a), coredist(b), dist(a, b))}.
-It has the effect of increasing distances in low density areas, separating
-clusters better.
-}
-
-To use non-Euclidean distances, the call \code{hdbscan()}, \code{coredist()},
-or \code{mrdist()} with a precomputed distance matrix.
+HDBSCAN* replaces the distance between two points with their mutual
+reachability distance, which increases distances in low density areas and
+separates clusters better. The core distance and mutual reachability
+distance can be calculated with \code{\link[=coredist]{coredist()}} and \code{\link[=mrdist]{mrdist()}}. To use
+non-Euclidean distances, call \code{hdbscan()} with a precomputed distance matrix.
 }
 
 \subsection{Minimum spanning tree construction}{
 
-\code{\link[=mst_dist]{mst_dist()}} constructs a MST from a data from the mutual
+\code{\link[=mst_hclust]{mst_hclust()}} constructs a MST from a data from the mutual
 reachability distance matrix. Since distance matrices
 are of size \eqn{O(n^2)} and thus can become very large,
 \code{\link[=mst_mrdist]{mst_mrdist()}} is also provides which directly constructs the MST from
@@ -317,7 +291,7 @@ hullplot(epsilon_data, hdbe, main = "HDBSCAN(e)")
 
 ## Manually perform the steps of HDBSCAN
 d <- mrdist(epsilon_data, minPts = 3)
-mst_hc <- mst_dist(d)
+mst_hc <- mst_hclust(d)
 cl <- extractFOSC(mst_hc)
 hullplot(epsilon_data, cl$cluster, main = "HDBSCAN")
 }
@@ -341,11 +315,13 @@ and Integration for Intelligent Systems (MFI), pp. 223-228.
 }
 \seealso{
 Other HDBSCAN functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=glosh]{glosh()}},
-\code{\link[=mst_dist]{mst_dist()}}
+\code{\link[=mst_hclust]{mst_hclust()}}
 
 Other clustering functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=jpclust]{jpclust()}},

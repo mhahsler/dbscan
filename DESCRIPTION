@@ -67,6 +67,7 @@ Collate:
     'broom-dbscan-tidiers.R'
     'clusterable_data.R'
     'comps.R'
+    'coredist.R'
     'dbcv.R'
     'dbscan.R'
     'dendrogram.R'

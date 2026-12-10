@@ -4,7 +4,7 @@ test_that("mst_dist", {
   rownames(x) <- paste0("p", 1:60)
   d <- dist(x)
 
-  hc <- mst_dist(d)
+  hc <- mst_hclust(d)
   ref <- hclust(d, method = "single")
 
   expect_s3_class(hc, "hclust")
@@ -37,12 +37,11 @@ test_that("mst_dist", {
   expect_true(all(mg[mg > 0] < row(mg)[mg > 0]))
 
   # smallest case and invalid input
-  expect_setequal(mst_dist(dist(c(0, 3)))$merge, c(-1L, -2L))
-  expect_error(mst_dist(dist(1)))
-  expect_error(mst_dist(as.matrix(d)))
+  expect_setequal(mst_hclust(dist(c(0, 3)))$merge, c(-1L, -2L))
+  expect_error(mst_hclust(dist(1)))
   d_na <- d
   d_na[3] <- NA
-  expect_error(mst_dist(d_na), "finite")
+  expect_error(mst_hclust(d_na), "finite")
 })
 
 test_that("mrdist keeps labels", {
@@ -53,7 +52,7 @@ test_that("mrdist keeps labels", {
   expect_equal(attr(mrdist(x, minPts = 3), "Labels"), rownames(x))
   expect_equal(attr(mrdist(dist(x), minPts = 3), "Labels"), rownames(x))
   expect_equal(labels(mrdist(x, minPts = 3)), rownames(x))
-  expect_equal(mst_dist(mrdist(x, minPts = 3))$labels, rownames(x))
+  expect_equal(mst_hclust(mrdist(x, minPts = 3))$labels, rownames(x))
 
   # no labels stay NULL
   expect_null(attr(mrdist(unname(x), minPts = 3), "Labels"))
@@ -63,7 +62,7 @@ test_that("extractFOSC cluster_selection_epsilon", {
   data("moons")
   for (eps in c(0, 0.2, 1)) {
     h <- hdbscan(moons, minPts = 5, cluster_selection_epsilon = eps)
-    cl <- extractFOSC(mrdist(moons, 5) |> mst_dist(), minPts = 5,
+    cl <- extractFOSC(mrdist(moons, 5) |> mst_hclust(), minPts = 5,
                       cluster_selection_epsilon = eps)$cluster
     # same partition (cluster ids may differ)
     expect_equal(as.integer(factor(h$cluster)) , as.integer(factor(cl)))
@@ -118,7 +117,7 @@ test_that("mst_mrdist", {
   rownames(x) <- paste0("p", 1:50)
 
   hc <- mst_mrdist(x, minPts = 4)
-  ref <- mst_dist(mrdist(x, minPts = 4))
+  ref <- mst_hclust(mrdist(x, minPts = 4))
   expect_s3_class(hc, "hclust")
   expect_equal(hc$merge, ref$merge)
   expect_equal(hc$height, ref$height)
@@ -198,4 +197,42 @@ test_that("dist_subset works", {
   idx <- c(2L, 5L, 11L, 30L)
   expect_equal(as.vector(dbscan:::dist_subset(d, idx)),
                as.vector(as.dist(as.matrix(d)[idx, idx])))
+})
+
+test_that("mst_hclust works on distance matrices", {
+  set.seed(1234)
+  x <- matrix(rnorm(40), ncol = 2, dimnames = list(letters[1:20], NULL))
+  d <- dist(x)
+
+  # symmetric matrix = dist object
+  expect_equal(mst_hclust(as.matrix(d))$merge, mst_hclust(d)$merge)
+  expect_equal(mst_hclust(as.matrix(d))$height, mst_hclust(d)$height)
+  expect_equal(mst_hclust(as.matrix(d))$labels, letters[1:20])
+
+  # asymmetric reachability distances are symmetrized to mutual reachability
+  rd <- reachdist(x, minPts = 4)
+  expect_false(isSymmetric(rd))
+  hc <- mst_hclust(rd)
+  ref <- mst_hclust(mrdist(x, minPts = 4))
+  expect_equal(hc$merge, ref$merge)
+  expect_equal(hc$height, ref$height)
+  expect_equal(hc$dist.method, "symmetrized (max)")
+
+  # invalid matrices
+  m <- as.matrix(d)
+  expect_error(mst_hclust(m[1:5, ]), "square")
+  m_diag <- m
+  m_diag[2, 2] <- 1
+  expect_error(mst_hclust(m_diag), "diagonal")
+  m_na <- m
+  m_na[2, 3] <- NA
+  expect_error(mst_hclust(m_na), "finite")
+  expect_error(mst_hclust(matrix(0, 1, 1)), "at least 2")
+  expect_error(mst_hclust(matrix("a", 2, 2)), "numeric")
+})
+
+test_that("mst_dist is deprecated", {
+  d <- dist(cbind(c(0, 1, 3, 7)))
+  expect_warning(hc <- mst_dist(d), "deprecated")
+  expect_equal(hc$merge, mst_hclust(d)$merge)
 })

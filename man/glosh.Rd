@@ -93,9 +93,10 @@ Other Outlier Detection Functions:
 \code{\link[=pointdensity]{pointdensity()}}
 
 Other HDBSCAN functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
-\code{\link[=mst_dist]{mst_dist()}}
+\code{\link[=mst_hclust]{mst_hclust()}}
 }
 \author{
 Matt Piekenbrock

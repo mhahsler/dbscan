@@ -8,6 +8,11 @@
   into the HDBSCAN(e) example of `hdbscan()`.
 * Added `reachdist()` to calculate the matrix of pairwise OPTICS reachability
   distances.
+* `mst_dist()` was renamed to `mst_hclust()` since it returns the
+  single-linkage hierarchy of the MST as an `hclust` object. `mst_dist()` still
+  works but is deprecated.
+* `mst_hclust()` now also accepts a square distance matrix, including an
+  asymmetric one like the result of `reachdist()`. 
 
 ## Changes
 * __HDBSCAN__
@@ -25,10 +30,10 @@
 ## Bug fixes
 * Fixed integer overflow when indexing long `dist` objects (more than 46,340
   objects) reported by nicoleannarogowski. 
-  `hdbscan()` and `mst_dist()` on a `dist` object, `dbcv()`, and
+  `hdbscan()` and `mst_hclust()` on a `dist` object, `dbcv()`, and
   `GLOSH()` could silently return wrong results or crash with a segmentation
   fault because the position in the lower-triangle distance vector was computed
-  in 32-bit integers. `mst_dist()` now also checks that the length of the `dist`
+  in 32-bit integers. `mst_hclust()` now also checks that the length of the `dist`
   object matches its size.
 
 

@@ -44,6 +44,7 @@ nobs(res)
 }
 \seealso{
 Other clustering functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},

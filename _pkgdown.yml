@@ -20,7 +20,11 @@ reference:
   contents:
   - hdbscan
   - extractFOSC
-  - mst_dist
+  - mst_hclust
+- subtitle: Core and Reachability Distances
+  desc: Core, reachability, and mutual reachability distances used by OPTICS and HDBSCAN.
+  contents:
+  - coredist
 - subtitle: Shared Nearest Neighbor Clustering
   desc: Clustering based on shared nearest neighbor graphs.
   contents:

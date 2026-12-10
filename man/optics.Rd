@@ -108,6 +108,12 @@ computational complexity for large data sets. The default \code{eps = Inf} does
 not limit the neighborhood size and gives the complete reachability
 structure.
 
+OPTICS calculates reachability distances on the fly and does not need a
+distance matrix. The matrix of all pairwise reachability distances
+\code{rd(p, o) = max(coredist(p), d(p, o))} can be calculated with \code{\link[=reachdist]{reachdist()}}
+(see also \code{\link[=coredist]{coredist()}}), e.g., to inspect or teach the algorithm on
+small data sets.
+
 OPTICS linearly orders the data points such that points which are spatially
 closest become neighbors in the ordering. The closest analog to this
 ordering is dendrogram in single-link hierarchical clustering. The algorithm
@@ -260,9 +266,10 @@ Extracted from OPTICS Plots. In \emph{Lernen, Wissen, Daten, Analysen (LWDA 2018
 pp. 318-329.
 }
 \seealso{
-\link{reachability}, \code{\link[=reachdist]{reachdist()}}, \code{\link[=dbscan]{dbscan()}}, \code{\link[=hdbscan]{hdbscan()}}, \code{\link[=mrdist]{mrdist()}}.
+\link{reachability}, \code{\link[=coredist]{coredist()}}, \code{\link[=reachdist]{reachdist()}}, \code{\link[=dbscan]{dbscan()}}, \code{\link[=hdbscan]{hdbscan()}}, \code{\link[=mrdist]{mrdist()}}.
 
 Other clustering functions:
+\code{\link[=coredist]{coredist()}},
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},

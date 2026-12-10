@@ -36,6 +36,12 @@
 #' not limit the neighborhood size and gives the complete reachability
 #' structure.
 #'
+#' OPTICS calculates reachability distances on the fly and does not need a
+#' distance matrix. The matrix of all pairwise reachability distances
+#' `rd(p, o) = max(coredist(p), d(p, o))` can be calculated with [reachdist()]
+#' (see also [coredist()]), e.g., to inspect or teach the algorithm on
+#' small data sets.
+#'
 #' OPTICS linearly orders the data points such that points which are spatially
 #' closest become neighbors in the ordering. The closest analog to this
 #' ordering is dendrogram in single-link hierarchical clustering. The algorithm
@@ -161,7 +167,7 @@
 #' found in the OPTICS ordering. }
 #'
 #' @author Michael Hahsler and Matthew Piekenbrock
-#' @seealso [reachability], [reachdist()], [dbscan()], [hdbscan()], [mrdist()].
+#' @seealso [reachability], [coredist()], [reachdist()], [dbscan()], [hdbscan()], [mrdist()].
 #'
 #' @references Mihael Ankerst, Markus M. Breunig, Hans-Peter Kriegel, Joerg
 #' Sander (1999). OPTICS: Ordering Points To Identify the Clustering Structure.

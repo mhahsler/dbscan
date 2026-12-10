@@ -72,6 +72,7 @@ export(kNNdistplot)
 export(lof)
 export(mrdist)
 export(mst_dist)
+export(mst_hclust)
 export(mst_mrdist)
 export(ncluster)
 export(nnoise)
@@ -105,6 +106,7 @@ importFrom(graphics,
 )
 importFrom(stats,
   as.dendrogram,
+  as.dist,
   dendrapply,
   dist,
   hclust,

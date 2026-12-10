@@ -48,29 +48,15 @@
 #'
 #' ## Core and mutual reachability distances
 #'
-#' These can be calculated using the following two exposed functions:
-#'
-#' * `coredist()`: The core distance is defined for each point as
-#' the distance to the (`minPts - 1`)-th nearest neighbor.
-#' It produces a density estimate where larger values for `minPts` lead to
-#' larger and smoother estimates. The core distance is
-#  calculated using [`kNNdist()`] with `k = minPts -1`.
-#' For matrix data, a fast k-d tree based on Euclidean distance is used.
-#' Additional parameters to `coredist()` are passed on to `kNNdist()`. A
-#' core distance vector is returned.
-#'
-#' * `mrdist()`: The mutual reachability distance is defined between two points as
-#' `mrd(a, b) = max(coredist(a), coredist(b), dist(a, b))`.
-#' It has the effect of increasing distances in low density areas, separating
-#' clusters better.
-#'
-#' To use non-Euclidean distances, the call `hdbscan()`, `coredist()`,
-#' or `mrdist()` with a precomputed distance matrix.
-#'
+#' HDBSCAN* replaces the distance between two points with their mutual
+#' reachability distance, which increases distances in low density areas and
+#' separates clusters better. The core distance and mutual reachability
+#' distance can be calculated with [coredist()] and [mrdist()]. To use
+#' non-Euclidean distances, call `hdbscan()` with a precomputed distance matrix.
 #'
 #' ## Minimum spanning tree construction
 #'
-#' [`mst_dist()`] constructs a MST from a data from the mutual
+#' [`mst_hclust()`] constructs a MST from a data from the mutual
 #' reachability distance matrix. Since distance matrices
 #' are of size \eqn{O(n^2)} and thus can become very large,
 #' [`mst_mrdist()`] is also provides which directly constructs the MST from
@@ -167,14 +153,12 @@
 #' @param x a data matrix (Euclidean distances are used) or a [dist] object
 #' calculated with an arbitrary distance metric.
 #' @param minPts integer; Main parameter to control density estimate smoothing.
-#'   For `mrdist()` (and
-#'   [mst_mrdist()]) it can be omitted if `coredist` is specified.
 #' @param min_cluster_size integer; The minimum clusters size used for stability
 #'   calculation. HDBSCAN* uses `min_cluster_size=minPts`, but
 #'   it can be decoupled for better results. See Details Section.
 #' @param cluster_selection_epsilon double; a distance threshold below which
 #'  no clusters should be selected (see Malzer & Baum 2020). The threshold is
-#'  specified in mutual reachability distance (see `mrdist()`). The default of
+#'  specified in mutual reachability distance (see [mrdist()]). The default of
 #'  0.0 means this feature is not used.
 #' @param gen_hdbscan_tree logical; should the robust single linkage tree be
 #' explicitly computed (see cluster tree in Chaudhuri et al, 2010).
@@ -196,7 +180,6 @@
 #'    represents all points in the data set.
 #' @param show_flat logical; whether to draw boxes indicating the most stable
 #' clusters.
-#' @param coredist numeric vector with precomputed core distances (optional).
 #'
 #' @return `hdbscan()` returns object of class `hdbscan` with the following components:
 #' \item{cluster }{A integer vector with cluster assignments. Zero indicates
@@ -208,7 +191,7 @@
 #' \item{membership_prob }{The probability or individual stability of a
 #' point within its clusters. Between 0 and 1.}
 #' \item{outlier_scores }{The GLOSH outlier score of each point. }
-#' \item{coredist }{ The core distance of each data point (see `coredist()`).}
+#' \item{coredist }{ The core distance of each data point (see [coredist()]).}
 #' \item{hc }{An [hclust] object of the HDBSCAN hierarchy (the single-linkage
 #' hierarchy of the minimum spanning tree of the mutual reachability
 #' distances before condensing). It also stores the used `minPts` value
@@ -217,10 +200,6 @@
 #' `gen_hdbscan_tree = TRUE`.}
 #' \item{simplified_tree }{ A [dendrogram] of the simplified hierarchy.
 #' Only present if `gen_simplified_tree = TRUE`.}
-#'
-#' `coredist()` returns a vector with the core distance for each data point.
-#'
-#' `mrdist()` returns a [dist] object containing pairwise mutual reachability distances.
 #'
 #' @author Matt Piekenbrock
 #' @author Claudia Malzer (added cluster_selection_epsilon)
@@ -278,7 +257,7 @@
 #'
 #' ## Manually perform the steps of HDBSCAN
 #' d <- mrdist(epsilon_data, minPts = 3)
-#' mst_hc <- mst_dist(d)
+#' mst_hc <- mst_hclust(d)
 #' cl <- extractFOSC(mst_hc)
 #' hullplot(epsilon_data, cl$cluster, main = "HDBSCAN")
 #' @export
@@ -306,7 +285,7 @@ hdbscan <- function(x,
     cat("Constructing the minimum spanning tree...\n")
   }
   if (inherits(x, "dist")) {
-    hc <- mst_dist(mrdist(x, minPts, coredist = coredist))
+    hc <- mst_hclust(mrdist(x, minPts, coredist = coredist))
   } else {
     ## data matrix: no n x n distance matrix is needed
     hc <- mst_mrdist(x, minPts, coredist = coredist)
@@ -666,42 +645,4 @@ plot.hdbscan <-
   graphics::axis(4, las = 1)
   graphics::box()
   graphics::mtext(label, side = 4, line = 2.5)
-}
-
-#' @rdname hdbscan
-#' @export
-coredist <- function(x, minPts, ...)
-  kNNdist(x, k = minPts - 1, ...)
-
-#' @rdname hdbscan
-#' @export
-mrdist <- function(x, minPts, coredist = NULL) {
-  if (is.null(coredist)) {
-    if (missing(minPts))
-      stop("minPts is required if coredist is not specified.")
-    minPts <- .validate_integer_scalar(minPts, "minPts", min = 2)
-  }
-
-  if (inherits(x, "dist")) {
-    .check_dist(x)
-    x_dist <- x
-  } else {
-    x_dist <- dist(x,
-                   method = "euclidean",
-                   diag = FALSE,
-                   upper = FALSE)
-  }
-
-  coredist <- coredist %||% coredist(x, minPts)
-
-  # mr_dist <- as.vector(pmax(as.dist(outer(coredist, coredist, pmax)), x_dist))
-  # much faster in C++
-  mr_dist <- mrd(x_dist, coredist)
-  class(mr_dist) <- "dist"
-  attr(mr_dist, "Size") <- attr(x_dist, "Size")
-  attr(mr_dist, "Labels") <- attr(x_dist, "Labels")
-  attr(mr_dist, "Diag") <- FALSE
-  attr(mr_dist, "Upper") <- FALSE
-  attr(mr_dist, "method") <- paste0("mutual reachability (", attr(x_dist, "method"), ")")
-  mr_dist
 }

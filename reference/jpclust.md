@@ -79,6 +79,7 @@ Measure Based on Shared Near Neighbors. *IEEE Trans. Comput. 22,* 11
 ## See also
 
 Other clustering functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),

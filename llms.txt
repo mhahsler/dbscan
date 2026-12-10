@@ -395,11 +395,10 @@ Ordering points to identify the clustering structure.
   [`extractXi()`](https://michael.hahsler.net/dbscan/reference/optics.md)
   [`predict(`*`<optics>`*`)`](https://michael.hahsler.net/dbscan/reference/optics.md)
   : Ordering Points to Identify the Clustering Structure (OPTICS)
-- [`print(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
-  [`plot(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
+- [`plot(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   [`as.reachability()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
-  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
-  : Reachability Distances
+  [`print(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
+  : Reachability Plots and Distances in OPTICS Order
 
 ### HDBSCAN
 
@@ -409,15 +408,24 @@ extraction of clusters from hierarchies.
 - [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
   [`print(`*`<hdbscan>`*`)`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
   [`plot(`*`<hdbscan>`*`)`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
-  [`coredist()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
-  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
   [`predict(`*`<hdbscan>`*`)`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
   : Hierarchical DBSCAN (HDBSCAN)
 - [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md)
   : Framework for the Optimal Extraction of Clusters from Hierarchies
-- [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
-  [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+- [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   : Minimum Spanning Tree Hierarchies
+
+### Core and Reachability Distances
+
+Core, reachability, and mutual reachability distances used by OPTICS and
+HDBSCAN.
+
+- [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  : Core, Reachability, and Mutual Reachability Distances
 
 ### Shared Nearest Neighbor Clustering
 

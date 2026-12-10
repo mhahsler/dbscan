@@ -33,10 +33,6 @@ plot(
   ...
 )
 
-coredist(x, minPts, ...)
-
-mrdist(x, minPts, coredist = NULL)
-
 # S3 method for class 'hdbscan'
 predict(object, newdata, data, ...)
 ```
@@ -51,10 +47,7 @@ predict(object, newdata, data, ...)
 
 - minPts:
 
-  integer; Main parameter to control density estimate smoothing. For
-  `mrdist()` (and
-  [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md))
-  it can be omitted if `coredist` is specified.
+  integer; Main parameter to control density estimate smoothing.
 
 - min_cluster_size:
 
@@ -66,8 +59,9 @@ predict(object, newdata, data, ...)
 
   double; a distance threshold below which no clusters should be
   selected (see Malzer & Baum 2020). The threshold is specified in
-  mutual reachability distance (see `mrdist()`). The default of 0.0
-  means this feature is not used.
+  mutual reachability distance (see
+  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)).
+  The default of 0.0 means this feature is not used.
 
 - gen_hdbscan_tree:
 
@@ -135,10 +129,6 @@ predict(object, newdata, data, ...)
   logical; show a color bar (legend) that maps the colors of the
   `gradient` to the number of points in a cluster?
 
-- coredist:
-
-  numeric vector with precomputed core distances (optional).
-
 - object:
 
   clustering object.
@@ -181,7 +171,8 @@ components:
 
 - coredist :
 
-  The core distance of each data point (see `coredist()`).
+  The core distance of each data point (see
+  [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)).
 
 - hc :
 
@@ -203,12 +194,6 @@ components:
   [dendrogram](https://michael.hahsler.net/dbscan/reference/dendrogram.md)
   of the simplified hierarchy. Only present if
   `gen_simplified_tree = TRUE`.
-
-`coredist()` returns a vector with the core distance for each data
-point.
-
-`mrdist()` returns a [dist](https://rdrr.io/r/stats/dist.html) object
-containing pairwise mutual reachability distances.
 
 ## Details
 
@@ -243,32 +228,23 @@ The individual steps are described in the following.
 
 ### Core and mutual reachability distances
 
-These can be calculated using the following two exposed functions:
-
-- `coredist()`: The core distance is defined for each point as the
-  distance to the (`minPts - 1`)-th nearest neighbor. It produces a
-  density estimate where larger values for `minPts` lead to larger and
-  smoother estimates. The core distance is For matrix data, a fast k-d
-  tree based on Euclidean distance is used. Additional parameters to
-  `coredist()` are passed on to
-  [`kNNdist()`](https://michael.hahsler.net/dbscan/reference/kNNdist.md).
-  A core distance vector is returned.
-
-- `mrdist()`: The mutual reachability distance is defined between two
-  points as `mrd(a, b) = max(coredist(a), coredist(b), dist(a, b))`. It
-  has the effect of increasing distances in low density areas,
-  separating clusters better.
-
-To use non-Euclidean distances, the call `hdbscan()`, `coredist()`, or
-`mrdist()` with a precomputed distance matrix.
+HDBSCAN\* replaces the distance between two points with their mutual
+reachability distance, which increases distances in low density areas
+and separates clusters better. The core distance and mutual reachability
+distance can be calculated with
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+and
+[`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md).
+To use non-Euclidean distances, call `hdbscan()` with a precomputed
+distance matrix.
 
 ### Minimum spanning tree construction
 
-[`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
 constructs a MST from a data from the mutual reachability distance
 matrix. Since distance matrices are of size \\O(n^2)\\ and thus can
 become very large,
-[`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+[`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
 is also provides which directly constructs the MST from matrix data
 without creating the full distance matrix. This reduces memory
 complexity \\O(d n)\\ and speeds up the calculation, but only works with
@@ -377,11 +353,13 @@ on Multisensor Fusion and Integration for Intelligent Systems (MFI), pp.
 ## See also
 
 Other HDBSCAN functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md),
-[`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
 
 Other clustering functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
@@ -451,7 +429,7 @@ hullplot(epsilon_data, hdbe, main = "HDBSCAN(e)")
 
 ## Manually perform the steps of HDBSCAN
 d <- mrdist(epsilon_data, minPts = 3)
-mst_hc <- mst_dist(d)
+mst_hc <- mst_hclust(d)
 cl <- extractFOSC(mst_hc)
 hullplot(epsilon_data, cl$cluster, main = "HDBSCAN")
 #> Warning: Not enough colors. Some colors will be reused.

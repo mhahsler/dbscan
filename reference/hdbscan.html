@@ -85,10 +85,6 @@ algorithms.</p>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">coredist</span><span class="op">(</span><span class="va">x</span>, <span class="va">minPts</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">mrdist</span><span class="op">(</span><span class="va">x</span>, <span class="va">minPts</span>, coredist <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
-<span></span>
 <span><span class="co"># S3 method for class 'hdbscan'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">newdata</span>, <span class="va">data</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -103,9 +99,7 @@ calculated with an arbitrary distance metric.</p></dd>
 
 
 <dt id="arg-minpts">minPts<a class="anchor" aria-label="anchor" href="#arg-minpts"></a></dt>
-<dd><p>integer; Main parameter to control density estimate smoothing.
-For <code>mrdist()</code> (and
-<code><a href="mst_dist.html">mst_mrdist()</a></code>) it can be omitted if <code>coredist</code> is specified.</p></dd>
+<dd><p>integer; Main parameter to control density estimate smoothing.</p></dd>
 
 
 <dt id="arg-min-cluster-size">min_cluster_size<a class="anchor" aria-label="anchor" href="#arg-min-cluster-size"></a></dt>
@@ -117,7 +111,7 @@ it can be decoupled for better results. See Details Section.</p></dd>
 <dt id="arg-cluster-selection-epsilon">cluster_selection_epsilon<a class="anchor" aria-label="anchor" href="#arg-cluster-selection-epsilon"></a></dt>
 <dd><p>double; a distance threshold below which
 no clusters should be selected (see Malzer &amp; Baum 2020). The threshold is
-specified in mutual reachability distance (see <code>mrdist()</code>). The default of
+specified in mutual reachability distance (see <code><a href="coredist.html">mrdist()</a></code>). The default of
 0.0 means this feature is not used.</p></dd>
 
 
@@ -185,10 +179,6 @@ points and <code>"lambda"</code> shows its inverse, \(\lambda = 1/\epsilon\).</p
 the <code>gradient</code> to the number of points in a cluster?</p></dd>
 
 
-<dt id="arg-coredist">coredist<a class="anchor" aria-label="anchor" href="#arg-coredist"></a></dt>
-<dd><p>numeric vector with precomputed core distances (optional).</p></dd>
-
-
 <dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
 <dd><p>clustering object.</p></dd>
 
@@ -224,7 +214,7 @@ point within its clusters. Between 0 and 1.</p></dd>
 <dd><p>The GLOSH outlier score of each point.</p></dd>
 
 <dt>coredist </dt>
-<dd><p>The core distance of each data point (see <code>coredist()</code>).</p></dd>
+<dd><p>The core distance of each data point (see <code><a href="coredist.html">coredist()</a></code>).</p></dd>
 
 <dt>hc </dt>
 <dd><p>An <a href="https://rdrr.io/r/stats/hclust.html" class="external-link">hclust</a> object of the HDBSCAN hierarchy (the single-linkage
@@ -240,10 +230,7 @@ and can be used as input for <code><a href="extractFOSC.html">extractFOSC()</a><
 <dd><p>A <a href="dendrogram.html">dendrogram</a> of the simplified hierarchy.
 Only present if <code>gen_simplified_tree = TRUE</code>.</p></dd>
 
-
-</dl><p><code>coredist()</code> returns a vector with the core distance for each data point.</p>
-<p><code>mrdist()</code> returns a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object containing pairwise mutual reachability distances.</p>
-    </div>
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This fast implementation of HDBSCAN (Campello et al., 2013) computes the
@@ -272,29 +259,21 @@ have at least <code>minPts</code> points.</p></li>
 <h3 id="core-and-mutual-reachability-distances">Core and mutual reachability distances<a class="anchor" aria-label="anchor" href="#core-and-mutual-reachability-distances"></a></h3>
 
 
-<p>These can be calculated using the following two exposed functions:</p><ul><li><p><code>coredist()</code>: The core distance is defined for each point as
-the distance to the (<code>minPts - 1</code>)-th nearest neighbor.
-It produces a density estimate where larger values for <code>minPts</code> lead to
-larger and smoother estimates. The core distance is
-For matrix data, a fast k-d tree based on Euclidean distance is used.
-Additional parameters to <code>coredist()</code> are passed on to <code><a href="kNNdist.html">kNNdist()</a></code>. A
-core distance vector is returned.</p></li>
-<li><p><code>mrdist()</code>: The mutual reachability distance is defined between two points as
-<code>mrd(a, b) = max(coredist(a), coredist(b), dist(a, b))</code>.
-It has the effect of increasing distances in low density areas, separating
-clusters better.</p></li>
-</ul><p>To use non-Euclidean distances, the call <code>hdbscan()</code>, <code>coredist()</code>,
-or <code>mrdist()</code> with a precomputed distance matrix.</p>
+<p>HDBSCAN* replaces the distance between two points with their mutual
+reachability distance, which increases distances in low density areas and
+separates clusters better. The core distance and mutual reachability
+distance can be calculated with <code><a href="coredist.html">coredist()</a></code> and <code><a href="coredist.html">mrdist()</a></code>. To use
+non-Euclidean distances, call <code>hdbscan()</code> with a precomputed distance matrix.</p>
 </div>
 
 <div class="section">
 <h3 id="minimum-spanning-tree-construction">Minimum spanning tree construction<a class="anchor" aria-label="anchor" href="#minimum-spanning-tree-construction"></a></h3>
 
 
-<p><code><a href="mst_dist.html">mst_dist()</a></code> constructs a MST from a data from the mutual
+<p><code><a href="mst_hclust.html">mst_hclust()</a></code> constructs a MST from a data from the mutual
 reachability distance matrix. Since distance matrices
 are of size \(O(n^2)\) and thus can become very large,
-<code><a href="mst_dist.html">mst_mrdist()</a></code> is also provides which directly constructs the MST from
+<code><a href="mst_hclust.html">mst_mrdist()</a></code> is also provides which directly constructs the MST from
 matrix data without creating the full distance matrix.
 This reduces memory complexity
 \(O(d n)\) and speeds up the calculation, but
@@ -411,10 +390,12 @@ and Integration for Intelligent Systems (MFI), pp. 223-228.
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other HDBSCAN functions:
+<code><a href="coredist.html">coredist()</a></code>,
 <code><a href="extractFOSC.html">extractFOSC()</a></code>,
 <code><a href="glosh.html">glosh()</a></code>,
-<code><a href="mst_dist.html">mst_dist()</a></code></p>
+<code><a href="mst_hclust.html">mst_hclust()</a></code></p>
 <p>Other clustering functions:
+<code><a href="coredist.html">coredist()</a></code>,
 <code><a href="dbscan.html">dbscan()</a></code>,
 <code><a href="extractFOSC.html">extractFOSC()</a></code>,
 <code><a href="jpclust.html">jpclust()</a></code>,
@@ -482,8 +463,8 @@ and Integration for Intelligent Systems (MFI), pp. 223-228.
 <span class="r-plt img"><img src="hdbscan-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Manually perform the steps of HDBSCAN</span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">mrdist</span><span class="op">(</span><span class="va">epsilon_data</span>, minPts <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">mst_hc</span> <span class="op">&lt;-</span> <span class="fu"><a href="mst_dist.html">mst_dist</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="coredist.html">mrdist</a></span><span class="op">(</span><span class="va">epsilon_data</span>, minPts <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">mst_hc</span> <span class="op">&lt;-</span> <span class="fu"><a href="mst_hclust.html">mst_hclust</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="extractFOSC.html">extractFOSC</a></span><span class="op">(</span><span class="va">mst_hc</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">epsilon_data</span>, <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span>, main <span class="op">=</span> <span class="st">"HDBSCAN"</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Not enough colors. Some colors will be reused.</span>

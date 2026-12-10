@@ -217,6 +217,7 @@ Applications. *Data Mining and Knowledge Discovery* 2, 169-194.
 ## See also
 
 Other clustering functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),

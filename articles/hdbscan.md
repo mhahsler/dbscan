@@ -310,7 +310,7 @@ k-nearest-neighbor search. For a data matrix,
 then constructs the MST of the mutual reachability graph with Prim’s
 algorithm and computes the (Euclidean) mutual reachability distances on
 the fly (see
-[`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)).
+[`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)).
 The \\n \times n\\ distance matrix is never stored, so memory use is
 \\O(nd)\\ for \\n\\ points in \\d\\ dimensions. The running time is
 still quadratic in \\n\\.

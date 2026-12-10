@@ -63,9 +63,10 @@ Other Outlier Detection Functions:
 [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
 
 Other HDBSCAN functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
-[`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
 
 ## Author
 

@@ -218,6 +218,7 @@ Discovery* 27(3): 344-371.
 [`stats::cutree()`](https://rdrr.io/r/stats/cutree.html)
 
 Other clustering functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
@@ -226,9 +227,10 @@ Other clustering functions:
 [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
 
 Other HDBSCAN functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
-[`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
 
 ## Author
 

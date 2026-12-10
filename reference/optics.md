@@ -164,6 +164,14 @@ neighborhood size that can be used to reduce computational complexity
 for large data sets. The default `eps = Inf` does not limit the
 neighborhood size and gives the complete reachability structure.
 
+OPTICS calculates reachability distances on the fly and does not need a
+distance matrix. The matrix of all pairwise reachability distances
+`rd(p, o) = max(coredist(p), d(p, o))` can be calculated with
+[`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+(see also
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)),
+e.g., to inspect or teach the algorithm on small data sets.
+
 OPTICS linearly orders the data points such that points which are
 spatially closest become neighbors in the ordering. The closest analog
 to this ordering is dendrogram in single-link hierarchical clustering.
@@ -263,12 +271,14 @@ Extracted from OPTICS Plots. In *Lernen, Wissen, Daten, Analysen (LWDA
 ## See also
 
 [reachability](https://michael.hahsler.net/dbscan/reference/reachability.md),
-[`reachdist()`](https://michael.hahsler.net/dbscan/reference/reachability.md),
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
+[`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
-[`mrdist()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
+[`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md).
 
 Other clustering functions:
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),

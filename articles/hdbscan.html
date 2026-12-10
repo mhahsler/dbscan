@@ -308,7 +308,7 @@ using Rcpp. Core distances are computed with a k-d tree based
 k-nearest-neighbor search. For a data matrix, <code><a href="../reference/hdbscan.html">hdbscan()</a></code>
 then constructs the MST of the mutual reachability graph with Prim’s
 algorithm and computes the (Euclidean) mutual reachability distances on
-the fly (see <code><a href="../reference/mst_dist.html">mst_mrdist()</a></code>). The <span class="math inline">\(n \times n\)</span> distance matrix is never
+the fly (see <code><a href="../reference/mst_hclust.html">mst_mrdist()</a></code>). The <span class="math inline">\(n \times n\)</span> distance matrix is never
 stored, so memory use is <span class="math inline">\(O(nd)\)</span> for
 <span class="math inline">\(n\)</span> points in <span class="math inline">\(d\)</span> dimensions. The running time is still
 quadratic in <span class="math inline">\(n\)</span>.</p>

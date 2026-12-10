@@ -11,8 +11,19 @@
   that was typed into the HDBSCAN(e) example of
   [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
 - Added
-  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   to calculate the matrix of pairwise OPTICS reachability distances.
+- [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  was renamed to
+  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  since it returns the single-linkage hierarchy of the MST as an
+  `hclust` object.
+  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  still works but is deprecated.
+- [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  now also accepts a square distance matrix, including an asymmetric one
+  like the result of
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md).
 
 ### Changes
 
@@ -39,14 +50,14 @@
   46,340 objects) reported by nicoleannarogowski.
   [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
   and
-  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   on a `dist` object,
   [`dbcv()`](https://michael.hahsler.net/dbscan/reference/dbcv.md), and
   [`GLOSH()`](https://michael.hahsler.net/dbscan/reference/glosh.md)
   could silently return wrong results or crash with a segmentation fault
   because the position in the lower-triangle distance vector was
   computed in 32-bit integers.
-  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   now also checks that the length of the `dist` object matches its size.
 
 ## dbscan 1.3.0 (2026-11-15)
@@ -72,15 +83,15 @@ CRAN release: 2026-11-17
     control how the box-decomposition tree is built.
 - **HDBSCAN**
   - New
-    [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+    [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
     (single-linkage hierarchy of the minimum spanning tree of a `dist`
     object as an `hclust` object) and
-    [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+    [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
     (MST of the mutual reachability graph computed directly from a data
     matrix and `minPts`).
   - [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
     with a data matrix now builds the minimum spanning tree with
-    [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_dist.md)
+    [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
     avoiding creating a full distance matrix.
   - [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md)
     gained the argument `cluster_selection_epsilon` (as in

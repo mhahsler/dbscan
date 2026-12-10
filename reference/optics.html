@@ -207,6 +207,11 @@ an upper limit for the neighborhood size that can be used to reduce
 computational complexity for large data sets. The default <code>eps = Inf</code> does
 not limit the neighborhood size and gives the complete reachability
 structure.</p>
+<p>OPTICS calculates reachability distances on the fly and does not need a
+distance matrix. The matrix of all pairwise reachability distances
+<code>rd(p, o) = max(coredist(p), d(p, o))</code> can be calculated with <code><a href="coredist.html">reachdist()</a></code>
+(see also <code><a href="coredist.html">coredist()</a></code>), e.g., to inspect or teach the algorithm on
+small data sets.</p>
 <p>OPTICS linearly orders the data points such that points which are spatially
 closest become neighbors in the ordering. The closest analog to this
 ordering is dendrogram in single-link hierarchical clustering. The algorithm
@@ -311,8 +316,9 @@ pp. 318-329.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><a href="reachability.html">reachability</a>, <code><a href="reachability.html">reachdist()</a></code>, <code><a href="dbscan.html">dbscan()</a></code>, <code><a href="hdbscan.html">hdbscan()</a></code>, <code><a href="hdbscan.html">mrdist()</a></code>.</p>
+    <div class="dont-index"><p><a href="reachability.html">reachability</a>, <code><a href="coredist.html">coredist()</a></code>, <code><a href="coredist.html">reachdist()</a></code>, <code><a href="dbscan.html">dbscan()</a></code>, <code><a href="hdbscan.html">hdbscan()</a></code>, <code><a href="coredist.html">mrdist()</a></code>.</p>
 <p>Other clustering functions:
+<code><a href="coredist.html">coredist()</a></code>,
 <code><a href="dbscan.html">dbscan()</a></code>,
 <code><a href="extractFOSC.html">extractFOSC()</a></code>,
 <code><a href="hdbscan.html">hdbscan()</a></code>,

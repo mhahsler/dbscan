@@ -10,6 +10,9 @@
   various densities) from Malzer and Baum (2020). It replaces the data
   that was typed into the HDBSCAN(e) example of
   [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
+- Added
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
+  to calculate the matrix of pairwise OPTICS reachability distances.
 
 ### Changes
 

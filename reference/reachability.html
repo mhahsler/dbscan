@@ -75,7 +75,7 @@ reachability plots. We implement dendrogram conversion and reachability plots.</
 <span>  <span class="va">x</span>,</span>
 <span>  order_labels <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="st">"Order"</span>,</span>
-<span>  ylab <span class="op">=</span> <span class="st">"Reachability dist."</span>,</span>
+<span>  ylab <span class="op">=</span> <span class="st">"Reachability distance"</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Reachability Plot"</span>,</span>
 <span>  hide_first <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"h"</span>,</span>
@@ -85,7 +85,9 @@ reachability plots. We implement dendrogram conversion and reachability plots.</
 <span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'dendrogram'</span></span>
-<span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">reachdist</span><span class="op">(</span><span class="va">x</span>, <span class="va">minPts</span>, coredist <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -93,7 +95,7 @@ reachability plots. We implement dendrogram conversion and reachability plots.</
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>object of class <code>reachability</code>.</p></dd>
+<dd><p>object of class <code>reachability</code>. For <code>reachdist()</code> a data matrix or a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -127,12 +129,23 @@ drawn at the top of the plot.</p></dd>
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
 <dd><p>plot type passed on to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>. The default <code>"h"</code> draws
-vertical bars.</p></dd>
+vertical bars. You can increase <code>lwd</code> to increase the width of the bars.</p></dd>
 
 
 <dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
 <dd><p>any object that can be coerced to class
 <code>reachability</code>, such as an object of class <a href="optics.html">optics</a> or <a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">stats::dendrogram</a>.</p></dd>
+
+
+<dt id="arg-minpts">minPts<a class="anchor" aria-label="anchor" href="#arg-minpts"></a></dt>
+<dd><p>the core distance of a point is the distance to its
+(<code>minPts - 1</code>)-th nearest neighbor (<code>minPts</code> includes the point itself),
+as in <code><a href="optics.html">optics()</a></code>.</p></dd>
+
+
+<dt id="arg-coredist">coredist<a class="anchor" aria-label="anchor" href="#arg-coredist"></a></dt>
+<dd><p>numeric vector with precomputed core distances (optional).
+For <code>reachdist()</code> it can be used instead of <code>minPts</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -144,7 +157,11 @@ vertical bars.</p></dd>
 <dt>reachdist </dt>
 <dd><p>reachability distance for each data point in <code>x</code>.</p></dd>
 
-</dl></div>
+
+</dl><p><code>reachdist()</code> returns a square, asymmetric numeric matrix with the
+reachability distance <code>rd(p, o)</code> from the point in row <code>p</code> to the point in
+column <code>o</code>. The diagonal is 0.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
@@ -193,6 +210,24 @@ Nonetheless, reachability plots can be created directly from other types of
 linkage trees, and vice versa.</p>
 </div>
 
+<div class="section">
+<h3 id="reachability-distance-matrix">Reachability Distance Matrix<a class="anchor" aria-label="anchor" href="#reachability-distance-matrix"></a></h3>
+
+
+<p><code>reachdist()</code> returns the pairwise reachability distances
+<code>rd(p, o) = max(coredist(p), d(p, o))</code> used by OPTICS for the point <code>p</code>
+(the row) to reach the point <code>o</code> (the column), where <code>coredist(p)</code> is the core distance
+of the point <code>p</code> (see <code>minPts</code>). Since <code>rd(p, o)</code> is in general not equal to
+<code>rd(o, p)</code>, the result is an asymmetric <strong>matrix</strong> and not a <a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a> object.
+Compare this to the symmetric mutual reachability distance
+<code><a href="hdbscan.html">mrdist()</a></code> used by HDBSCAN, which uses the larger of both core distances.</p>
+<p><strong>Note:</strong> OPTICS does not need this matrix. It calculates reachability
+distances internally on the fly when a point is processed, which needs
+only O(n) additional memory for <code>eps = Inf</code>. <code>reachdist()</code> needs O(n^2)
+memory and is only provided for inspection, teaching, and use with other
+algorithms on small to medium-sized data sets.</p>
+</div>
+
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -207,7 +242,7 @@ Springer Berlin Heidelberg.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="optics.html">optics()</a></code>, <code><a href="dendrogram.html">as.dendrogram()</a></code>, and <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code>.</p></div>
+    <div class="dont-index"><p><code><a href="optics.html">optics()</a></code>, <code><a href="hdbscan.html">mrdist()</a></code>, <code><a href="dendrogram.html">as.dendrogram()</a></code>, and <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code>.</p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -239,6 +274,22 @@ Springer Berlin Heidelberg.</p>
 <span class="r-in"><span><span class="co">### plot produces a reachability plot.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="reachability-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">res</span>, lwd <span class="op">=</span> <span class="fl">20</span>, lend <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="reachability-3.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">### reachability distances between all pairs of points are not symmetric</span></span></span>
+<span class="r-in"><span><span class="co">### (OPTICS calculates them on the fly and does not need this matrix)</span></span></span>
+<span class="r-in"><span><span class="va">rd</span> <span class="op">&lt;-</span> <span class="fu">reachdist</span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span>, minPts <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">rd</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           1         2         3         4         5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.0000000 0.4650313 0.2349180 0.6749258 0.2349180</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 0.4733291 0.0000000 0.4733291 0.4839776 0.5793062</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 0.3096246 0.4733291 0.0000000 0.8274780 0.3096246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 0.6749258 0.6749258 0.8274780 0.0000000 0.7375898</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 0.3096246 0.5793062 0.3096246 0.7375898 0.0000000</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/isSymmetric.html" class="external-link">isSymmetric</a></span><span class="op">(</span><span class="va">rd</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">### Manually extract reachability components from OPTICS</span></span></span>
 <span class="r-in"><span><span class="va">reach</span> <span class="op">&lt;-</span> <span class="fu">as.reachability</span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
@@ -251,18 +302,18 @@ Springer Berlin Heidelberg.</p>
 <span class="r-in"><span><span class="co">### (rows in the original data) can be displayed with order_labels = TRUE</span></span></span>
 <span class="r-in"><span><span class="co">### the plotting parameter type can be used to change the plot style.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">reach</span>, order_labels <span class="op">=</span> <span class="cn">TRUE</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="reachability-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="reachability-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">### Reachability objects can be directly converted to dendrograms</span></span></span>
 <span class="r-in"><span><span class="va">dend</span> <span class="op">&lt;-</span> <span class="fu"><a href="dendrogram.html">as.dendrogram</a></span><span class="op">(</span><span class="va">reach</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">dend</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 'dendrogram' with 2 branches and 20 members total, at height 0.3912521 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">dend</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="reachability-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="reachability-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">### A dendrogram can be converted back into a reachability object</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">dend</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="reachability-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="reachability-6.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -398,6 +398,7 @@ Ordering points to identify the clustering structure.
 - [`print(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   [`plot(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   [`as.reachability()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   : Reachability Distances
 
 ### HDBSCAN

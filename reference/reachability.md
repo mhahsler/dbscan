@@ -21,7 +21,7 @@ plot(
   x,
   order_labels = FALSE,
   xlab = "Order",
-  ylab = "Reachability dist.",
+  ylab = "Reachability distance",
   main = "Reachability Plot",
   hide_first = FALSE,
   type = "h",
@@ -32,13 +32,16 @@ as.reachability(object, ...)
 
 # S3 method for class 'dendrogram'
 as.reachability(object, ...)
+
+reachdist(x, minPts, coredist = NULL)
 ```
 
 ## Arguments
 
 - x:
 
-  object of class `reachability`.
+  object of class `reachability`. For `reachdist()` a data matrix or a
+  [dist](https://rdrr.io/r/stats/dist.html) object.
 
 - ...:
 
@@ -73,7 +76,8 @@ as.reachability(object, ...)
 
   plot type passed on to
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html). The default
-  `"h"` draws vertical bars.
+  `"h"` draws vertical bars. You can increase `lwd` to increase the
+  width of the bars.
 
 - object:
 
@@ -81,6 +85,17 @@ as.reachability(object, ...)
   object of class
   [optics](https://michael.hahsler.net/dbscan/reference/optics.md) or
   [stats::dendrogram](https://rdrr.io/r/stats/dendrogram.html).
+
+- minPts:
+
+  the core distance of a point is the distance to its (`minPts - 1`)-th
+  nearest neighbor (`minPts` includes the point itself), as in
+  [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md).
+
+- coredist:
+
+  numeric vector with precomputed core distances (optional). For
+  `reachdist()` it can be used instead of `minPts`.
 
 ## Value
 
@@ -93,6 +108,10 @@ An object of class `reachability` with components:
 - reachdist :
 
   reachability distance for each data point in `x`.
+
+`reachdist()` returns a square, asymmetric numeric matrix with the
+reachability distance `rd(p, o)` from the point in row `p` to the point
+in column `o`. The diagonal is 0.
 
 ## Details
 
@@ -143,6 +162,24 @@ the ordering OPTICS produces, they are part of the
 interface. Nonetheless, reachability plots can be created directly from
 other types of linkage trees, and vice versa.
 
+### Reachability Distance Matrix
+
+`reachdist()` returns the pairwise reachability distances
+`rd(p, o) = max(coredist(p), d(p, o))` used by OPTICS for the point `p`
+(the row) to reach the point `o` (the column), where `coredist(p)` is
+the core distance of the point `p` (see `minPts`). Since `rd(p, o)` is
+in general not equal to `rd(o, p)`, the result is an asymmetric
+**matrix** and not a [dist](https://rdrr.io/r/stats/dist.html) object.
+Compare this to the symmetric mutual reachability distance
+[`mrdist()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+used by HDBSCAN, which uses the larger of both core distances.
+
+**Note:** OPTICS does not need this matrix. It calculates reachability
+distances internally on the fly when a point is processed, which needs
+only O(n) additional memory for `eps = Inf`. `reachdist()` needs O(n^2)
+memory and is only provided for inspection, teaching, and use with other
+algorithms on small to medium-sized data sets.
+
 ## References
 
 Ankerst, M., M. M. Breunig, H.-P. Kriegel, J. Sander (1999). OPTICS:
@@ -157,6 +194,7 @@ Springer Berlin Heidelberg.
 ## See also
 
 [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md),
+[`mrdist()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`as.dendrogram()`](https://michael.hahsler.net/dbscan/reference/dendrogram.md),
 and [`stats::hclust()`](https://rdrr.io/r/stats/hclust.html).
 
@@ -189,6 +227,22 @@ res
 
 ### plot produces a reachability plot.
 plot(res)
+
+plot(res, lwd = 20, lend = 1)
+
+
+### reachability distances between all pairs of points are not symmetric
+### (OPTICS calculates them on the fly and does not need this matrix)
+rd <- reachdist(x[1:5, ], minPts = 3)
+rd
+#>           1         2         3         4         5
+#> 1 0.0000000 0.4650313 0.2349180 0.6749258 0.2349180
+#> 2 0.4733291 0.0000000 0.4733291 0.4839776 0.5793062
+#> 3 0.3096246 0.4733291 0.0000000 0.8274780 0.3096246
+#> 4 0.6749258 0.6749258 0.8274780 0.0000000 0.7375898
+#> 5 0.3096246 0.5793062 0.3096246 0.7375898 0.0000000
+isSymmetric(rd)
+#> [1] FALSE
 
 
 ### Manually extract reachability components from OPTICS

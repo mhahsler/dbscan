@@ -263,8 +263,10 @@ Extracted from OPTICS Plots. In *Lernen, Wissen, Daten, Analysen (LWDA
 ## See also
 
 [reachability](https://michael.hahsler.net/dbscan/reference/reachability.md),
+[`reachdist()`](https://michael.hahsler.net/dbscan/reference/reachability.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
-[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
+[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
+[`mrdist()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
 
 Other clustering functions:
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
@@ -350,6 +352,9 @@ res
 
 plot(res)  ## black is noise
 
+plot(res, lwd = 2, lend = 0)
+
+
 hullplot(x, res, asp = 1)
 
 
@@ -380,7 +385,7 @@ res
 #> Available fields: order, reachdist, coredist, predecessor, minPts, eps,
 #>                   eps_cl, xi, cluster, clusters_xi
 
-plot(res)
+plot(res, lwd =2)
 
 hullplot(x, res, asp = 1)
 #> Warning: Not enough colors. Some colors will be reused.

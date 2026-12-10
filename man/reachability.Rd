@@ -4,6 +4,7 @@
 \alias{reachability}
 \alias{reachability_plot}
 \alias{print.reachability}
+\alias{reachdist}
 \alias{plot.reachability}
 \alias{as.reachability}
 \alias{as.reachability.dendrogram}
@@ -15,7 +16,7 @@
   x,
   order_labels = FALSE,
   xlab = "Order",
-  ylab = "Reachability dist.",
+  ylab = "Reachability distance",
   main = "Reachability Plot",
   hide_first = FALSE,
   type = "h",
@@ -25,9 +26,11 @@
 as.reachability(object, ...)
 
 \method{as.reachability}{dendrogram}(object, ...)
+
+reachdist(x, minPts, coredist = NULL)
 }
 \arguments{
-\item{x}{object of class \code{reachability}.}
+\item{x}{object of class \code{reachability}. For \code{reachdist()} a data matrix or a \link{dist} object.}
 
 \item{...}{for \code{plot()} graphical parameters are passed on to
 \code{\link[graphics:plot.default]{graphics::plot.default()}}.
@@ -47,15 +50,26 @@ undefined (\code{Inf}) for the first point in the ordering and is otherwise
 drawn at the top of the plot.}
 
 \item{type}{plot type passed on to \code{plot()}. The default \code{"h"} draws
-vertical bars.}
+vertical bars. You can increase \code{lwd} to increase the width of the bars.}
 
 \item{object}{any object that can be coerced to class
 \code{reachability}, such as an object of class \link{optics} or \link[stats:dendrogram]{stats::dendrogram}.}
+
+\item{minPts}{the core distance of a point is the distance to its
+(\code{minPts - 1})-th nearest neighbor (\code{minPts} includes the point itself),
+as in \code{\link[=optics]{optics()}}.}
+
+\item{coredist}{numeric vector with precomputed core distances (optional).
+For \code{reachdist()} it can be used instead of \code{minPts}.}
 }
 \value{
 An object of class \code{reachability} with components:
 \item{order }{order to use for the data points in \code{x}. }
 \item{reachdist }{reachability distance for each data point in \code{x}. }
+
+\code{reachdist()} returns a square, asymmetric numeric matrix with the
+reachability distance \code{rd(p, o)} from the point in row \code{p} to the point in
+column \code{o}. The diagonal is 0.
 }
 \description{
 Reachability distances can be plotted to show the hierarchical relationships between data points.
@@ -108,6 +122,23 @@ ordering OPTICS produces, they are part of the \code{\link[=optics]{optics()}} i
 Nonetheless, reachability plots can be created directly from other types of
 linkage trees, and vice versa.
 }
+
+\subsection{Reachability Distance Matrix}{
+
+\code{reachdist()} returns the pairwise reachability distances
+\code{rd(p, o) = max(coredist(p), d(p, o))} used by OPTICS for the point \code{p}
+(the row) to reach the point \code{o} (the column), where \code{coredist(p)} is the core distance
+of the point \code{p} (see \code{minPts}). Since \code{rd(p, o)} is in general not equal to
+\code{rd(o, p)}, the result is an asymmetric \strong{matrix} and not a \link{dist} object.
+Compare this to the symmetric mutual reachability distance
+\code{\link[=mrdist]{mrdist()}} used by HDBSCAN, which uses the larger of both core distances.
+
+\strong{Note:} OPTICS does not need this matrix. It calculates reachability
+distances internally on the fly when a point is processed, which needs
+only O(n) additional memory for \code{eps = Inf}. \code{reachdist()} needs O(n^2)
+memory and is only provided for inspection, teaching, and use with other
+algorithms on small to medium-sized data sets.
+}
 }
 \examples{
 set.seed(2)
@@ -127,6 +158,14 @@ res
 
 ### plot produces a reachability plot.
 plot(res)
+plot(res, lwd = 20, lend = 1)
+
+### reachability distances between all pairs of points are not symmetric
+### (OPTICS calculates them on the fly and does not need this matrix)
+rd <- reachdist(x[1:5, ], minPts = 3)
+rd
+isSymmetric(rd)
+
 
 ### Manually extract reachability components from OPTICS
 reach <- as.reachability(res)
@@ -157,7 +196,7 @@ extraction of clusters from hierarchical clustering representations.
 Springer Berlin Heidelberg.
 }
 \seealso{
-\code{\link[=optics]{optics()}}, \code{\link[=as.dendrogram]{as.dendrogram()}}, and \code{\link[stats:hclust]{stats::hclust()}}.
+\code{\link[=optics]{optics()}}, \code{\link[=mrdist]{mrdist()}}, \code{\link[=as.dendrogram]{as.dendrogram()}}, and \code{\link[stats:hclust]{stats::hclust()}}.
 }
 \author{
 Matthew Piekenbrock

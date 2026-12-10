@@ -220,6 +220,8 @@ res <- extractDBSCAN(res, eps_cl = .065)
 res
 
 plot(res)  ## black is noise
+plot(res, lwd = 2, lend = 0)
+
 hullplot(x, res, asp = 1)
 
 ### re-cut at a higher eps threshold
@@ -232,7 +234,7 @@ hullplot(x, res, asp = 1)
 res <- extractXi(res, xi = 0.01)
 res
 
-plot(res)
+plot(res, lwd =2)
 hullplot(x, res, asp = 1)
 
 # Xi cluster structure
@@ -258,7 +260,7 @@ Extracted from OPTICS Plots. In \emph{Lernen, Wissen, Daten, Analysen (LWDA 2018
 pp. 318-329.
 }
 \seealso{
-\link{reachability}, \code{\link[=dbscan]{dbscan()}}, \code{\link[=hdbscan]{hdbscan()}}.
+\link{reachability}, \code{\link[=reachdist]{reachdist()}}, \code{\link[=dbscan]{dbscan()}}, \code{\link[=hdbscan]{hdbscan()}}, \code{\link[=mrdist]{mrdist()}}.
 
 Other clustering functions:
 \code{\link[=dbscan]{dbscan()}},

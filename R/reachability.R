@@ -68,12 +68,33 @@
 #' Nonetheless, reachability plots can be created directly from other types of
 #' linkage trees, and vice versa.
 #'
+#' ## Reachability Distance Matrix
+#'
+#' `reachdist()` returns the pairwise reachability distances
+#' `rd(p, o) = max(coredist(p), d(p, o))` used by OPTICS for the point `p`
+#' (the row) to reach the point `o` (the column), where `coredist(p)` is the core distance
+#' of the point `p` (see `minPts`). Since `rd(p, o)` is in general not equal to
+#' `rd(o, p)`, the result is an asymmetric **matrix** and not a [dist] object.
+#' Compare this to the symmetric mutual reachability distance
+#' [mrdist()] used by HDBSCAN, which uses the larger of both core distances.
+#'
+#' **Note:** OPTICS does not need this matrix. It calculates reachability
+#' distances internally on the fly when a point is processed, which needs
+#' only O(n) additional memory for `eps = Inf`. `reachdist()` needs O(n^2)
+#' memory and is only provided for inspection, teaching, and use with other
+#' algorithms on small to medium-sized data sets.
+#'
 #' @name reachability
-#' @aliases reachability reachability_plot print.reachability
+#' @aliases reachability reachability_plot print.reachability reachdist
 #'
 #' @param object any object that can be coerced to class
 #' `reachability`, such as an object of class [optics] or [stats::dendrogram].
-#' @param x object of class `reachability`.
+#' @param x object of class `reachability`. For `reachdist()` a data matrix or a [dist] object.
+#' @param minPts the core distance of a point is the distance to its
+#' (`minPts - 1`)-th nearest neighbor (`minPts` includes the point itself),
+#' as in [optics()].
+#' @param coredist numeric vector with precomputed core distances (optional).
+#' For `reachdist()` it can be used instead of `minPts`.
 #' @param order_labels whether to plot text labels for each points reachability
 #' distance.
 #' @param xlab x-axis label.
@@ -92,8 +113,13 @@
 #' \item{order }{order to use for the data points in `x`. }
 #' \item{reachdist }{reachability distance for each data point in `x`. }
 #'
+#' `reachdist()` returns a square, asymmetric numeric matrix with the
+#' reachability distance `rd(p, o)` from the point in row `p` to the point in
+#' column `o`. The diagonal is 0.
+#'
+#'
 #' @author Matthew Piekenbrock
-#' @seealso [optics()], [as.dendrogram()], and [stats::hclust()].
+#' @seealso [optics()], [mrdist()], [as.dendrogram()], and [stats::hclust()].
 #' @references Ankerst, M., M. M. Breunig, H.-P. Kriegel, J. Sander (1999).
 #' OPTICS: Ordering Points To Identify the Clustering Structure. _ACM
 #' SIGMOD international conference on Management of data._ ACM Press. pp.
@@ -140,30 +166,41 @@
 #'
 #' ### A dendrogram can be converted back into a reachability object
 #' plot(as.reachability(dend))
+#'
+#' ### reachability distances between all pairs of points are not symmetric
+#' ### (OPTICS calculates them on the fly and does not need this matrix)
+#' rd <- reachdist(x[1:5, ], minPts = 3)
+#' rd
 NULL
+
 
 #' @rdname reachability
 #' @export
-print.reachability <- function(x, ...) {
-  avg_reach <- mean(x$reachdist[!is.infinite(x$reachdist)], na.rm = TRUE)
-  cat(
-    "Reachability plot collection for ",
-    length(x$order),
-    " objects.\n",
-    "Avg minimum reachability distance: ",
-    avg_reach,
-    "\n",
-    "Available Fields: order, reachdist",
-    sep = ""
-  )
+as.reachability.dendrogram <- function(object, ...) {
+  if (!inherits(object, "dendrogram"))
+    stop("The as.reachability method requires a dendrogram object.")
+  # Rcpp doesn't seem to import attributes well for vectors
+  fix_x <- dendrapply(object, function(leaf) {
+    new_leaf <-
+      as.list(leaf)
+    attributes(new_leaf) <- attributes(leaf)
+    new_leaf
+  })
+  res <- dendrogram_to_reach(fix_x)
+  # Refix the ordering
+  res$reachdist <- res$reachdist[order(res$order)]
+
+  return(res)
 }
+
+
 
 #' @rdname reachability
 #' @export
 plot.reachability <- function(x,
   order_labels = FALSE,
   xlab = "Order",
-  ylab = "Reachability dist.",
+  ylab = "Reachability distance",
   main = "Reachability Plot",
   hide_first = FALSE,
   type = "h",
@@ -201,22 +238,45 @@ as.reachability <-
   function(object, ...)
     UseMethod("as.reachability")
 
+#' @rdname reachability
+#' @export
+print.reachability <- function(x, ...) {
+  avg_reach <- mean(x$reachdist[!is.infinite(x$reachdist)], na.rm = TRUE)
+  cat(
+    "Reachability plot collection for ",
+    length(x$order),
+    " objects.\n",
+    "Avg minimum reachability distance: ",
+    avg_reach,
+    "\n",
+    "Available Fields: order, reachdist",
+    sep = ""
+  )
+}
 
 #' @rdname reachability
 #' @export
-as.reachability.dendrogram <- function(object, ...) {
-  if (!inherits(object, "dendrogram"))
-    stop("The as.reachability method requires a dendrogram object.")
-  # Rcpp doesn't seem to import attributes well for vectors
-  fix_x <- dendrapply(object, function(leaf) {
-    new_leaf <-
-      as.list(leaf)
-    attributes(new_leaf) <- attributes(leaf)
-    new_leaf
-  })
-  res <- dendrogram_to_reach(fix_x)
-  # Refix the ordering
-  res$reachdist <- res$reachdist[order(res$order)]
+reachdist <- function(x, minPts, coredist = NULL) {
+  if (is.null(coredist)) {
+    if (missing(minPts))
+      stop("minPts is required if coredist is not specified.")
+    minPts <- .validate_integer_scalar(minPts, "minPts", min = 2)
+  }
 
-  return(res)
+  if (inherits(x, "dist")) {
+    .check_dist(x)
+    d <- as.matrix(x)
+  } else {
+    d <- as.matrix(dist(.as_finite_numeric_matrix(x), method = "euclidean"))
+  }
+
+  coredist <- coredist %||% kNNdist(x, k = minPts - 1L)
+  if (length(coredist) != nrow(d))
+    stop("coredist needs to contain one value for each point in x.")
+
+  # rd(p, o) = max(coredist(p), d(p, o)): row p is the point being processed.
+  rd <- pmax(d, matrix(coredist, nrow = nrow(d), ncol = ncol(d), byrow = FALSE))
+  diag(rd) <- 0
+  dimnames(rd) <- dimnames(d)
+  rd
 }

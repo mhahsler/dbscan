@@ -161,7 +161,7 @@
 #' found in the OPTICS ordering. }
 #'
 #' @author Michael Hahsler and Matthew Piekenbrock
-#' @seealso [reachability], [dbscan()], [hdbscan()].
+#' @seealso [reachability], [reachdist()], [dbscan()], [hdbscan()], [mrdist()].
 #'
 #' @references Mihael Ankerst, Markus M. Breunig, Hans-Peter Kriegel, Joerg
 #' Sander (1999). OPTICS: Ordering Points To Identify the Clustering Structure.

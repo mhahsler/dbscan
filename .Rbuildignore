@@ -25,3 +25,4 @@ _config.yml
 WORK
 
 ^tests/testthat/Rplots\.pdf$
+^\.claude$

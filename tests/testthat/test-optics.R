@@ -279,3 +279,37 @@ test_that("optics warns about undefined reachability distances for a fixed eps",
                                      minPts = 5))
   expect_equal(sum(is.infinite(res_ok$reachdist)), 1L)
 })
+
+test_that("reachdist() gives the asymmetric OPTICS reachability distances", {
+  set.seed(1)
+  x <- matrix(rnorm(60), ncol = 2)
+  minPts <- 4
+
+  rd <- reachdist(x, minPts)
+  cd <- kNNdist(x, k = minPts - 1)
+
+  expect_true(is.matrix(rd))
+  expect_equal(dim(rd), c(30, 30))
+  expect_false(isSymmetric(rd))
+  expect_equal(unname(diag(rd)), rep(0, 30))
+
+  d <- as.matrix(dist(x))
+  expect_equal(rd[3, 7], max(cd[3], d[3, 7]))
+  expect_equal(rd[7, 3], max(cd[7], d[3, 7]))
+
+  # dist input and precomputed core distances give the same result
+  expect_equal(reachdist(dist(x), minPts), rd)
+  expect_equal(reachdist(x, coredist = cd), rd)
+
+  # symmetric mutual reachability is the maximum of both directions
+  expect_equal(pmax(rd, t(rd)), as.matrix(mrdist(x, minPts)), ignore_attr = TRUE)
+
+  # OPTICS reachability distances are minima over processed points
+  res <- optics(x, minPts = minPts)
+  o <- res$order
+  expected <- vapply(seq_along(o)[-1], function(i)
+    min(rd[o[seq_len(i - 1)], o[i]]), numeric(1))
+  expect_equal(res$reachdist[o][-1], expected)
+
+  expect_error(reachdist(x), "minPts")
+})

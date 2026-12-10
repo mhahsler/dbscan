@@ -862,7 +862,7 @@ dend
 
 The dendrogram can be plotted using the standard plot method.
 <<fig=TRUE, include=FALSE, label=opticsDendrogram, height=5, width=7>>=
-plot(dend, ylab = "Reachability dist.", leaflab = "none")
+plot(dend, ylab = "Reachability distance", leaflab = "none")
 @
 \begin{figure}[t]
     \centering

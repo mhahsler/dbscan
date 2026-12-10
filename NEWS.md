@@ -6,6 +6,8 @@
 * Added the dataset `epsilon_data` (118 2-d points with clusters of various
   densities) from Malzer and Baum (2020). It replaces the data that was typed
   into the HDBSCAN(e) example of `hdbscan()`.
+* Added `reachdist()` to calculate the matrix of pairwise OPTICS reachability
+  distances.
 
 ## Changes
 * __HDBSCAN__

@@ -45,7 +45,7 @@ library(dbscan)
 We use the two-dimensional `moons` data included in the package. Each row is
 an observation and each column is a numeric feature.
 
-```{r data}
+```{r data, fig.height=6}
 data("moons")
 x <- as.matrix(moons)
 
@@ -79,7 +79,7 @@ clustered <- transform(moons, cluster = factor(cl$cluster))
 head(clustered)
 ```
 
-```{r plot-dbscan}
+```{r plot-dbscan, fig.height=6}
 plot(
   x,
   col = cl$cluster + 1L,
@@ -186,7 +186,7 @@ The package contains several related algorithms:
 HDBSCAN requires only `minPts` for a basic analysis and extracts stable
 clusters from a density hierarchy:
 
-```{r hdbscan}
+```{r hdbscan, fig.height=6}
 hdb <- hdbscan(x, minPts = 5)
 hdb
 

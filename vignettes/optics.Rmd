@@ -34,7 +34,7 @@ extract flat or hierarchical clusters from it.
 
 We generate four compact groups for a small reproducible example.
 
-```{r data}
+```{r data, fig.height=6}
 set.seed(2)
 n <- 400
 x <- cbind(
@@ -88,7 +88,7 @@ The ordering can also be displayed in the original coordinate space. This is
 mainly useful for understanding the algorithm; the reachability plot is
 usually clearer for real data.
 
-```{r order}
+```{r order, fig.height=6}
 plot(x, col = "grey70", pch = 19, asp = 1, main = "OPTICS order")
 lines(x[opt$order, ], col = "grey40")
 points(x[opt$order[1], , drop = FALSE], pch = 19, col = 2)
@@ -100,10 +100,11 @@ The optics order is the order in which points are added to the minimum spanning
 tree (MST) using reachability distance. The following code shows the MST
 and labels the first few added objects.
 
-```{r}
+```{r mst, fig.height=6}
+
 o <- mst_order(reachdist(x, minPts = 10))
 
-plot(x, col = "gray", pch = 19)
+plot(x, col = "gray", pch = 19, asp = 1, main = "MST")
 segments(x[o$mst[, "from"], 1], x[o$mst[, "from"], 2],
           x[o$mst[, "to"], 1], x[o$mst[, "to"], 2])
 text(x[o$order[1:5], ], labels = 1:5, pos = 3, col = "red")
@@ -183,13 +184,12 @@ The dashed horizontal line is the extraction threshold. Bars are colored by
 cluster; cluster `0` is noise and appears black with the default palette.
 Cluster assignments are stored in original data order.
 
-```{r plot-dbscan}
+```{r plot-dbscan, fig.height=6}
 table(opt_db$cluster)
 
 hullplot(
   x,
   opt_db,
-  asp = 1,
   main = "Clusters extracted at eps_cl = 0.065"
 )
 ```
@@ -228,8 +228,8 @@ OPTICS order. These intervals can be nested. The colored line segments below
 the reachability plot show the intervals, while `cluster` contains a convenient
 non-nested labeling in original data order for plotting.
 
-```{r plot-xi}
-hullplot(x, opt_xi, asp = 1, main = "Optics Xi Clusters")
+```{r plot-xi, fig.height=6}
+hullplot(x, opt_xi, main = "Optics Xi Clusters")
 ```
 
 Set `minimum = TRUE` to retain minimal clusters that do not contain other Xi
@@ -240,8 +240,10 @@ needed.
 opt_xi_min <- extractXi(opt, xi = 0.05, minimum = TRUE)
 opt_xi_min
 plot(opt_xi_min)
+```
 
-hullplot(x, opt_xi_min, asp = 1, main = "Optics Xi (minimal clusters)")
+```{r minimum-xi_points, fig.height=6}
+hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)")
 ```
 
 The predecessor correction is enabled by default and removes a known artifact

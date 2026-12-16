@@ -8,6 +8,17 @@ vignette: >
 output: html_document
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 6,
+  fig.height = 4
+)
+library(dbscan)
+```
+
+
 The dbscan package [6] provides a fast implementation of Hierarchical DBSCAN 
 (HDBSCAN) and related algorithms for R. Nearest-neighbor searches use k-d trees, 
 and for data matrices the minimum spanning tree (MST) is computed with Prim's 
@@ -16,10 +27,10 @@ This vignette introduces the corresponding interface. For an introduction to
 the concepts of the algorithm, see the 
 [HDBSCAN documentation](https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html) 
 of the Python library hdbscan. We use the same sample dataset as that documentation:
-```{r}
+```{r, fig.height=6}
 library("dbscan")
 data("moons")
-plot(moons, pch=20)
+plot(moons, pch=20, asp = 1)
 ```
 
 To run HDBSCAN, pass the data and the single parameter `minPts` to `hdbscan()`.
@@ -31,8 +42,8 @@ To run HDBSCAN, pass the data and the single parameter `minPts` to `hdbscan()`.
 
 The flat clustering is stored in the `cluster` component. Noise points are assigned 
 the cluster id 0, so we add 1 to obtain valid color indices.
-```{r}
- plot(moons, col=cl$cluster+1, pch=20)
+```{r clust, fig.height = 6}
+ plot(moons, col=cl$cluster+1, pch=20, asp = 1)
 ```
 
 The clustering recovers the intuitive, arbitrarily shaped groups in the data.
@@ -125,8 +136,8 @@ They are derived from the core distances and are not probabilities in a statisti
 
 They can be used to visualize the degree of cluster membership, for example, by 
 mapping it to the transparency of the points.
-```{r}
-  plot(moons, col=cl$cluster+1, pch=21)
+```{r membership, fig.height = 6}
+  plot(moons, col=cl$cluster+1, pch=21, asp = 1)
   colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$membership_prob[i]), 
                    palette()[cl$cluster+1], seq_along(cl$cluster))
   points(moons, col=colors, pch=20)
@@ -144,11 +155,11 @@ the membership probabilities, which are based on the core distances of the point
 within the selected clusters. Noise points (points not assigned to any cluster) are 
 taken into account in the definition of an outlier.
 
-```{r}
+```{r glosh, fig.height = 6}
   top_outliers <- order(cl$outlier_scores, decreasing = TRUE)[1:10]
   colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$outlier_scores[i]), 
                    palette()[cl$cluster+1], seq_along(cl$cluster))
-  plot(moons, col=colors, pch=20)
+  plot(moons, col=colors, pch=20, asp = 1)
   text(moons[top_outliers, ], labels = top_outliers, pos=3)
 ```
 

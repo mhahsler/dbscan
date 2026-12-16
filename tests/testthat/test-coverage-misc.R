@@ -90,6 +90,32 @@ test_that("hullplot and clplot accept vectors and clustering objects", {
   unlink(file)
 })
 
+test_that("hullplot and clplot use the same scale on both axes by default", {
+  # data that is much wider than high
+  x <- cbind(c(0, 10, 20, 30, 40, 50), c(0, 1, 0, 1, 0, 1))
+  cl <- c(1L, 1L, 1L, 2L, 2L, 2L)
+  # units per inch on each axis
+  scale_xy <- function() {
+    usr <- graphics::par("usr")
+    pin <- graphics::par("pin")
+    c(diff(usr[1:2]) / pin[1], diff(usr[3:4]) / pin[2])
+  }
+
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  for (f in list(hullplot, clplot)) {
+    f(x, cl)
+    expect_equal(scale_xy()[1], scale_xy()[2])
+    f(x, cl, asp = NA)
+    expect_false(isTRUE(all.equal(scale_xy()[1], scale_xy()[2])))
+  }
+
+  # projected data uses the same scale for the principal components
+  x3 <- cbind(x, c(0, 1, 2, 3, 4, 5))
+  hullplot(x3, cl)
+  expect_equal(scale_xy()[1], scale_xy()[2])
+})
+
 test_that("dbscan tidiers summarize and augment supported clusterings", {
   skip_if_not_installed("tibble")
   x <- data.frame(x = c(0, .1, 3, 3.1, 10))

@@ -19,6 +19,7 @@ hullplot(
   main = "Convex Cluster Hulls",
   xlab = NULL,
   ylab = NULL,
+  asp = 1,
   ...
 )
 
@@ -31,6 +32,7 @@ clplot(
   main = "Cluster Plot",
   xlab = NULL,
   ylab = NULL,
+  asp = 1,
   ...
 )
 }
@@ -62,6 +64,14 @@ hulls? alpha controls the level of alpha shading.}
 \item{xlab, ylab}{axis labels. The default is to use the column names of \code{x}
 or, if the data is projected, the principal components with the percentage
 of variance they explain.}
+
+\item{asp}{aspect ratio of the plot (y/x). The default of 1 uses the same
+scale on both axes so that distances are easier to judge. If the data is
+projected, the same scale is used for the principal components, which are
+in the units of the original data. Distances in the projection are then
+never larger than the distances in the original space, because the
+dropped components are not shown. Use \code{asp = NA} to let the plot fill
+the available space.}
 
 \item{...}{further parameters are passed on to \code{\link[graphics:plot.default]{graphics::plot.default()}}.}
 }

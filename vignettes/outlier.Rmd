@@ -42,7 +42,7 @@ We create two groups with different densities and add eight unusual points.
 The labels are retained only so that the behavior of the methods can be
 illustrated; outlier labels are normally not available.
 
-```{r data}
+```{r data, fig.height = 6, fig.width=5}
 set.seed(4)
 
 regular <- rbind(
@@ -76,11 +76,11 @@ The following helper displays a score by mapping larger values to larger
 circles. It also labels the observations with the eight largest scores.
 
 ```{r helper}
-plot_scores <- function(x, score, main, n = 8) {
+plot_scores <- function(x, score, n = 8, ...) {
   size <- 0.5 + 2.5 * (score - min(score)) / diff(range(score))
   top <- order(score, decreasing = TRUE)[seq_len(n)]
-  plot(x, pch = 19, col = "grey65", asp = 1, main = main,
-       xlab = "x1", ylab = "x2")
+  plot(x, pch = 19, col = "grey65",
+       xlab = "x1", ylab = "x2", ...)
   points(x, pch = 1, col = "red3", cex = size, lwd = 1.5)
   text(x[top, , drop = FALSE], labels = top, pos = 3, cex = 0.7)
   invisible(top)
@@ -93,13 +93,13 @@ plot_scores <- function(x, score, main, n = 8) {
 count includes the query point itself, so its minimum is one. Small counts
 indicate isolated observations.
 
-```{r point-density}
+```{r point-density, fig.height = 6, fig.width=5}
 frequency <- pointdensity(x, eps = 0.45, type = "frequency")
 summary(frequency)
 
 # Reverse the sign so that larger values consistently mean more unusual.
 density_score <- -frequency
-plot_scores(x, density_score, "Low fixed-radius density")
+plot_scores(x, density_score, main = "Low fixed-radius density", asp = 1)
 ```
 
 The radius `eps` defines the scale of the analysis. A small radius marks more
@@ -135,10 +135,10 @@ its nearest neighbors. Values near 1 mean that an observation has density
 similar to its neighbors. Values substantially larger than 1 indicate a lower
 local density and stronger evidence of an outlier.
 
-```{r lof}
+```{r lof, fig.height = 6, fig.width=5}
 lof_score <- lof(x, minPts = 10)
 summary(lof_score)
-plot_scores(x, lof_score, "Local Outlier Factor (minPts = 10)")
+plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 10)", asp = 1)
 ```
 
 `minPts` includes the observation itself and controls the neighborhood size.
@@ -173,10 +173,10 @@ levels rather than one fixed neighborhood comparison. Scores close to 1
 indicate stronger outlier evidence, while scores close to 0 indicate points
 that persist in a dense part of the hierarchy.
 
-```{r glosh}
+```{r glosh, fig.height = 6, fig.width=5}
 glosh_score <- glosh(x, k = 10)
 summary(glosh_score)
-plot_scores(x, glosh_score, "GLOSH (k = 10)")
+plot_scores(x, glosh_score, main = "GLOSH (k = 10)")
 ```
 
 HDBSCAN calculates the same scores as part of fitting the clustering. Reuse
@@ -242,7 +242,7 @@ from a core point. These *noise points* are sometimes useful outlier
 candidates, but the label is a consequence of the chosen `eps` and `minPts` and
 provides no ranking.
 
-```{r dbscan-noise}
+```{r dbscan-noise, fig.height = 6, fig.width=5}
 db <- dbscan(x, eps = 0.45, minPts = 10)
 table(noise = db$cluster == 0, known_outlier)
 

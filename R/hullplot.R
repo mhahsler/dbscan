@@ -42,6 +42,13 @@
 #' @param xlab,ylab axis labels. The default is to use the column names of `x`
 #' or, if the data is projected, the principal components with the percentage
 #' of variance they explain.
+#' @param asp aspect ratio of the plot (y/x). The default of 1 uses the same
+#' scale on both axes so that distances are easier to judge. If the data is
+#' projected, the same scale is used for the principal components, which are
+#' in the units of the original data. Distances in the projection are then
+#' never larger than the distances in the original space, because the
+#' dropped components are not shown. Use `asp = NA` to let the plot fill
+#' the available space.
 #' @param solid,alpha draw filled polygons instead of just lines for the convex
 #' hulls? alpha controls the level of alpha shading.
 #' @param ... further parameters are passed on to [graphics::plot.default()].
@@ -107,6 +114,7 @@ hullplot <- function(x,
   main = "Convex Cluster Hulls",
   xlab = NULL,
   ylab = NULL,
+  asp = 1,
   ...) {
   ### handle d>2 by using PCA
   proj <- .project_2d(x, "x", xlab, ylab)
@@ -148,6 +156,7 @@ hullplot <- function(x,
     main = main,
     xlab = proj$xlab,
     ylab = proj$ylab,
+    asp = asp,
     ...)
 
   col_poly <- adjustcolor(col, alpha.f = alpha)
@@ -208,7 +217,8 @@ clplot <- function(x,
                    main = "Cluster Plot",
                    xlab = NULL,
                    ylab = NULL,
+                   asp = 1,
                    ...)
   hullplot(x, cl = cl, col = col, pch = pch, cex = cex, main = main,
-           xlab = xlab, ylab = ylab, hull = FALSE, ...)
+           xlab = xlab, ylab = ylab, asp = asp, hull = FALSE, ...)
 

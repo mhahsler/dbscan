@@ -18,6 +18,8 @@
 * The conversion of the minimum spanning tree into an `hclust` object (used by
   `mst_hclust()`, `mst_mrdist()`, `hdbscan()` and `GLOSH()`) now uses union-find
   and runs in near-linear time. 
+* `hullplot()` and `clplot()` gained the parameter `asp` with the default 1 so
+  distances are easier to judge. Use `asp = NA` for the previous behavior.
 * `plot()` for `hdbscan` objects gained the parameter `yscale` to show the
   y-axis of the condensed tree as `"eps"` (default) or as
   `"lambda"` (1/eps). The `scale` parameter now defaults to 1. 

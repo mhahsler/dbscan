@@ -228,20 +228,20 @@ res
 plot(res)  ## black is noise
 plot(res, lwd = 2, lend = 0)
 
-hullplot(x, res, asp = 1)
+hullplot(x, res)
 
 ### re-cut at a higher eps threshold
 res <- extractDBSCAN(res, eps_cl = .07)
 res
 plot(res)
-hullplot(x, res, asp = 1)
+hullplot(x, res)
 
 ### extract hierarchical clustering of varying density using the Xi method
 res <- extractXi(res, xi = 0.01)
 res
 
 plot(res, lwd =2)
-hullplot(x, res, asp = 1)
+hullplot(x, res)
 
 # Xi cluster structure
 res$clusters_xi

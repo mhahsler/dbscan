@@ -48,7 +48,8 @@
 #'
 #' @param x a data matrix or a [dist] object.
 #' @param minPts number of nearest neighbors used in defining the local
-#' neighborhood of a point (includes the point itself).
+#' neighborhood of a point (includes the point itself). The default of 5 is a
+#' common starting point.
 #' @param ... further arguments are passed on to [kNN()].
 #' Note: `sort` cannot be specified here since `lof()`
 #' uses always `sort = TRUE`.

@@ -60,6 +60,9 @@ Rcpp::NumericMatrix mst_dist_cpp(const NumericVector x_dist, const R_xlen_t n) {
   std::vector<R_xlen_t> parent(n);
   std::vector<double> weight(n, INFINITY);
   std::vector<bool> visited(n, false);
+  // order in which Prim's algorithm adds the nodes (1-based; attribute "order")
+  std::vector<int> visit_order;
+  visit_order.reserve(n);
 
   // first node is always the root of MST.
   parent[0] = -1;
@@ -75,6 +78,7 @@ Rcpp::NumericMatrix mst_dist_cpp(const NumericVector x_dist, const R_xlen_t n) {
     next_weight = INFINITY;
 
     visited[node] = true;
+    visit_order.push_back(node + 1);
     if (node > 0) {
       mst(node-1, 1) = parent[node] +1;
       mst(node-1, 0) = node + 1;
@@ -99,7 +103,69 @@ Rcpp::NumericMatrix mst_dist_cpp(const NumericVector x_dist, const R_xlen_t n) {
     }
   }
 
+  mst.attr("order") = IntegerVector(visit_order.begin(), visit_order.end());
+
   return(mst);
+}
+
+// Prim's Algorithm on a square (possibly asymmetric) distance matrix.
+// x(p, o) is the weight of reaching object o from the object p already in the
+// tree (row = object being processed), as in OPTICS. Nothing is symmetrized.
+// Same tie-breaking as mst_dist_cpp(): the lowest index wins.
+// Returns the MST as a matrix with columns from, to, weight; the attribute
+// "order" contains the order in which the objects were added (1-based).
+// [[Rcpp::export]]
+Rcpp::NumericMatrix mst_matrix_cpp(const NumericMatrix x) {
+  const R_xlen_t n = x.nrow();
+  if (n < 2)
+    stop("x needs to contain at least 2 objects.");
+  if (x.ncol() != n)
+    stop("x needs to be a square matrix.");
+
+  Rcpp::NumericMatrix mst = NumericMatrix(n - 1, 3);
+  colnames(mst) = CharacterVector::create("from", "to", "weight");
+
+  std::vector<R_xlen_t> parent(n, -1);
+  std::vector<double> weight(n, INFINITY);
+  std::vector<bool> visited(n, false);
+  std::vector<int> visit_order;
+  visit_order.reserve(n);
+
+  weight[0] = 0;
+  R_xlen_t next_node = 0;
+
+  while (next_node >= 0) {
+    const R_xlen_t node = next_node;
+    next_node = -1;
+    double next_weight = INFINITY;
+
+    visited[node] = true;
+    visit_order.push_back(node + 1);
+    if (node > 0) {
+      mst(node - 1, 0) = node + 1;
+      mst(node - 1, 1) = parent[node] + 1;
+      mst(node - 1, 2) = weight[node];
+    }
+
+    for (R_xlen_t i = 1; i < n; i++) {
+      if (visited[i]) continue;
+
+      const double the_weight = x(node, i);
+      if (the_weight < weight[i]) {
+        weight[i] = the_weight;
+        parent[i] = node;
+      }
+      if (weight[i] < next_weight) {
+        next_weight = weight[i];
+        next_node = i;
+      }
+    }
+
+    if ((node & 0xFFF) == 0) checkUserInterrupt();
+  }
+
+  mst.attr("order") = IntegerVector(visit_order.begin(), visit_order.end());
+  return mst;
 }
 
 // Prim's Algorithm on the mutual reachability graph computed from the data.
@@ -135,6 +201,8 @@ Rcpp::NumericMatrix mst_mrd(const NumericMatrix x, const NumericVector coredist)
   std::vector<R_xlen_t> parent(n);
   std::vector<double> weight(n, INFINITY);
   std::vector<bool> visited(n, false);
+  std::vector<int> visit_order;  // order in which nodes are added (1-based)
+  visit_order.reserve(n);
 
   parent[0] = -1;
   weight[0] = 0;
@@ -149,6 +217,7 @@ Rcpp::NumericMatrix mst_mrd(const NumericMatrix x, const NumericVector coredist)
     next_weight = INFINITY;
 
     visited[node] = true;
+    visit_order.push_back(node + 1);
     if (node > 0) {
       mst(node - 1, 1) = parent[node] + 1;
       mst(node - 1, 0) = node + 1;
@@ -184,6 +253,8 @@ Rcpp::NumericMatrix mst_mrd(const NumericMatrix x, const NumericVector coredist)
     if ((node & 0xFFF) == 0) checkUserInterrupt();
   }
 
+  mst.attr("order") = IntegerVector(visit_order.begin(), visit_order.end());
+
   return(mst);
 }
 
@@ -201,23 +272,28 @@ Rcpp::NumericMatrix mst_mrd(const NumericMatrix x, const NumericVector coredist)
 // Single link hierarchical clustering
 // used by GLOSH.R and hdbscan.R
 
-void visit(const IntegerMatrix& merge, IntegerVector& order, int i, int j, int& ind) {
-  // base case
-  if (merge(i, j) < 0) {
-    order.at(ind++) = -merge(i, j);
-  }
-  else {
-    visit(merge, order, merge(i, j) - 1, 0, ind);
-    visit(merge, order, merge(i, j) - 1, 1, ind);
-  }
-}
-
-IntegerVector extractOrder(IntegerMatrix merge){
-  IntegerVector order = IntegerVector(merge.nrow()+1);
+// Leaf order of the dendrogram (depth-first, left before right). Iterative so that
+// chain-like trees (common for single linkage) cannot overflow the call stack.
+IntegerVector extractOrder(const IntegerMatrix& merge){
+  const int n = merge.nrow() + 1;
+  IntegerVector order = IntegerVector(n);
   int ind = 0;
-  visit(merge, order, merge.nrow() - 1, 0, ind);
-  visit(merge, order, merge.nrow() - 1, 1, ind);
-  return(order);
+
+  // stack of merge entries: negative = singleton, positive = row (1-based) of merge
+  std::vector<int> stack;
+  stack.reserve(n);
+  stack.push_back(n - 1);
+  while (!stack.empty()) {
+    int v = stack.back();
+    stack.pop_back();
+    if (v < 0) {
+      order[ind++] = -v;
+    } else {
+      stack.push_back(merge(v - 1, 1)); // right is visited after left
+      stack.push_back(merge(v - 1, 0));
+    }
+  }
+  return order;
 }
 
 // [[Rcpp::export]]
@@ -229,19 +305,33 @@ List hclustMergeOrder(NumericMatrix mst, IntegerVector o){
   NumericVector left = mst(_, 0), right = mst(_, 1);
   IntegerVector left_int = as<IntegerVector>(left[o-1]), right_int = as<IntegerVector>(right[o-1]);
 
-  // Labels and resulting merge matrix
-  IntegerVector labs = -seq_len(npoints);
-  IntegerMatrix merge = IntegerMatrix(npoints - 1, 2);
-
-  // Replace singletons as negative and record merge of non-singletons as positive
-  for (int i = 0; i < npoints - 1; ++i) {
-    int lab_left = labs.at(left_int.at(i)-1), lab_right = labs.at(right_int.at(i)-1);
-    merge(i, _) = IntegerVector::create(lab_left, lab_right);
-    for (int c = 0; c < npoints; ++c){
-      if (labs.at(c) == lab_left || labs.at(c) == lab_right){
-        labs.at(c) = i+1;
-      }
+  // Union-find over the points. For the component represented by a root, label[root]
+  // is its current label in merge: -i for singleton i, or the (1-based) merge step that
+  // created it. This makes the conversion O(n * alpha(n)) instead of O(n^2).
+  std::vector<int> parent(npoints), rnk(npoints, 0), label(npoints);
+  for (int i = 0; i < npoints; ++i) {
+    parent[i] = i;
+    label[i] = -(i + 1);
+  }
+  auto find = [&parent](int x) {
+    while (parent[x] != x) {
+      parent[x] = parent[parent[x]]; // path halving
+      x = parent[x];
     }
+    return x;
+  };
+
+  IntegerMatrix merge = IntegerMatrix(npoints - 1, 2);
+  for (int i = 0; i < npoints - 1; ++i) {
+    int ra = find(left_int.at(i) - 1), rb = find(right_int.at(i) - 1);
+    // The component of the edge's second object (the parent in Prim's algorithm) is
+    // put on the left, so the leaf order is the order in which Prim adds the objects.
+    merge(i, 0) = label[rb];
+    merge(i, 1) = label[ra];
+    if (rnk[ra] < rnk[rb]) std::swap(ra, rb);
+    parent[rb] = ra;
+    if (rnk[ra] == rnk[rb]) ++rnk[ra];
+    label[ra] = i + 1;
   }
   //IntegerVector int_labels = seq_len(npoints);
   List res = List::create(

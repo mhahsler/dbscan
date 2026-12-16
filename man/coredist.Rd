@@ -6,11 +6,11 @@
 \alias{mrdist}
 \title{Core, Reachability, and Mutual Reachability Distances}
 \usage{
-coredist(x, minPts, ...)
+coredist(x, minPts = 5, ...)
 
-mrdist(x, minPts, coredist = NULL)
+mrdist(x, minPts = 5, coredist = NULL)
 
-reachdist(x, minPts, coredist = NULL)
+reachdist(x, minPts = 5, coredist = NULL)
 }
 \arguments{
 \item{x}{a data matrix (Euclidean distances are used) or a \link{dist} object
@@ -18,8 +18,9 @@ calculated with an arbitrary distance metric.}
 
 \item{minPts}{integer; the core distance of a point is the distance to its
 (\code{minPts - 1})-th nearest neighbor (\code{minPts} includes the point itself),
-as in \code{\link[=optics]{optics()}} and \code{\link[=hdbscan]{hdbscan()}}. It can be omitted for \code{reachdist()},
-\code{mrdist()}, and \code{\link[=mst_mrdist]{mst_mrdist()}} if \code{coredist} is specified.}
+as in \code{\link[=optics]{optics()}} and \code{\link[=hdbscan]{hdbscan()}}. The default of 5 is a common starting
+point. It is not used by \code{reachdist()}, \code{mrdist()}, and \code{\link[=mst_mrdist]{mst_mrdist()}} if
+\code{coredist} is specified.}
 
 \item{...}{additional arguments are passed on to \code{\link[=kNNdist]{kNNdist()}}.}
 
@@ -55,9 +56,9 @@ Additional parameters to \code{coredist()} are passed on to \code{\link[=kNNdist
 reach the point \code{o} from the point \code{p} is
 \code{rd(p, o) = max(coredist(p), d(p, o))}.
 Since \code{rd(p, o)} is in general not equal to \code{rd(o, p)}, the result is an
-asymmetric \strong{matrix} and not a \link{dist} object. \code{\link[=mst_hclust]{mst_hclust()}} accepts this
-matrix directly and symmetrizes it with the maximum, which gives the
-mutual reachability distance.
+asymmetric \strong{matrix} and not a \link{dist} object. \code{\link[=mst_hclust]{mst_hclust()}} and \code{\link[=mst_order]{mst_order()}}
+accept this matrix directly and do not symmetrize it, so
+\code{mst_order(reachdist(x, minPts))} gives the OPTICS order.
 \item \code{mrdist()}: The mutual reachability distance used by \link[=hdbscan]{HDBSCAN} is
 defined between two points as
 \code{mrd(a, b) = max(coredist(a), coredist(b), dist(a, b))}.
@@ -112,13 +113,15 @@ Other HDBSCAN functions:
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=glosh]{glosh()}},
 \code{\link[=hdbscan]{hdbscan()}},
-\code{\link[=mst_hclust]{mst_hclust()}}
+\code{\link[=mst_hclust]{mst_hclust()}},
+\code{\link[=mst_order]{mst_order()}}
 
 Other clustering functions:
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=ncluster]{ncluster()}},
 \code{\link[=optics]{optics()}},
 \code{\link[=sNNclust]{sNNclust()}}

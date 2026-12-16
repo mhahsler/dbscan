@@ -10,7 +10,7 @@
 \usage{
 hdbscan(
   x,
-  minPts,
+  minPts = 5,
   min_cluster_size = minPts,
   cluster_selection_epsilon = 0,
   gen_hdbscan_tree = FALSE,
@@ -39,7 +39,8 @@ hdbscan(
 \item{x}{a data matrix (Euclidean distances are used) or a \link{dist} object
 calculated with an arbitrary distance metric.}
 
-\item{minPts}{integer; Main parameter to control density estimate smoothing.}
+\item{minPts}{integer; Main parameter to control density estimate smoothing.
+The default of 5 is a common starting point.}
 
 \item{min_cluster_size}{integer; The minimum clusters size used for stability
 calculation. HDBSCAN* uses \code{min_cluster_size=minPts}, but
@@ -318,13 +319,15 @@ Other HDBSCAN functions:
 \code{\link[=coredist]{coredist()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=glosh]{glosh()}},
-\code{\link[=mst_hclust]{mst_hclust()}}
+\code{\link[=mst_hclust]{mst_hclust()}},
+\code{\link[=mst_order]{mst_order()}}
 
 Other clustering functions:
 \code{\link[=coredist]{coredist()}},
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=ncluster]{ncluster()}},
 \code{\link[=optics]{optics()}},
 \code{\link[=sNNclust]{sNNclust()}}

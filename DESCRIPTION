@@ -79,6 +79,7 @@ Collate:
     'jpclust.R'
     'kNN.R'
     'kNNdist.R'
+    'leader.R'
     'moons.R'
     'mst.R'
     'ncluster.R'

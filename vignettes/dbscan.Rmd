@@ -118,7 +118,7 @@ starting point is:
 1. Choose `minPts` based on the smallest dense group that should count as a
    cluster. For low-dimensional data, the number of dimensions plus one is a
    common lower bound; larger values produce smoother, more conservative
-   results.
+   results. A popular starting point is 4 or 5.
 2. Inspect the sorted distance to each point's `minPts - 1` nearest neighbor.
 3. Choose `eps` near a visible bend where the distances begin to increase
    rapidly.

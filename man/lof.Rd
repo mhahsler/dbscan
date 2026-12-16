@@ -11,7 +11,8 @@ lof(x, minPts = 5, ...)
 \item{x}{a data matrix or a \link{dist} object.}
 
 \item{minPts}{number of nearest neighbors used in defining the local
-neighborhood of a point (includes the point itself).}
+neighborhood of a point (includes the point itself). The default of 5 is a
+common starting point.}
 
 \item{...}{further arguments are passed on to \code{\link[=kNN]{kNN()}}.
 Note: \code{sort} cannot be specified here since \code{lof()}

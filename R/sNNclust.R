@@ -53,7 +53,8 @@
 #' @param eps Two objects are only reachable from each other if they share at
 #' least `eps` nearest neighbors. Note: this is different from the `eps` in DBSCAN!
 #' @param minPts minimum number of points that share at least `eps`
-#' nearest neighbors for a point to be considered a core points.
+#' nearest neighbors for a point to be considered a core points. The default of
+#' 5 is a common starting point.
 #' @param borderPoints should border points be assigned to clusters like in
 #' [DBSCAN]?
 #' @param ...  additional arguments are passed on to the k nearest neighbor
@@ -86,7 +87,7 @@
 #' clplot(DS3, cl)
 #'
 #' @export
-sNNclust <- function(x, k, eps, minPts, borderPoints = TRUE, ...) {
+sNNclust <- function(x, k, eps, minPts = 5, borderPoints = TRUE, ...) {
   nn <- sNN(x, k = k, jp = TRUE, ...)
 
   # convert into a frNN object which already enforces eps

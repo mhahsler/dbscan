@@ -129,7 +129,7 @@
 #' core distance of a point is the distance to its (`minPts - 1`)-th nearest
 #' neighbor (`minPts` includes the point itself). It is used to calculate the
 #' reachability distances and controls the smoothness of the reachability
-#' plot. Default is 5 points.
+#' plot. The default of 5 is a common starting point.
 #' @param eps_cl Threshold to identify clusters (`eps_cl <= eps`).
 #' @param xi Steepness threshold between 0 and 1 (exclusive) to identify
 #' clusters hierarchically using the Xi method.

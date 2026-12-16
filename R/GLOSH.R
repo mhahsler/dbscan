@@ -40,7 +40,9 @@
 #' @family Outlier Detection Functions
 #'
 #' @param x an [hclust] object, data matrix, or [dist] object.
-#' @param k size of the neighborhood.
+#' @param k size of the neighborhood. It corresponds to `minPts` in [hdbscan()]
+#'   (the point itself is included), so `glosh(x, k)` gives the same scores as
+#'   `hdbscan(x, minPts = k)$outlier_scores`.
 #' @param ... further arguments are passed on to [kNN()].
 #' @return A numeric vector of length equal to the size of the original data
 #' set containing GLOSH values for all data points.

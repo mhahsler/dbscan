@@ -1,13 +1,15 @@
 test_that("HDBSCAN", {
   data("iris")
 
-  ## minPts not given
-  expect_error(hdbscan(iris))
-
   ## Expects numerical data; species is factor
+  expect_error(hdbscan(iris))
   expect_error(dbscan(iris, minPts = 4))
 
   iris <- as.matrix(iris[,1:4])
+
+  ## minPts defaults to 5
+  expect_equal(hdbscan(iris)$minPts, 5)
+  expect_equal(hdbscan(iris)$cluster, hdbscan(iris, minPts = 5)$cluster)
 
   res <- hdbscan(iris, minPts = 4)
   expect_length(res$cluster, nrow(iris))
@@ -15,7 +17,7 @@ test_that("HDBSCAN", {
 
   ## expected result of table(res$cluster) is:
   expect_identical(table(res$cluster, dnn = NULL),
-                    as.table(c("1" = 100L, "2" = 50L)))
+                    as.table(c("1" = 50L, "2" = 100L)))
 
   ## compare on moons data
   data("moons")

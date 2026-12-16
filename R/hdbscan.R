@@ -153,6 +153,7 @@
 #' @param x a data matrix (Euclidean distances are used) or a [dist] object
 #' calculated with an arbitrary distance metric.
 #' @param minPts integer; Main parameter to control density estimate smoothing.
+#' The default of 5 is a common starting point.
 #' @param min_cluster_size integer; The minimum clusters size used for stability
 #'   calculation. HDBSCAN* uses `min_cluster_size=minPts`, but
 #'   it can be decoupled for better results. See Details Section.
@@ -262,7 +263,7 @@
 #' hullplot(epsilon_data, cl$cluster, main = "HDBSCAN")
 #' @export
 hdbscan <- function(x,
-                    minPts,
+                    minPts = 5,
                     min_cluster_size = minPts,
                     cluster_selection_epsilon = 0.0,
                     gen_hdbscan_tree = FALSE,

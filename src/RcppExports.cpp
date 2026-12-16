@@ -403,6 +403,23 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// leader_int
+List leader_int(NumericMatrix data, double eps, int type, int bucketSize, int splitRule, int shrinkRule, double approx);
+RcppExport SEXP _dbscan_leader_int(SEXP dataSEXP, SEXP epsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
+    Rcpp::traits::input_parameter< int >::type type(typeSEXP);
+    Rcpp::traits::input_parameter< int >::type bucketSize(bucketSizeSEXP);
+    Rcpp::traits::input_parameter< int >::type splitRule(splitRuleSEXP);
+    Rcpp::traits::input_parameter< int >::type shrinkRule(shrinkRuleSEXP);
+    Rcpp::traits::input_parameter< double >::type approx(approxSEXP);
+    rcpp_result_gen = Rcpp::wrap(leader_int(data, eps, type, bucketSize, splitRule, shrinkRule, approx));
+    return rcpp_result_gen;
+END_RCPP
+}
 // lof_kNN
 List lof_kNN(NumericMatrix data, int minPts, int type, int bucketSize, int splitRule, int shrinkRule, double approx);
 RcppExport SEXP _dbscan_lof_kNN(SEXP dataSEXP, SEXP minPtsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
@@ -455,6 +472,17 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< const NumericVector >::type x_dist(x_distSEXP);
     Rcpp::traits::input_parameter< const R_xlen_t >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(mst_dist_cpp(x_dist, n));
+    return rcpp_result_gen;
+END_RCPP
+}
+// mst_matrix_cpp
+Rcpp::NumericMatrix mst_matrix_cpp(const NumericMatrix x);
+RcppExport SEXP _dbscan_mst_matrix_cpp(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const NumericMatrix >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(mst_matrix_cpp(x));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -568,10 +596,12 @@ static const R_CallMethodDef CallEntries[] = {
     {"_dbscan_extractSemiSupervised", (DL_FUNC) &_dbscan_extractSemiSupervised, 5},
     {"_dbscan_kNN_query_int", (DL_FUNC) &_dbscan_kNN_query_int, 8},
     {"_dbscan_kNN_int", (DL_FUNC) &_dbscan_kNN_int, 7},
+    {"_dbscan_leader_int", (DL_FUNC) &_dbscan_leader_int, 7},
     {"_dbscan_lof_kNN", (DL_FUNC) &_dbscan_lof_kNN, 7},
     {"_dbscan_mrd", (DL_FUNC) &_dbscan_mrd, 2},
     {"_dbscan_lt_pos_cpp", (DL_FUNC) &_dbscan_lt_pos_cpp, 4},
     {"_dbscan_mst_dist_cpp", (DL_FUNC) &_dbscan_mst_dist_cpp, 2},
+    {"_dbscan_mst_matrix_cpp", (DL_FUNC) &_dbscan_mst_matrix_cpp, 1},
     {"_dbscan_mst_mrd", (DL_FUNC) &_dbscan_mst_mrd, 2},
     {"_dbscan_hclustMergeOrder", (DL_FUNC) &_dbscan_hclustMergeOrder, 2},
     {"_dbscan_optics_int", (DL_FUNC) &_dbscan_optics_int, 9},

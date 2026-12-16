@@ -49,6 +49,7 @@ Other clustering functions:
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=optics]{optics()}},
 \code{\link[=sNNclust]{sNNclust()}}
 }

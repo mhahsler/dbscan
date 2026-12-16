@@ -2,15 +2,15 @@
 % Please edit documentation in R/mst.R
 \name{mst_hclust}
 \alias{mst_hclust}
-\alias{mst_dist}
 \alias{mst_mrdist}
+\alias{mst_dist}
 \title{Minimum Spanning Tree Hierarchies}
 \usage{
 mst_hclust(x)
 
-mst_dist(x)
+mst_mrdist(x, minPts = 5, coredist = NULL)
 
-mst_mrdist(x, minPts, coredist = NULL)
+mst_dist(x)
 }
 \arguments{
 \item{x}{for \code{mst_hclust()} a \link{dist} object or a square numeric matrix
@@ -19,11 +19,12 @@ least two objects. For \code{mst_mrdist()} a data matrix (or an object that can 
 converted to a numeric matrix) with finite values.}
 
 \item{minPts}{integer; minimum number of points used to calculate the core
-distances (see \code{\link[=coredist]{coredist()}}). It can be omitted if \code{coredist} is specified.
-If given, it is stored in the result.}
+distances (see \code{\link[=coredist]{coredist()}}). The default of 5 is a common starting point.
+It is not used if \code{coredist} is specified, but it is stored in the result
+if it is given.}
 
 \item{coredist}{optional vector with the core distance of each point. If
-\code{NULL}, then it is calculated with \code{\link[=coredist]{coredist()}} (and \code{minPts} is required).}
+\code{NULL}, then it is calculated with \code{\link[=coredist]{coredist()}} using \code{minPts}.}
 }
 \value{
 an \link{hclust} object representing the single-linkage hierarchy
@@ -31,14 +32,9 @@ of the MST. Note: the rows of the \code{merge} matrix keep
 the order in which the MST was built and are \strong{not} normalized to the
 convention documented in \link{hclust} (singletons before clusters, singletons in
 increasing index order, clusters in increasing step order).
-The raw order is kept so that cluster ids stay consistent with \code{\link[=hdbscan]{hdbscan()}}.
-Code that relies on this convention (e.g., other packages reading \verb{$merge}
-directly) may fail or give unexpected results. The \code{method} component is
-\code{"robust single"}. \code{dist.method} is taken from the \code{"method"} attribute of
-\code{x} for \code{mst_hclust()} (it is omitted if \code{x} has none; it is
-\code{"symmetrized (max)"} for an asymmetric matrix) and is
-\code{"mutual reachability (euclidean)"} for \code{mst_mrdist()}.
-\code{mst_mrdist()} also stores \code{minPts} in the result (if specified).
+The raw order is kept so that cluster ids stay consistent with \code{\link[=hdbscan]{hdbscan()}},
+but code that relies on this convention (e.g., other packages reading \verb{$merge}
+directly) may fail or give unexpected results.
 }
 \description{
 Computes the minimum spanning tree (MST) of a graph with Prim's algorithm
@@ -46,13 +42,15 @@ and returns it as a single-linkage hierarchy (\link{hclust} object).
 }
 \details{
 \itemize{
-\item \code{mst_hclust()} computes the MST of the complete graph defined by a \link{dist}
+\item \code{mst_hclust()} is a general function that converts a distance object into
+its MST and the corresponding single-linkage hierarchy.
+\code{\link[=hdbscan]{hdbscan()}} uses it when it is given a distance object (or
+matrix), applied to the mutual reachability distances (see \code{\link[=mrdist]{mrdist()}}).
+\code{\link[=extractFOSC]{extractFOSC()}} extracts the stable clusters from the resulting hierarchy.
+It computes the MST of the complete graph defined by a \link{dist}
 object or by a square distance matrix. A matrix may be \strong{asymmetric}, like
-the result of \code{\link[=reachdist]{reachdist()}}. Then it is made symmetric first by using the
-larger of the two distances \code{max(x[i, j], x[j, i])} (for \code{\link[=reachdist]{reachdist()}} this is
-the mutual reachability distance, see \code{\link[=mrdist]{mrdist()}}). The matrix needs finite
-values and a diagonal of 0.
-\item \code{mst_dist()} is the previous name of \code{mst_hclust()} and is deprecated.
+the result of \code{\link[=reachdist]{reachdist()}}.
+The matrix needs finite values and a diagonal of 0.
 \item \code{mst_mrdist()} computes the MST of the graph of mutual reachability
 distances (see \code{\link[=mrdist]{mrdist()}}) directly from a data matrix and \code{minPts}. The
 core distances are calculated first (see \code{\link[=coredist]{coredist()}}). The mutual
@@ -61,6 +59,7 @@ matrix is created}. This saves memory (\eqn{O(n d)} instead of
 \eqn{O(n^2)}) and is used by \code{\link[=hdbscan]{hdbscan()}} for data matrices. The result is
 the same as \code{mst_hclust(mrdist(x, minPts))}. Only Euclidean distances are
 supported.
+\item \code{mst_dist()} is the previous name of \code{mst_hclust()} and is deprecated.
 }
 
 MSTs are not unique if there are ties in the distances. Many ties are very
@@ -82,24 +81,22 @@ plot(hc_mr)
 
 ## MST of the mutual reachability graph without creating the distance matrix.
 hc_mr2 <- mst_mrdist(moons, minPts = 5)
+plot(hc_mr2)
 
-## same as
-all.equal(hc_mr$merge, hc_mr2$merge)
-
-## An asymmetric reachability distance matrix is symmetrized with the
-## maximum. This results in the mutual reachability distance.
+## Use an asymmetric reachability distance matrix (OPTICS)
 rd <- reachdist(moons, minPts = 5)
 hc_rd <- mst_hclust(rd)
-all.equal(hc_rd$merge, hc_mr$merge)
+plot(hc_rd)
 
-## mst_dist() is the deprecated name of mst_hclust()
-suppressWarnings(mst_dist(d))
+# same order as OPTICS
+all.equal(hc_rd$order, optics(moons, minPts = 5)$order)
 }
 \seealso{
 Other HDBSCAN functions:
 \code{\link[=coredist]{coredist()}},
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=glosh]{glosh()}},
-\code{\link[=hdbscan]{hdbscan()}}
+\code{\link[=hdbscan]{hdbscan()}},
+\code{\link[=mst_order]{mst_order()}}
 }
 \concept{HDBSCAN functions}

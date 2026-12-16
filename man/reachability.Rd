@@ -4,13 +4,11 @@
 \alias{reachability}
 \alias{reachability_plot}
 \alias{print.reachability}
-\alias{as.reachability.dendrogram}
 \alias{plot.reachability}
+\alias{as.reachability.dendrogram}
 \alias{as.reachability}
 \title{Reachability Plots and Distances in OPTICS Order}
 \usage{
-\method{as.reachability}{dendrogram}(object, ...)
-
 \method{plot}{reachability}(
   x,
   order_labels = FALSE,
@@ -22,18 +20,13 @@
   ...
 )
 
+\method{as.reachability}{dendrogram}(object, ...)
+
 as.reachability(object, ...)
 
 \method{print}{reachability}(x, ...)
 }
 \arguments{
-\item{object}{any object that can be coerced to class
-\code{reachability}, such as an object of class \link{optics} or \link[stats:dendrogram]{stats::dendrogram}.}
-
-\item{...}{for \code{plot()} graphical parameters are passed on to
-\code{\link[graphics:plot.default]{graphics::plot.default()}}.
-or arguments for other methods.}
-
 \item{x}{object of class \code{reachability}.}
 
 \item{order_labels}{whether to plot text labels for each points reachability
@@ -51,6 +44,13 @@ drawn at the top of the plot.}
 
 \item{type}{plot type passed on to \code{plot()}. The default \code{"h"} draws
 vertical bars. You can increase \code{lwd} to increase the width of the bars.}
+
+\item{...}{for \code{plot()} graphical parameters are passed on to
+\code{\link[graphics:plot.default]{graphics::plot.default()}}.
+or arguments for other methods.}
+
+\item{object}{any object that can be coerced to class
+\code{reachability}, such as an object of class \link{optics} or \link[stats:dendrogram]{stats::dendrogram}.}
 }
 \value{
 An object of class \code{reachability} with components:

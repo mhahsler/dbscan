@@ -120,7 +120,8 @@
 #' @param eps size (radius) of the epsilon neighborhood. Can be omitted if
 #' `x` is a frNN object.
 #' @param minPts number of minimum points required in the eps neighborhood for
-#' core points (including the point itself).
+#' core points (including the point itself). The default of 5 is a common
+#' starting point.
 #' @param weights numeric; weights for the data points. Only needed to perform
 #' weighted clustering. The sum of the weights of the points in an eps
 #' neighborhood (instead of their number) is compared to `minPts`.

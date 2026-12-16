@@ -79,7 +79,7 @@ pairs(x, col = db$cluster + 1L)
 
 OPTICS
 ```{r}
-opt <- optics(x, minPts = 4)
+opt <- optics(x, minPts = 5)
 opt
 ```
 
@@ -93,7 +93,7 @@ plot(opt, type = "h")
 HDBSCAN
 
 ```{r}
-hdb <- hdbscan(x, minPts = 4)
+hdb <- hdbscan(x, minPts = 5)
 hdb
 ```
 

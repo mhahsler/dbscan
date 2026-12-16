@@ -5,7 +5,7 @@
 \alias{snnclust}
 \title{Shared Nearest Neighbor Clustering}
 \usage{
-sNNclust(x, k, eps, minPts, borderPoints = TRUE, ...)
+sNNclust(x, k, eps, minPts = 5, borderPoints = TRUE, ...)
 }
 \arguments{
 \item{x}{a data matrix/data.frame (Euclidean distance is used), a
@@ -18,7 +18,8 @@ shared NN graph.}
 least \code{eps} nearest neighbors. Note: this is different from the \code{eps} in DBSCAN!}
 
 \item{minPts}{minimum number of points that share at least \code{eps}
-nearest neighbors for a point to be considered a core points.}
+nearest neighbors for a point to be considered a core points. The default of
+5 is a common starting point.}
 
 \item{borderPoints}{should border points be assigned to clusters like in
 \link{DBSCAN}?}
@@ -83,6 +84,7 @@ Other clustering functions:
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=ncluster]{ncluster()}},
 \code{\link[=optics]{optics()}}
 }

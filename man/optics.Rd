@@ -39,7 +39,7 @@ reachability structure. \code{NULL} is treated as \code{Inf}. See details.}
 core distance of a point is the distance to its (\code{minPts - 1})-th nearest
 neighbor (\code{minPts} includes the point itself). It is used to calculate the
 reachability distances and controls the smoothness of the reachability
-plot. Default is 5 points.}
+plot. The default of 5 is a common starting point.}
 
 \item{...}{additional arguments are passed on to fixed-radius nearest
 neighbor search algorithm. See \code{\link[=frNN]{frNN()}} for details on how to
@@ -274,6 +274,7 @@ Other clustering functions:
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=ncluster]{ncluster()}},
 \code{\link[=sNNclust]{sNNclust()}}
 }

@@ -18,9 +18,9 @@
 #' reach the point `o` from the point `p` is
 #' `rd(p, o) = max(coredist(p), d(p, o))`.
 #' Since `rd(p, o)` is in general not equal to `rd(o, p)`, the result is an
-#' asymmetric **matrix** and not a [dist] object. [mst_hclust()] accepts this
-#' matrix directly and symmetrizes it with the maximum, which gives the
-#' mutual reachability distance.
+#' asymmetric **matrix** and not a [dist] object. [mst_hclust()] and [mst_order()]
+#' accept this matrix directly and do not symmetrize it, so
+#' `mst_order(reachdist(x, minPts))` gives the OPTICS order.
 #'
 #' * `mrdist()`: The mutual reachability distance used by [HDBSCAN][hdbscan] is
 #' defined between two points as
@@ -46,8 +46,9 @@
 #'   calculated with an arbitrary distance metric.
 #' @param minPts integer; the core distance of a point is the distance to its
 #'   (`minPts - 1`)-th nearest neighbor (`minPts` includes the point itself),
-#'   as in [optics()] and [hdbscan()]. It can be omitted for `reachdist()`,
-#'   `mrdist()`, and [mst_mrdist()] if `coredist` is specified.
+#'   as in [optics()] and [hdbscan()]. The default of 5 is a common starting
+#'   point. It is not used by `reachdist()`, `mrdist()`, and [mst_mrdist()] if
+#'   `coredist` is specified.
 #' @param coredist numeric vector with precomputed core distances (optional),
 #'   one for each point in `x`.
 #' @param ... additional arguments are passed on to [kNNdist()].
@@ -97,17 +98,14 @@ NULL
 
 #' @rdname coredist
 #' @export
-coredist <- function(x, minPts, ...)
+coredist <- function(x, minPts = 5, ...)
   kNNdist(x, k = minPts - 1, ...)
 
 #' @rdname coredist
 #' @export
-mrdist <- function(x, minPts, coredist = NULL) {
-  if (is.null(coredist)) {
-    if (missing(minPts))
-      stop("minPts is required if coredist is not specified.")
+mrdist <- function(x, minPts = 5, coredist = NULL) {
+  if (is.null(coredist))
     minPts <- .validate_integer_scalar(minPts, "minPts", min = 2)
-  }
 
   if (inherits(x, "dist")) {
     .check_dist(x)
@@ -135,12 +133,9 @@ mrdist <- function(x, minPts, coredist = NULL) {
 
 #' @rdname coredist
 #' @export
-reachdist <- function(x, minPts, coredist = NULL) {
-  if (is.null(coredist)) {
-    if (missing(minPts))
-      stop("minPts is required if coredist is not specified.")
+reachdist <- function(x, minPts = 5, coredist = NULL) {
+  if (is.null(coredist))
     minPts <- .validate_integer_scalar(minPts, "minPts", min = 2)
-  }
 
   if (inherits(x, "dist")) {
     .check_dist(x)

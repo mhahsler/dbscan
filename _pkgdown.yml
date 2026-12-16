@@ -21,10 +21,15 @@ reference:
   - hdbscan
   - extractFOSC
   - mst_hclust
+  - mst_order
 - subtitle: Core and Reachability Distances
   desc: Core, reachability, and mutual reachability distances used by OPTICS and HDBSCAN.
   contents:
   - coredist
+- subtitle: Leader Clustering
+  desc: Fast single-pass clustering with leaders and a fixed radius.
+  contents:
+  - leader
 - subtitle: Shared Nearest Neighbor Clustering
   desc: Clustering based on shared nearest neighbor graphs.
   contents:

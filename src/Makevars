@@ -9,6 +9,7 @@ SOURCES = \
 	kNN.cpp connectedComps.cpp \
 	frNN.cpp regionQuery.cpp density.cpp \
 	dbscan.cpp \
+	leader.cpp \
 	optics.cpp \
 	JP.cpp \
 	hdbscan.cpp \

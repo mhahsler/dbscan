@@ -20,7 +20,9 @@ test_that("coredist, reachdist, and mrdist are consistent", {
   expect_equal(as.matrix(mrd)[2, 5], max(cd[2], cd[5], d[2, 5]))
   expect_equal(mrdist(x, coredist = cd), mrd)
 
-  expect_error(reachdist(x), "minPts")
-  expect_error(mrdist(x), "minPts")
+  # minPts defaults to 5
+  expect_equal(reachdist(x), reachdist(x, minPts = 5))
+  expect_equal(mrdist(x), mrdist(x, minPts = 5))
+  expect_equal(coredist(x), coredist(x, minPts = 5))
   expect_error(reachdist(x, coredist = cd[1:3]), "coredist")
 })

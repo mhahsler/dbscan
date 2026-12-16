@@ -223,6 +223,7 @@ Other clustering functions:
 \code{\link[=dbscan]{dbscan()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=ncluster]{ncluster()}},
 \code{\link[=optics]{optics()}},
 \code{\link[=sNNclust]{sNNclust()}}
@@ -231,7 +232,8 @@ Other HDBSCAN functions:
 \code{\link[=coredist]{coredist()}},
 \code{\link[=glosh]{glosh()}},
 \code{\link[=hdbscan]{hdbscan()}},
-\code{\link[=mst_hclust]{mst_hclust()}}
+\code{\link[=mst_hclust]{mst_hclust()}},
+\code{\link[=mst_order]{mst_order()}}
 }
 \author{
 Matt Piekenbrock

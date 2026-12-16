@@ -311,5 +311,6 @@ test_that("reachdist() gives the asymmetric OPTICS reachability distances", {
     min(rd[o[seq_len(i - 1)], o[i]]), numeric(1))
   expect_equal(res$reachdist[o][-1], expected)
 
-  expect_error(reachdist(x), "minPts")
+  # minPts defaults to 5
+  expect_equal(reachdist(x), reachdist(x, minPts = 5))
 })

@@ -65,7 +65,8 @@ test_that("extractFOSC cluster_selection_epsilon", {
     cl <- extractFOSC(mrdist(moons, 5) |> mst_hclust(), minPts = 5,
                       cluster_selection_epsilon = eps)$cluster
     # same partition (cluster ids may differ)
-    expect_equal(as.integer(factor(h$cluster)) , as.integer(factor(cl)))
+    expect_equal(nrow(unique(cbind(h$cluster, cl))), length(unique(h$cluster)))
+    expect_equal(length(unique(h$cluster)), length(unique(cl)))
     expect_equal(extractFOSC(h, cluster_selection_epsilon = eps)$cluster, cl)
   }
   # default unchanged
@@ -149,14 +150,15 @@ test_that("minPts is optional if coredist is given", {
   expect_equal(mrdist(x, coredist = cd), mrdist(x, minPts = 4, coredist = cd))
   expect_equal(mrdist(dist(x), coredist = cd), mrdist(x, minPts = 4, coredist = cd),
                ignore_attr = "call")
-  expect_error(mrdist(x), "minPts is required")
+  expect_equal(mrdist(x), mrdist(x, minPts = 5))  # default minPts
   expect_error(mrdist(x, minPts = 1))
 
   hc <- mst_mrdist(x, coredist = cd)
   expect_equal(hc$merge, mst_mrdist(x, 4, coredist = cd)$merge)
   expect_null(hc$minPts)
   expect_equal(mst_mrdist(x, 4, coredist = cd)$minPts, 4L)
-  expect_error(mst_mrdist(x), "minPts is required")
+  expect_equal(mst_mrdist(x)$merge, mst_mrdist(x, minPts = 5)$merge)  # default minPts
+  expect_equal(mst_mrdist(x)$minPts, 5L)
   expect_error(mst_mrdist(x, minPts = 1, coredist = cd))
 })
 
@@ -209,14 +211,21 @@ test_that("mst_hclust works on distance matrices", {
   expect_equal(mst_hclust(as.matrix(d))$height, mst_hclust(d)$height)
   expect_equal(mst_hclust(as.matrix(d))$labels, letters[1:20])
 
-  # asymmetric reachability distances are symmetrized to mutual reachability
+  # an asymmetric matrix is not symmetrized: x[p, o] is the weight of reaching
+  # o from p, so the result is the OPTICS order and reachability
   rd <- reachdist(x, minPts = 4)
   expect_false(isSymmetric(rd))
   hc <- mst_hclust(rd)
-  ref <- mst_hclust(mrdist(x, minPts = 4))
-  expect_equal(hc$merge, ref$merge)
-  expect_equal(hc$height, ref$height)
-  expect_equal(hc$dist.method, "symmetrized (max)")
+  expect_s3_class(hc, "hclust")
+  expect_equal(sort(hc$order), 1:20)
+  res <- optics(x, minPts = 4)
+  o <- mst_order(rd)
+  expect_equal(o$order, res$order)
+  expect_equal(res$reachdist[o$order[-1]], unname(o$mst[, "weight"]))
+  expect_equal(sort(hc$height), sort(unname(o$mst[, "weight"])))
+  # differs from the (symmetric) mutual reachability distance
+  expect_false(isTRUE(all.equal(hc$height, mst_hclust(mrdist(x, minPts = 4))$height)))
+  expect_null(hc$dist.method)
 
   # invalid matrices
   m <- as.matrix(d)
@@ -235,4 +244,131 @@ test_that("mst_dist is deprecated", {
   d <- dist(cbind(c(0, 1, 3, 7)))
   expect_warning(hc <- mst_dist(d), "deprecated")
   expect_equal(hc$merge, mst_hclust(d)$merge)
+})
+
+# Reference implementation of the previous O(n^2) conversion of an MST into
+# merge, height and order (relabels all points at every merge, recursive order).
+ref_hclust_merge_order <- function(m, o) {
+  n <- nrow(m) + 1L
+  left <- m[o, 1]
+  right <- m[o, 2]
+  labs <- -seq_len(n)
+  merge <- matrix(0L, n - 1L, 2L)
+  for (i in seq_len(n - 1L)) {
+    ll <- labs[left[i]]
+    lr <- labs[right[i]]
+    # the component of the second endpoint (the parent in Prim's algorithm) is the
+    # left child (as in scikit-learn and ELKI)
+    merge[i, ] <- c(lr, ll)
+    labs[labs == ll | labs == lr] <- i
+  }
+  visit <- function(v) {
+    if (v < 0) return(-v)
+    c(visit(merge[v, 1]), visit(merge[v, 2]))
+  }
+  list(merge = merge, height = unname(m[o, 3]), order = visit(n - 1L))
+}
+
+test_that("hclustMergeOrder matches the reference implementation", {
+  check <- function(m) {
+    o <- order(m[, 3])
+    res <- hclustMergeOrder(m, o)
+    ref <- ref_hclust_merge_order(m, o)
+    expect_identical(res$merge, ref$merge)
+    expect_identical(res$height, ref$height)
+    expect_identical(res$order, ref$order)
+    expect_equal(sort(res$order), seq_len(nrow(m) + 1L))
+  }
+
+  set.seed(1234)
+  for (n in c(2, 3, 10, 100, 500)) {
+    x <- matrix(rnorm(n * 2), ncol = 2)
+    check(dbscan:::mst_dist_cpp(dist(x), n))
+  }
+
+  # many ties (integer grid)
+  x <- as.matrix(expand.grid(1:12, 1:12))
+  check(dbscan:::mst_dist_cpp(dist(x), nrow(x)))
+
+  # chain-like tree: every merge adds one point to the same cluster
+  n <- 300
+  chain <- cbind(from = 2:n, to = 1:(n - 1), weight = as.numeric(1:(n - 1)))
+  check(chain)
+
+  # star and shuffled edge order (MST rows not in any special order)
+  star <- cbind(from = 2:50, to = 1, weight = runif(49))
+  check(star)
+  check(chain[sample(nrow(chain)), ])
+})
+
+test_that("hclustMergeOrder handles a very deep tree without stack overflow", {
+  n <- 200000
+  chain <- cbind(from = 2:n, to = 1:(n - 1), weight = as.numeric(1:(n - 1)))
+  res <- hclustMergeOrder(chain, seq_len(n - 1L))
+  expect_equal(nrow(res$merge), n - 1L)
+  expect_equal(length(unique(res$order)), n)
+})
+
+test_that("mst_order", {
+  set.seed(1234)
+  x <- cbind(rnorm(40), rnorm(40))
+  d <- dist(x)
+
+  o <- mst_order(d)
+  expect_equal(sort(o$order), 1:40)
+  expect_equal(o$order[1], 1L)
+  expect_equal(dim(o$mst), c(39L, 3L))
+  expect_equal(colnames(o$mst), c("from", "to", "weight"))
+
+  # row k connects the k-th added object to an object that is already in the tree
+  expect_equal(o$mst[, "from"], as.numeric(o$order[-1]))
+  pos <- match(o$mst[, "to"], o$order)
+  expect_true(all(pos < seq_len(39) + 1L))
+
+  # same tree (and total weight) as mst_hclust()
+  expect_equal(sort(o$mst[, "weight"]), sort(mst_hclust(d)$height))
+  expect_equal(sum(o$mst[, "weight"]), sum(mst_hclust(d)$height))
+
+  # edge weights are the distances between the connected objects
+  dm <- as.matrix(d)
+  expect_equal(unname(o$mst[, "weight"]),
+               dm[cbind(o$mst[, "from"], o$mst[, "to"])])
+
+  # matches the order of OPTICS with unrestricted eps (asymmetric reachability
+  # distances are not symmetrized)
+  for (k in c(2, 5))
+    expect_equal(mst_order(reachdist(x, minPts = k))$order,
+                 optics(x, minPts = k)$order)
+
+  # matrix input, labels, smallest case, and invalid input
+  expect_equal(mst_order(dm)$order, o$order)
+  xl <- x; rownames(xl) <- paste0("p", 1:40)
+  expect_equal(mst_order(dist(xl))$labels, rownames(xl))
+  expect_equal(mst_order(dist(c(0, 3)))$order, 1:2)
+  expect_error(mst_order(dist(1)))
+})
+
+test_that("the leaf order of the hierarchy is the order in which Prim's algorithm adds the objects", {
+  set.seed(1234)
+  x <- matrix(rnorm(120), ncol = 2)
+  d <- dist(x)
+  expect_equal(mst_hclust(d)$order, mst_order(d)$order)
+
+  # OPTICS (asymmetric reachability distances), also with ties (integer grid)
+  expect_equal(mst_hclust(reachdist(x, minPts = 5))$order, optics(x, minPts = 5)$order)
+  g <- as.matrix(expand.grid(1:8, 1:8))
+  expect_equal(mst_hclust(dist(g))$order, mst_order(dist(g))$order)
+
+  # HDBSCAN* hierarchy
+  expect_equal(mst_mrdist(x, minPts = 5)$order, mst_order(mrdist(x, minPts = 5))$order)
+  expect_equal(mst_hclust(mrdist(x, minPts = 5))$order, mst_order(mrdist(x, minPts = 5))$order)
+
+  # the left child of every merge is the component that was already in the tree:
+  # it contains the object that was added first
+  hc <- mst_mrdist(x, minPts = 5)
+  rank <- match(seq_len(nrow(x)), hc$order)
+  members <- function(v) if (v < 0) -v else c(members(hc$merge[v, 1]), members(hc$merge[v, 2]))
+  expect_true(all(vapply(seq_len(nrow(hc$merge)), function(i) {
+    min(rank[members(hc$merge[i, 1])]) < min(rank[members(hc$merge[i, 2])])
+  }, logical(1))))
 })

@@ -10,7 +10,7 @@ kNNdist(x, k, all = FALSE, ...)
 kNNdistplot(
   x,
   k,
-  minPts,
+  minPts = 5,
   type = "l",
   xlab = NULL,
   ylab = NULL,
@@ -34,7 +34,9 @@ parameters are passed on to \code{\link[graphics:plot.default]{graphics::plot.de
 \code{\link[graphics:matplot]{graphics::matplot()}} if several values of \code{k} are given).}
 
 \item{minPts}{to use a k-NN plot to determine a suitable \code{eps} value for \code{\link[=dbscan]{dbscan()}},
-\code{minPts} used in dbscan can be specified and will set \code{k = minPts - 1}.}
+\code{minPts} used in dbscan can be specified and will set \code{k = minPts - 1}.
+It is only used if \code{k} is missing. The default of 5 is a common starting
+point.}
 
 \item{type, xlab, ylab}{plot type and axis labels for \code{kNNdistplot()}. The
 default \code{NULL} for \code{xlab} and \code{ylab} uses a descriptive label.}

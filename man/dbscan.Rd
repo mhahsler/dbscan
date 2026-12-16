@@ -22,7 +22,8 @@ fixed-radius nearest neighbors.}
 \code{x} is a frNN object.}
 
 \item{minPts}{number of minimum points required in the eps neighborhood for
-core points (including the point itself).}
+core points (including the point itself). The default of 5 is a common
+starting point.}
 
 \item{weights}{numeric; weights for the data points. Only needed to perform
 weighted clustering. The sum of the weights of the points in an eps
@@ -269,6 +270,7 @@ Other clustering functions:
 \code{\link[=extractFOSC]{extractFOSC()}},
 \code{\link[=hdbscan]{hdbscan()}},
 \code{\link[=jpclust]{jpclust()}},
+\code{\link[=leader]{leader()}},
 \code{\link[=ncluster]{ncluster()}},
 \code{\link[=optics]{optics()}},
 \code{\link[=sNNclust]{sNNclust()}}

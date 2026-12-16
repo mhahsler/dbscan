@@ -117,6 +117,10 @@ kNN_int <- function(data, k, type, bucketSize, splitRule, shrinkRule, approx) {
     .Call(`_dbscan_kNN_int`, data, k, type, bucketSize, splitRule, shrinkRule, approx)
 }
 
+leader_int <- function(data, eps, type, bucketSize, splitRule, shrinkRule, approx) {
+    .Call(`_dbscan_leader_int`, data, eps, type, bucketSize, splitRule, shrinkRule, approx)
+}
+
 lof_kNN <- function(data, minPts, type, bucketSize, splitRule, shrinkRule, approx) {
     .Call(`_dbscan_lof_kNN`, data, minPts, type, bucketSize, splitRule, shrinkRule, approx)
 }
@@ -131,6 +135,10 @@ lt_pos_cpp <- function(n, i, j, one_based) {
 
 mst_dist_cpp <- function(x_dist, n) {
     .Call(`_dbscan_mst_dist_cpp`, x_dist, n)
+}
+
+mst_matrix_cpp <- function(x) {
+    .Call(`_dbscan_mst_matrix_cpp`, x)
 }
 
 mst_mrd <- function(x, coredist) {

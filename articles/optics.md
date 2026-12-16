@@ -102,15 +102,16 @@ shows the MST and labels the first few added objects.
 
 ``` r
 
+
 o <- mst_order(reachdist(x, minPts = 10))
 
-plot(x, col = "gray", pch = 19)
+plot(x, col = "gray", pch = 19, asp = 1, main = "MST")
 segments(x[o$mst[, "from"], 1], x[o$mst[, "from"], 2],
           x[o$mst[, "to"], 1], x[o$mst[, "to"], 2])
 text(x[o$order[1:5], ], labels = 1:5, pos = 3, col = "red")
 ```
 
-![](optics_files/figure-html/unnamed-chunk-1-1.png)
+![](optics_files/figure-html/mst-1.png)
 
 ## Choose `minPts`
 
@@ -214,7 +215,6 @@ table(opt_db$cluster)
 hullplot(
   x,
   opt_db,
-  asp = 1,
   main = "Clusters extracted at eps_cl = 0.065"
 )
 ```
@@ -288,9 +288,9 @@ plotting.
 
 ``` r
 
-hullplot(x, opt_xi, asp = 1, main = "Optics Xi Clusters")
-#> Warning in hullplot(x, opt_xi, asp = 1, main = "Optics Xi Clusters"): Not
-#> enough colors. Some colors will be reused.
+hullplot(x, opt_xi, main = "Optics Xi Clusters")
+#> Warning in hullplot(x, opt_xi, main = "Optics Xi Clusters"): Not enough colors.
+#> Some colors will be reused.
 ```
 
 ![](optics_files/figure-html/plot-xi-1.png)
@@ -316,13 +316,12 @@ plot(opt_xi_min)
 
 ``` r
 
-
-hullplot(x, opt_xi_min, asp = 1, main = "Optics Xi (minimal clusters)")
-#> Warning in hullplot(x, opt_xi_min, asp = 1, main = "Optics Xi (minimal
-#> clusters)"): Not enough colors. Some colors will be reused.
+hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)")
+#> Warning in hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)"): Not
+#> enough colors. Some colors will be reused.
 ```
 
-![](optics_files/figure-html/minimum-xi-2.png)
+![](optics_files/figure-html/minimum-xi_points-1.png)
 
 The predecessor correction is enabled by default and removes a known
 artifact of the original Xi extraction procedure. It should normally

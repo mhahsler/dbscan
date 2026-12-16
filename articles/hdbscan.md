@@ -13,19 +13,8 @@ documentation:
 ``` r
 
 library("dbscan")
-```
-
-    ## 
-    ## Attaching package: 'dbscan'
-
-    ## The following object is masked from 'package:stats':
-    ## 
-    ##     as.dendrogram
-
-``` r
-
 data("moons")
-plot(moons, pch=20)
+plot(moons, pch=20, asp = 1)
 ```
 
 ![](hdbscan_files/figure-html/unnamed-chunk-1-1.png)
@@ -37,17 +26,16 @@ To run HDBSCAN, pass the data and the single parameter `minPts` to
 
   cl <- hdbscan(moons, minPts = 5)
   cl
+#> HDBSCAN clustering for 100 objects.
+#> Parameters: minPts = 5
+#> The clustering contains 3 cluster(s) and 0 noise points.
+#> 
+#>  1  2  3 
+#> 50 25 25 
+#> 
+#> Available fields: cluster, minPts, coredist, cluster_scores,
+#>                   membership_prob, outlier_scores, hc
 ```
-
-    ## HDBSCAN clustering for 100 objects.
-    ## Parameters: minPts = 5
-    ## The clustering contains 3 cluster(s) and 0 noise points.
-    ## 
-    ##  1  2  3 
-    ## 50 25 25 
-    ## 
-    ## Available fields: cluster, minPts, coredist, cluster_scores,
-    ##                   membership_prob, outlier_scores, hc
 
 The flat clustering is stored in the `cluster` component. Noise points
 are assigned the cluster id 0, so we add 1 to obtain valid color
@@ -55,10 +43,10 @@ indices.
 
 ``` r
 
- plot(moons, col=cl$cluster+1, pch=20)
+ plot(moons, col=cl$cluster+1, pch=20, asp = 1)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-3-1.png)
+![](hdbscan_files/figure-html/clust-1.png)
 
 The clustering recovers the intuitive, arbitrarily shaped groups in the
 data.
@@ -73,15 +61,14 @@ the `hc` component as an `hclust` object (see
 ``` r
 
 cl$hc
+#> 
+#> Call:
+#> mst_mrdist(x = x, minPts = minPts, coredist = coredist)
+#> 
+#> Cluster method   : robust single 
+#> Distance         : mutual reachability (euclidean) 
+#> Number of objects: 100
 ```
-
-    ## 
-    ## Call:
-    ## mst_mrdist(x = x, minPts = minPts, coredist = coredist)
-    ## 
-    ## Cluster method   : robust single 
-    ## Distance         : mutual reachability (euclidean) 
-    ## Number of objects: 100
 
 The object can be used with functions that accept `hclust` objects.
 Note, however, that the hierarchy is a single-linkage hierarchy under
@@ -96,7 +83,7 @@ from the stats package:
 plot(cl$hc, main="HDBSCAN* Hierarchy")
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-5-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-4-1.png)
 
 ## DBSCAN\* vs. Cutting the HDBSCAN\* Hierarchy
 
@@ -130,9 +117,8 @@ for (i in 1:length(eps_values)) {
   check[i] <- (all.equal(rle(cut_cl)$lengths, rle(dbscan_cl$cluster)$lengths) == "TRUE")
 }
 print(all(check == TRUE))
+#> [1] TRUE
 ```
-
-    ## [1] TRUE
 
 ## Simplified Cluster Tree
 
@@ -148,7 +134,7 @@ of \\\varepsilon\\. It is the default visualization:
  plot(cl)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-7-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-6-1.png)
 
 The color gradient can be changed,
 
@@ -157,7 +143,7 @@ The color gradient can be changed,
  plot(cl, gradient = c("yellow", "orange", "red", "blue"))
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-8-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-7-1.png)
 
 the widths scaled to the output device,
 
@@ -166,7 +152,7 @@ the widths scaled to the output device,
 plot(cl, gradient = c("purple", "blue", "green", "yellow"), scale=1.5)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-9-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-8-1.png)
 
 and the clusters selected for the flat solution (those with maximal
 stability \[2\]) can be outlined:
@@ -176,7 +162,7 @@ stability \[2\]) can be outlined:
 plot(cl, gradient = c("purple", "blue", "green", "yellow"), show_flat = TRUE)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-10-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-9-1.png)
 
 ## Cluster Stability Scores
 
@@ -189,10 +175,9 @@ child clusters.
 ``` r
 
 print(cl$cluster_scores)
+#>         1         2         3 
+#>  45.62762  90.86559 110.70613
 ```
-
-    ##         1         2         3 
-    ##  45.62762  90.86559 110.70613
 
 The membership “probabilities” of the individual points are stored in
 `membership_prob`. They are derived from the core distances and are not
@@ -201,22 +186,21 @@ probabilities in a statistical sense.
 ``` r
 
   head(cl$membership_prob)
+#> [1] 0.4354753 0.2893287 0.4778663 0.4035933 0.4574012 0.4904582
 ```
-
-    ## [1] 0.4354753 0.2893287 0.4778663 0.4035933 0.4574012 0.4904582
 
 They can be used to visualize the degree of cluster membership, for
 example, by mapping it to the transparency of the points.
 
 ``` r
 
-  plot(moons, col=cl$cluster+1, pch=21)
+  plot(moons, col=cl$cluster+1, pch=21, asp = 1)
   colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$membership_prob[i]), 
                    palette()[cl$cluster+1], seq_along(cl$cluster))
   points(moons, col=colors, pch=20)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-13-1.png)
+![](hdbscan_files/figure-html/membership-1.png)
 
 ## Global-Local Outlier Score from Hierarchies
 
@@ -237,11 +221,11 @@ definition of an outlier.
   top_outliers <- order(cl$outlier_scores, decreasing = TRUE)[1:10]
   colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$outlier_scores[i]), 
                    palette()[cl$cluster+1], seq_along(cl$cluster))
-  plot(moons, col=colors, pch=20)
+  plot(moons, col=colors, pch=20, asp = 1)
   text(moons[top_outliers, ], labels = top_outliers, pos=3)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-14-1.png)
+![](hdbscan_files/figure-html/glosh-1.png)
 
 ## A Larger Example
 
@@ -256,7 +240,7 @@ data("DS3")
 plot(DS3, pch=20, cex=0.25)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-15-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-12-1.png)
 
 With `minPts = 25`, HDBSCAN finds the 6 clusters in the data:
 
@@ -264,17 +248,16 @@ With `minPts = 25`, HDBSCAN finds the 6 clusters in the data:
 
 cl2 <- hdbscan(DS3, minPts = 25)
 cl2
+#> HDBSCAN clustering for 8000 objects.
+#> Parameters: minPts = 25
+#> The clustering contains 6 cluster(s) and 814 noise points.
+#> 
+#>    0    1    2    3    4    5    6 
+#>  814 1789 1656  924  614  618 1585 
+#> 
+#> Available fields: cluster, minPts, coredist, cluster_scores,
+#>                   membership_prob, outlier_scores, hc
 ```
-
-    ## HDBSCAN clustering for 8000 objects.
-    ## Parameters: minPts = 25
-    ## The clustering contains 6 cluster(s) and 814 noise points.
-    ## 
-    ##    0    1    2    3    4    5    6 
-    ##  814 1789 1656  924  614  618 1585 
-    ## 
-    ## Available fields: cluster, minPts, coredist, cluster_scores,
-    ##                   membership_prob, outlier_scores, hc
 
 As before, we mark noise points and map the membership probabilities to
 opacity.
@@ -290,7 +273,7 @@ opacity.
   points(DS3, col=colors, pch=20)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-17-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-14-1.png)
 
 The simplified cluster tree is particularly useful for larger datasets:
 
@@ -299,7 +282,7 @@ The simplified cluster tree is particularly useful for larger datasets:
   plot(cl2, scale = 3, gradient = c("purple", "orange", "red"), show_flat = TRUE)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-18-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-15-1.png)
 
 ## Performance
 

@@ -67,6 +67,8 @@ The following R packages use `dbscan`:
 [bioregion](https://CRAN.R-project.org/package=bioregion),
 [clayringsmiletus](https://CRAN.R-project.org/package=clayringsmiletus),
 [CLONETv2](https://CRAN.R-project.org/package=CLONETv2),
+[clusta](https://CRAN.R-project.org/package=clusta),
+[clusterTrack](https://CRAN.R-project.org/package=clusterTrack),
 [clusterWebApp](https://CRAN.R-project.org/package=clusterWebApp),
 [cordillera](https://CRAN.R-project.org/package=cordillera),
 [CPC](https://CRAN.R-project.org/package=CPC),
@@ -78,6 +80,7 @@ The following R packages use `dbscan`:
 [DataSimilarity](https://CRAN.R-project.org/package=DataSimilarity),
 [diceR](https://CRAN.R-project.org/package=diceR),
 [discoCVI](https://CRAN.R-project.org/package=discoCVI),
+[disperseR](https://CRAN.R-project.org/package=disperseR),
 [dobin](https://CRAN.R-project.org/package=dobin),
 [doc2vec](https://CRAN.R-project.org/package=doc2vec),
 [dPCP](https://CRAN.R-project.org/package=dPCP),
@@ -98,6 +101,7 @@ The following R packages use `dbscan`:
 [immunaut](https://CRAN.R-project.org/package=immunaut),
 [karyotapR](https://CRAN.R-project.org/package=karyotapR),
 [ksharp](https://CRAN.R-project.org/package=ksharp),
+[letsR](https://CRAN.R-project.org/package=letsR),
 [LLMing](https://CRAN.R-project.org/package=LLMing),
 [LOMAR](https://CRAN.R-project.org/package=LOMAR),
 [maotai](https://CRAN.R-project.org/package=maotai),
@@ -137,6 +141,7 @@ The following R packages use `dbscan`:
 [sfhotspot](https://CRAN.R-project.org/package=sfhotspot),
 [sfnetworks](https://CRAN.R-project.org/package=sfnetworks),
 [sharp](https://CRAN.R-project.org/package=sharp),
+[SMORE](https://CRAN.R-project.org/package=SMORE),
 [smotefamily](https://CRAN.R-project.org/package=smotefamily),
 [snap](https://CRAN.R-project.org/package=snap),
 [spCF](https://CRAN.R-project.org/package=spCF),
@@ -226,13 +231,13 @@ OPTICS
 
 ``` r
 
-opt <- optics(x, minPts = 4)
+opt <- optics(x, minPts = 5)
 opt
 ```
 
 ``` R
 ## OPTICS ordering/clustering for 150 objects.
-## Parameters: minPts = 4, eps = Inf, eps_cl = NA, xi = NA
+## Parameters: minPts = 5, eps = Inf, eps_cl = NA, xi = NA
 ## Available fields: order, reachdist, coredist, predecessor, minPts, eps,
 ##                   eps_cl, xi
 ```
@@ -252,17 +257,17 @@ HDBSCAN
 
 ``` r
 
-hdb <- hdbscan(x, minPts = 4)
+hdb <- hdbscan(x, minPts = 5)
 hdb
 ```
 
 ``` R
 ## HDBSCAN clustering for 150 objects.
-## Parameters: minPts = 4
+## Parameters: minPts = 5
 ## The clustering contains 2 cluster(s) and 0 noise points.
 ## 
 ##   1   2 
-## 100  50 
+##  50 100 
 ## 
 ## Available fields: cluster, minPts, coredist, cluster_scores,
 ##                   membership_prob, outlier_scores, hc

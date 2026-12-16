@@ -165,13 +165,14 @@ plot is usually clearer for real data.</p>
 minimum spanning tree (MST) using reachability distance. The following
 code shows the MST and labels the first few added objects.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mst_order.html">mst_order</a></span><span class="op">(</span><span class="fu"><a href="../reference/coredist.html">reachdist</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span></span>
+<span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mst_order.html">mst_order</a></span><span class="op">(</span><span class="fu"><a href="../reference/coredist.html">reachdist</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="st">"gray"</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="st">"gray"</span>, pch <span class="op">=</span> <span class="fl">19</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="st">"MST"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/segments.html" class="external-link">segments</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">o</span><span class="op">$</span><span class="va">mst</span><span class="op">[</span>, <span class="st">"from"</span><span class="op">]</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">x</span><span class="op">[</span><span class="va">o</span><span class="op">$</span><span class="va">mst</span><span class="op">[</span>, <span class="st">"from"</span><span class="op">]</span>, <span class="fl">2</span><span class="op">]</span>,</span>
 <span>          <span class="va">x</span><span class="op">[</span><span class="va">o</span><span class="op">$</span><span class="va">mst</span><span class="op">[</span>, <span class="st">"to"</span><span class="op">]</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">x</span><span class="op">[</span><span class="va">o</span><span class="op">$</span><span class="va">mst</span><span class="op">[</span>, <span class="st">"to"</span><span class="op">]</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">o</span><span class="op">$</span><span class="va">order</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="op">]</span>, labels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, pos <span class="op">=</span> <span class="fl">3</span>, col <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="optics_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="optics_files/figure-html/mst-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="choose-minpts">Choose <code>minPts</code><a class="anchor" aria-label="anchor" href="#choose-minpts"></a>
@@ -261,7 +262,6 @@ data order.</p>
 <span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">opt_db</span>,</span>
-<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Clusters extracted at eps_cl = 0.065"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/plot-dbscan-1.png" class="r-plt" alt="" width="576"></p>
@@ -322,9 +322,9 @@ The colored line segments below the reachability plot show the
 intervals, while <code>cluster</code> contains a convenient non-nested
 labeling in original data order for plotting.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="st">"Optics Xi Clusters"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in hullplot(x, opt_xi, asp = 1, main = "Optics Xi Clusters"): Not</span></span>
-<span><span class="co">#&gt; enough colors. Some colors will be reused.</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi</span>, main <span class="op">=</span> <span class="st">"Optics Xi Clusters"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in hullplot(x, opt_xi, main = "Optics Xi Clusters"): Not enough colors.</span></span>
+<span><span class="co">#&gt; Some colors will be reused.</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/plot-xi-1.png" class="r-plt" alt="" width="576"></p>
 <p>Set <code>minimum = TRUE</code> to retain minimal clusters that do
 not contain other Xi clusters. This is useful when a non-overlapping,
@@ -341,11 +341,10 @@ fine-grained solution is needed.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt_xi_min</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/minimum-xi-1.png" class="r-plt" alt="" width="576"></p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span></span>
-<span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi_min</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="st">"Optics Xi (minimal clusters)"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in hullplot(x, opt_xi_min, asp = 1, main = "Optics Xi (minimal</span></span>
-<span><span class="co">#&gt; clusters)"): Not enough colors. Some colors will be reused.</span></span></code></pre></div>
-<p><img src="optics_files/figure-html/minimum-xi-2.png" class="r-plt" alt="" width="576"></p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi_min</span>, main <span class="op">=</span> <span class="st">"Optics Xi (minimal clusters)"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)"): Not</span></span>
+<span><span class="co">#&gt; enough colors. Some colors will be reused.</span></span></code></pre></div>
+<p><img src="optics_files/figure-html/minimum-xi_points-1.png" class="r-plt" alt="" width="576"></p>
 <p>The predecessor correction is enabled by default and removes a known
 artifact of the original Xi extraction procedure. It should normally
 remain enabled.</p>

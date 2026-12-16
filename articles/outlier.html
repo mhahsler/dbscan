@@ -130,7 +130,7 @@ can be illustrated; outlier labels are normally not available.</p>
 <span>  xlab <span class="op">=</span> <span class="st">"x1"</span>, ylab <span class="op">=</span> <span class="st">"x2"</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"Example data"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/data-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="outlier_files/figure-html/data-1.png" class="r-plt" alt="" width="480"></p>
 <p>All methods in this vignette are distance based. Variables should
 therefore be on comparable scales. For measurements in different units,
 a common starting point is <code>scale(x)</code>, provided that giving
@@ -140,11 +140,11 @@ and non-finite values need to be handled before calculating scores.</p>
 larger circles. It also labels the observations with the eight largest
 scores.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">plot_scores</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">score</span>, <span class="va">main</span>, <span class="va">n</span> <span class="op">=</span> <span class="fl">8</span><span class="op">)</span> <span class="op">{</span></span>
+<code class="sourceCode R"><span><span class="va">plot_scores</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">score</span>, <span class="va">n</span> <span class="op">=</span> <span class="fl">8</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">0.5</span> <span class="op">+</span> <span class="fl">2.5</span> <span class="op">*</span> <span class="op">(</span><span class="va">score</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">score</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">score</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="va">top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">score</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"grey65"</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="va">main</span>,</span>
-<span>       xlab <span class="op">=</span> <span class="st">"x1"</span>, ylab <span class="op">=</span> <span class="st">"x2"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"grey65"</span>,</span>
+<span>       xlab <span class="op">=</span> <span class="st">"x1"</span>, ylab <span class="op">=</span> <span class="st">"x2"</span>, <span class="va">...</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="st">"red3"</span>, cex <span class="op">=</span> <span class="va">size</span>, lwd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">top</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>, labels <span class="op">=</span> <span class="va">top</span>, pos <span class="op">=</span> <span class="fl">3</span>, cex <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="va">top</span><span class="op">)</span></span>
@@ -164,8 +164,8 @@ is one. Small counts indicate isolated observations.</p>
 <span></span>
 <span><span class="co"># Reverse the sign so that larger values consistently mean more unusual.</span></span>
 <span><span class="va">density_score</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">frequency</span></span>
-<span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">density_score</span>, <span class="st">"Low fixed-radius density"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/point-density-1.png" class="r-plt" alt="" width="576"></p>
+<span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">density_score</span>, main <span class="op">=</span> <span class="st">"Low fixed-radius density"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p><img src="outlier_files/figure-html/point-density-1.png" class="r-plt" alt="" width="480"></p>
 <p>The radius <code>eps</code> defines the scale of the analysis. A
 small radius marks more points as isolated, while a large radius can
 hide small-scale anomalies. The sorted distances to the nearest
@@ -204,8 +204,8 @@ indicate a lower local density and stronger evidence of an outlier.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">lof_score</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;  0.9491  0.9970  1.0465  1.2540  1.1756 10.4059</span></span>
-<span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">lof_score</span>, <span class="st">"Local Outlier Factor (minPts = 10)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/lof-1.png" class="r-plt" alt="" width="576"></p>
+<span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">lof_score</span>, main <span class="op">=</span> <span class="st">"Local Outlier Factor (minPts = 10)"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p><img src="outlier_files/figure-html/lof-1.png" class="r-plt" alt="" width="480"></p>
 <p><code>minPts</code> includes the observation itself and controls the
 neighborhood size. Smaller values emphasize very local deviations and
 may produce variable scores. Larger values smooth over a wider
@@ -247,8 +247,8 @@ indicate points that persist in a dense part of the hierarchy.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">glosh_score</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;  0.0000  0.2612  0.4083  0.4184  0.5847  0.9726</span></span>
-<span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">glosh_score</span>, <span class="st">"GLOSH (k = 10)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/glosh-1.png" class="r-plt" alt="" width="576"></p>
+<span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">glosh_score</span>, main <span class="op">=</span> <span class="st">"GLOSH (k = 10)"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="outlier_files/figure-html/glosh-1.png" class="r-plt" alt="" width="480"></p>
 <p>HDBSCAN calculates the same scores as part of fitting the clustering.
 Reuse these values when both a clustering and outlier scores are
 needed.</p>
@@ -345,7 +345,7 @@ ranking.</p>
 <span>  xlab <span class="op">=</span> <span class="st">"x1"</span>, ylab <span class="op">=</span> <span class="st">"x2"</span>,</span>
 <span>  main <span class="op">=</span> <span class="st">"DBSCAN clusters and noise"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/dbscan-noise-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="outlier_files/figure-html/dbscan-noise-1.png" class="r-plt" alt="" width="480"></p>
 <p>A noise point may simply belong to a legitimate sparse group, and an
 unusual point near a cluster can be assigned as a border point. Use
 DBSCAN noise when that density-based definition matches the application;

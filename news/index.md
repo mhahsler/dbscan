@@ -37,6 +37,11 @@
   and
   [`GLOSH()`](https://michael.hahsler.net/dbscan/reference/glosh.md))
   now uses union-find and runs in near-linear time.
+- [`hullplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
+  and
+  [`clplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
+  gained the parameter `asp` with the default 1 so distances are easier
+  to judge. Use `asp = NA` for the previous behavior.
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for `hdbscan`
   objects gained the parameter `yscale` to show the y-axis of the
   condensed tree as `"eps"` (default) or as `"lambda"` (1/eps). The

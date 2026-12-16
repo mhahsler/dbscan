@@ -71,6 +71,8 @@
 <code><a href="../reference/mst_hclust.html">mst_dist()</a></code> was renamed to <code><a href="../reference/mst_hclust.html">mst_hclust()</a></code>. <code><a href="../reference/mst_hclust.html">mst_dist()</a></code> is deprecated.</li>
 <li>The conversion of the minimum spanning tree into an <code>hclust</code> object (used by <code><a href="../reference/mst_hclust.html">mst_hclust()</a></code>, <code><a href="../reference/mst_hclust.html">mst_mrdist()</a></code>, <code><a href="../reference/hdbscan.html">hdbscan()</a></code> and <code><a href="../reference/glosh.html">GLOSH()</a></code>) now uses union-find and runs in near-linear time.</li>
 <li>
+<code><a href="../reference/hullplot.html">hullplot()</a></code> and <code><a href="../reference/hullplot.html">clplot()</a></code> gained the parameter <code>asp</code> with the default 1 so distances are easier to judge. Use <code>asp = NA</code> for the previous behavior.</li>
+<li>
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for <code>hdbscan</code> objects gained the parameter <code>yscale</code> to show the y-axis of the condensed tree as <code>"eps"</code> (default) or as <code>"lambda"</code> (1/eps). The <code>scale</code> parameter now defaults to 1. The value <code>"suggest"</code> is deprecated and is treated as 1.</li>
 </ul></div>
 <div class="section level3">

@@ -75,6 +75,7 @@ are marked as <code>x</code>. <code>hullplot()</code> also adds convex hulls to 
 <span>  main <span class="op">=</span> <span class="st">"Convex Cluster Hulls"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -87,6 +88,7 @@ are marked as <code>x</code>. <code>hullplot()</code> also adds convex hulls to 
 <span>  main <span class="op">=</span> <span class="st">"Cluster Plot"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -141,6 +143,16 @@ hulls? alpha controls the level of alpha shading.</p></dd>
 <dd><p>axis labels. The default is to use the column names of <code>x</code>
 or, if the data is projected, the principal components with the percentage
 of variance they explain.</p></dd>
+
+
+<dt id="arg-asp">asp<a class="anchor" aria-label="anchor" href="#arg-asp"></a></dt>
+<dd><p>aspect ratio of the plot (y/x). The default of 1 uses the same
+scale on both axes so that distances are easier to judge. If the data is
+projected, the same scale is used for the principal components, which are
+in the units of the original data. Distances in the projection are then
+never larger than the distances in the original space, because the
+dropped components are not shown. Use <code>asp = NA</code> to let the plot fill
+the available space.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

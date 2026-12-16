@@ -63,11 +63,11 @@ circles. It also labels the observations with the eight largest scores.
 
 ``` r
 
-plot_scores <- function(x, score, main, n = 8) {
+plot_scores <- function(x, score, n = 8, ...) {
   size <- 0.5 + 2.5 * (score - min(score)) / diff(range(score))
   top <- order(score, decreasing = TRUE)[seq_len(n)]
-  plot(x, pch = 19, col = "grey65", asp = 1, main = main,
-       xlab = "x1", ylab = "x2")
+  plot(x, pch = 19, col = "grey65",
+       xlab = "x1", ylab = "x2", ...)
   points(x, pch = 1, col = "red3", cex = size, lwd = 1.5)
   text(x[top, , drop = FALSE], labels = top, pos = 3, cex = 0.7)
   invisible(top)
@@ -90,7 +90,7 @@ summary(frequency)
 
 # Reverse the sign so that larger values consistently mean more unusual.
 density_score <- -frequency
-plot_scores(x, density_score, "Low fixed-radius density")
+plot_scores(x, density_score, main = "Low fixed-radius density", asp = 1)
 ```
 
 ![](outlier_files/figure-html/point-density-1.png)
@@ -139,7 +139,7 @@ lof_score <- lof(x, minPts = 10)
 summary(lof_score)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 #>  0.9491  0.9970  1.0465  1.2540  1.1756 10.4059
-plot_scores(x, lof_score, "Local Outlier Factor (minPts = 10)")
+plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 10)", asp = 1)
 ```
 
 ![](outlier_files/figure-html/lof-1.png)
@@ -190,7 +190,7 @@ glosh_score <- glosh(x, k = 10)
 summary(glosh_score)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 #>  0.0000  0.2612  0.4083  0.4184  0.5847  0.9726
-plot_scores(x, glosh_score, "GLOSH (k = 10)")
+plot_scores(x, glosh_score, main = "GLOSH (k = 10)")
 ```
 
 ![](outlier_files/figure-html/glosh-1.png)

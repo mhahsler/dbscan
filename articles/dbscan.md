@@ -134,7 +134,7 @@ starting point is:
 1.  Choose `minPts` based on the smallest dense group that should count
     as a cluster. For low-dimensional data, the number of dimensions
     plus one is a common lower bound; larger values produce smoother,
-    more conservative results.
+    more conservative results. A popular starting point is 4 or 5.
 2.  Inspect the sorted distance to each point’s `minPts - 1` nearest
     neighbor.
 3.  Choose `eps` near a visible bend where the distances begin to
@@ -226,7 +226,7 @@ hdb
 #> The clustering contains 3 cluster(s) and 0 noise points.
 #> 
 #>  1  2  3 
-#> 25 25 50 
+#> 50 25 25 
 #> 
 #> Available fields: cluster, minPts, coredist, cluster_scores,
 #>                   membership_prob, outlier_scores, hc

@@ -413,9 +413,11 @@ extraction of clusters from hierarchies.
 - [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md)
   : Framework for the Optimal Extraction of Clusters from Hierarchies
 - [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   : Minimum Spanning Tree Hierarchies
+- [`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
+  : Order in Which Prim's Algorithm Adds Objects to the MST
 
 ### Core and Reachability Distances
 
@@ -426,6 +428,14 @@ HDBSCAN.
   [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   : Core, Reachability, and Mutual Reachability Distances
+
+### Leader Clustering
+
+Fast single-pass clustering with leaders and a fixed radius.
+
+- [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md)
+  [`predict(`*`<leader>`*`)`](https://michael.hahsler.net/dbscan/reference/leader.md)
+  : Leader Clustering
 
 ### Shared Nearest Neighbor Clustering
 

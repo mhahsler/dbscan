@@ -9,11 +9,11 @@ the basis of
 ## Usage
 
 ``` r
-coredist(x, minPts, ...)
+coredist(x, minPts = 5, ...)
 
-mrdist(x, minPts, coredist = NULL)
+mrdist(x, minPts = 5, coredist = NULL)
 
-reachdist(x, minPts, coredist = NULL)
+reachdist(x, minPts = 5, coredist = NULL)
 ```
 
 ## Arguments
@@ -32,7 +32,8 @@ reachdist(x, minPts, coredist = NULL)
   [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md)
   and
   [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
-  It can be omitted for `reachdist()`, `mrdist()`, and
+  The default of 5 is a common starting point. It is not used by
+  `reachdist()`, `mrdist()`, and
   [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   if `coredist` is specified.
 
@@ -80,8 +81,10 @@ The three distances are related as follows:
   not equal to `rd(o, p)`, the result is an asymmetric **matrix** and
   not a [dist](https://rdrr.io/r/stats/dist.html) object.
   [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  accepts this matrix directly and symmetrizes it with the maximum,
-  which gives the mutual reachability distance.
+  and
+  [`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
+  accept this matrix directly and do not symmetrize it, so
+  `mst_order(reachdist(x, minPts))` gives the OPTICS order.
 
 - `mrdist()`: The mutual reachability distance used by
   [HDBSCAN](https://michael.hahsler.net/dbscan/reference/hdbscan.md) is
@@ -126,13 +129,15 @@ Other HDBSCAN functions:
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
-[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
+[`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
 
 Other clustering functions:
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
+[`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
 [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md),
 [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md),
 [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)

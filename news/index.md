@@ -4,61 +4,53 @@
 
 ### New features
 
-- Added the dataset `clusterable_data` (2309 2-d points), the example
-  data from the HDBSCAN documentation on soft clustering.
-- Added the dataset `epsilon_data` (118 2-d points with clusters of
-  various densities) from Malzer and Baum (2020). It replaces the data
-  that was typed into the HDBSCAN(e) example of
-  [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
+- Added
+  [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
+  a fast implementation of leader clustering (Hartigan, 1975).
+- Added the dataset `clusterable_data`
+- Added the dataset `epsilon_data` from Malzer and Baum (2020).
 - Added
   [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   to calculate the matrix of pairwise OPTICS reachability distances.
-- [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  was renamed to
-  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  since it returns the single-linkage hierarchy of the MST as an
-  `hclust` object.
-  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  still works but is deprecated.
-- [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  now also accepts a square distance matrix, including an asymmetric one
-  like the result of
-  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md).
+- Added
+  [`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md).
+- [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+  gained the parameter `min_cluster_size` (default: `minPts`) to
+  decouple the minimum cluster size used for stability calculation.
 
 ### Changes
 
-- **HDBSCAN**
-  - [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
-    gained the parameter `min_cluster_size` (default: `minPts`) to
-    decouple the minimum cluster size used for stability calculation
-    from
-  - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-    `hdbscan` objects gained the parameter `yscale` to show the y-axis
-    of the condensed tree as `"eps"` (default) or as `"lambda"` (1/eps).
-  - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-    `hdbscan` objects now shows a color bar that maps the colors of the
-    condensed tree to the number of points in a cluster. The default for
-    `gradient` is now the viridis palette.
-  - The `scale` parameter of
-    [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
-    `hdbscan` objects now defaults to 1 (numeric). The value `"suggest"`
-    is deprecated and is treated as 1.
+- `minPts` now has the default 5 in all functions.
+- [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  now also accepts a square distance matrix (like a reachability
+  distance).
+- [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  was renamed to
+  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md).
+  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  is deprecated.
+- The conversion of the minimum spanning tree into an `hclust` object
+  (used by
+  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
+  [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
+  [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+  and
+  [`GLOSH()`](https://michael.hahsler.net/dbscan/reference/glosh.md))
+  now uses union-find and runs in near-linear time.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for `hdbscan`
+  objects gained the parameter `yscale` to show the y-axis of the
+  condensed tree as `"eps"` (default) or as `"lambda"` (1/eps). The
+  `scale` parameter now defaults to 1. The value `"suggest"` is
+  deprecated and is treated as 1.
 
 ### Bug fixes
 
+- The leaf order
+  [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+  now is the order in which Prim’s algorithm adds the objects to the
+  MST. Note: This changes cluster ordering in some algorithms.
 - Fixed integer overflow when indexing long `dist` objects (more than
   46,340 objects) reported by nicoleannarogowski.
-  [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
-  and
-  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  on a `dist` object,
-  [`dbcv()`](https://michael.hahsler.net/dbscan/reference/dbcv.md), and
-  [`GLOSH()`](https://michael.hahsler.net/dbscan/reference/glosh.md)
-  could silently return wrong results or crash with a segmentation fault
-  because the position in the lower-triangle distance vector was
-  computed in 32-bit integers.
-  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  now also checks that the length of the `dist` object matches its size.
 
 ## dbscan 1.3.0 (2026-11-15)
 

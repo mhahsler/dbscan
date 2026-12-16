@@ -47,7 +47,7 @@ predict(object, newdata, data, ...)
   distance of a point is the distance to its (`minPts - 1`)-th nearest
   neighbor (`minPts` includes the point itself). It is used to calculate
   the reachability distances and controls the smoothness of the
-  reachability plot. Default is 5 points.
+  reachability plot. The default of 5 is a common starting point.
 
 - ...:
 
@@ -283,6 +283,7 @@ Other clustering functions:
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
+[`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
 [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md),
 [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
 

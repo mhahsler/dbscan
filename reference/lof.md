@@ -18,7 +18,8 @@ lof(x, minPts = 5, ...)
 - minPts:
 
   number of nearest neighbors used in defining the local neighborhood of
-  a point (includes the point itself).
+  a point (includes the point itself). The default of 5 is a common
+  starting point.
 
 - ...:
 

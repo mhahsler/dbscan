@@ -8,7 +8,7 @@ related algorithms.
 ``` r
 hdbscan(
   x,
-  minPts,
+  minPts = 5,
   min_cluster_size = minPts,
   cluster_selection_epsilon = 0,
   gen_hdbscan_tree = FALSE,
@@ -47,7 +47,8 @@ predict(object, newdata, data, ...)
 
 - minPts:
 
-  integer; Main parameter to control density estimate smoothing.
+  integer; Main parameter to control density estimate smoothing. The
+  default of 5 is a common starting point.
 
 - min_cluster_size:
 
@@ -356,13 +357,15 @@ Other HDBSCAN functions:
 [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md),
-[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
+[`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
 
 Other clustering functions:
 [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
+[`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
 [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md),
 [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md),
 [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
@@ -386,7 +389,7 @@ res
 #> The clustering contains 3 cluster(s) and 0 noise points.
 #> 
 #>  1  2  3 
-#> 25 25 50 
+#> 50 25 25 
 #> 
 #> Available fields: cluster, minPts, coredist, cluster_scores,
 #>                   membership_prob, outlier_scores, hc

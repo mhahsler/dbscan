@@ -112,7 +112,7 @@ dataset as that documentation:</p>
 <span><span class="co">## The clustering contains 3 cluster(s) and 0 noise points.</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">##  1  2  3 </span></span>
-<span><span class="co">## 25 25 50 </span></span>
+<span><span class="co">## 50 25 25 </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Available fields: cluster, minPts, coredist, cluster_scores,</span></span>
 <span><span class="co">##                   membership_prob, outlier_scores, hc</span></span></code></pre>
@@ -220,7 +220,7 @@ based on the stability of the child clusters.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster_scores</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##         1         2         3 </span></span>
-<span><span class="co">## 110.70613  90.86559  45.62762</span></span></code></pre>
+<span><span class="co">##  45.62762  90.86559 110.70613</span></span></code></pre>
 <p>The membership “probabilities” of the individual points are stored in
 <code>membership_prob</code>. They are derived from the core distances
 and are not probabilities in a statistical sense.</p>
@@ -279,7 +279,7 @@ data:</p>
 <span><span class="co">## The clustering contains 6 cluster(s) and 814 noise points.</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">##    0    1    2    3    4    5    6 </span></span>
-<span><span class="co">##  814 1585  618  614  924 1656 1789 </span></span>
+<span><span class="co">##  814 1789 1656  924  614  618 1585 </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Available fields: cluster, minPts, coredist, cluster_scores,</span></span>
 <span><span class="co">##                   membership_prob, outlier_scores, hc</span></span></code></pre>

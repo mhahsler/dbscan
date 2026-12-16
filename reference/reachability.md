@@ -14,9 +14,6 @@ and reachability plots.
 ## Usage
 
 ``` r
-# S3 method for class 'dendrogram'
-as.reachability(object, ...)
-
 # S3 method for class 'reachability'
 plot(
   x,
@@ -29,6 +26,9 @@ plot(
   ...
 )
 
+# S3 method for class 'dendrogram'
+as.reachability(object, ...)
+
 as.reachability(object, ...)
 
 # S3 method for class 'reachability'
@@ -36,20 +36,6 @@ print(x, ...)
 ```
 
 ## Arguments
-
-- object:
-
-  any object that can be coerced to class `reachability`, such as an
-  object of class
-  [optics](https://michael.hahsler.net/dbscan/reference/optics.md) or
-  [stats::dendrogram](https://rdrr.io/r/stats/dendrogram.html).
-
-- ...:
-
-  for [`plot()`](https://rdrr.io/r/graphics/plot.default.html) graphical
-  parameters are passed on to
-  [`graphics::plot.default()`](https://rdrr.io/r/graphics/plot.default.html).
-  or arguments for other methods.
 
 - x:
 
@@ -83,6 +69,20 @@ print(x, ...)
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html). The default
   `"h"` draws vertical bars. You can increase `lwd` to increase the
   width of the bars.
+
+- ...:
+
+  for [`plot()`](https://rdrr.io/r/graphics/plot.default.html) graphical
+  parameters are passed on to
+  [`graphics::plot.default()`](https://rdrr.io/r/graphics/plot.default.html).
+  or arguments for other methods.
+
+- object:
+
+  any object that can be coerced to class `reachability`, such as an
+  object of class
+  [optics](https://michael.hahsler.net/dbscan/reference/optics.md) or
+  [stats::dendrogram](https://rdrr.io/r/stats/dendrogram.html).
 
 ## Value
 

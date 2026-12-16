@@ -9,9 +9,9 @@ algorithm and returns it as a single-linkage hierarchy
 ``` r
 mst_hclust(x)
 
-mst_dist(x)
+mst_mrdist(x, minPts = 5, coredist = NULL)
 
-mst_mrdist(x, minPts, coredist = NULL)
+mst_dist(x)
 ```
 
 ## Arguments
@@ -29,15 +29,16 @@ mst_mrdist(x, minPts, coredist = NULL)
   integer; minimum number of points used to calculate the core distances
   (see
   [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)).
-  It can be omitted if `coredist` is specified. If given, it is stored
-  in the result.
+  The default of 5 is a common starting point. It is not used if
+  `coredist` is specified, but it is stored in the result if it is
+  given.
 
 - coredist:
 
   optional vector with the core distance of each point. If `NULL`, then
   it is calculated with
   [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
-  (and `minPts` is required).
+  using `minPts`.
 
 ## Value
 
@@ -49,29 +50,25 @@ normalized to the convention documented in
 clusters, singletons in increasing index order, clusters in increasing
 step order). The raw order is kept so that cluster ids stay consistent
 with
-[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
-Code that relies on this convention (e.g., other packages reading
-`$merge` directly) may fail or give unexpected results. The `method`
-component is `"robust single"`. `dist.method` is taken from the
-`"method"` attribute of `x` for `mst_hclust()` (it is omitted if `x` has
-none; it is `"symmetrized (max)"` for an asymmetric matrix) and is
-`"mutual reachability (euclidean)"` for `mst_mrdist()`. `mst_mrdist()`
-also stores `minPts` in the result (if specified).
+[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
+but code that relies on this convention (e.g., other packages reading
+`$merge` directly) may fail or give unexpected results.
 
 ## Details
 
-- `mst_hclust()` computes the MST of the complete graph defined by a
+- `mst_hclust()` is a general function that converts a distance object
+  into its MST and the corresponding single-linkage hierarchy.
+  [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+  uses it when it is given a distance object (or matrix), applied to the
+  mutual reachability distances (see
+  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)).
+  [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md)
+  extracts the stable clusters from the resulting hierarchy. It computes
+  the MST of the complete graph defined by a
   [dist](https://rdrr.io/r/stats/dist.html) object or by a square
   distance matrix. A matrix may be **asymmetric**, like the result of
   [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md).
-  Then it is made symmetric first by using the larger of the two
-  distances `max(x[i, j], x[j, i])` (for
-  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
-  this is the mutual reachability distance, see
-  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)).
   The matrix needs finite values and a diagonal of 0.
-
-- `mst_dist()` is the previous name of `mst_hclust()` and is deprecated.
 
 - `mst_mrdist()` computes the MST of the graph of mutual reachability
   distances (see
@@ -86,6 +83,8 @@ also stores `minPts` in the result (if specified).
   for data matrices. The result is the same as
   `mst_hclust(mrdist(x, minPts))`. Only Euclidean distances are
   supported.
+
+- `mst_dist()` is the previous name of `mst_hclust()` and is deprecated.
 
 MSTs are not unique if there are ties in the distances. Many ties are
 very likely for mutual reachability distances constructed as
@@ -102,7 +101,8 @@ Other HDBSCAN functions:
 [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md),
-[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
+[`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
 
 ## Examples
 
@@ -126,26 +126,16 @@ plot(hc_mr)
 
 ## MST of the mutual reachability graph without creating the distance matrix.
 hc_mr2 <- mst_mrdist(moons, minPts = 5)
+plot(hc_mr2)
 
-## same as
-all.equal(hc_mr$merge, hc_mr2$merge)
-#> [1] TRUE
 
-## An asymmetric reachability distance matrix is symmetrized with the
-## maximum. This results in the mutual reachability distance.
+## Use an asymmetric reachability distance matrix (OPTICS)
 rd <- reachdist(moons, minPts = 5)
 hc_rd <- mst_hclust(rd)
-all.equal(hc_rd$merge, hc_mr$merge)
-#> [1] TRUE
+plot(hc_rd)
 
-## mst_dist() is the deprecated name of mst_hclust()
-suppressWarnings(mst_dist(d))
-#> 
-#> Call:
-#> mst_dist(x = d)
-#> 
-#> Cluster method   : robust single 
-#> Distance         : mutual reachability (euclidean) 
-#> Number of objects: 100 
-#> 
+
+# same order as OPTICS
+all.equal(hc_rd$order, optics(moons, minPts = 5)$order)
+#> [1] TRUE
 ```

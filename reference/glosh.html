@@ -70,7 +70,9 @@ each data point using a k-d tree to speed up kNN search.</p>
 
 
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
-<dd><p>size of the neighborhood.</p></dd>
+<dd><p>size of the neighborhood. It corresponds to <code>minPts</code> in <code><a href="hdbscan.html">hdbscan()</a></code>
+(the point itself is included), so <code>glosh(x, k)</code> gives the same scores as
+<code>hdbscan(x, minPts = k)$outlier_scores</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -114,7 +116,8 @@ and outlier detection. <em>ACM Transactions on Knowledge Discovery from Data
 <code><a href="coredist.html">coredist()</a></code>,
 <code><a href="extractFOSC.html">extractFOSC()</a></code>,
 <code><a href="hdbscan.html">hdbscan()</a></code>,
-<code><a href="mst_hclust.html">mst_hclust()</a></code></p></div>
+<code><a href="mst_hclust.html">mst_hclust()</a></code>,
+<code><a href="mst_order.html">mst_order()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

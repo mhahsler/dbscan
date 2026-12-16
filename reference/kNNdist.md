@@ -15,7 +15,7 @@ kNNdist(x, k, all = FALSE, ...)
 kNNdistplot(
   x,
   k,
-  minPts,
+  minPts = 5,
   type = "l",
   xlab = NULL,
   ylab = NULL,
@@ -57,7 +57,8 @@ kNNdistplot(
   to use a k-NN plot to determine a suitable `eps` value for
   [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
   `minPts` used in dbscan can be specified and will set
-  `k = minPts - 1`.
+  `k = minPts - 1`. It is only used if `k` is missing. The default of 5
+  is a common starting point.
 
 - type, xlab, ylab:
 

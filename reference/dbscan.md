@@ -31,7 +31,8 @@ predict(object, newdata, data, ...)
 - minPts:
 
   number of minimum points required in the eps neighborhood for core
-  points (including the point itself).
+  points (including the point itself). The default of 5 is a common
+  starting point.
 
 - weights:
 
@@ -221,6 +222,7 @@ Other clustering functions:
 [`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
+[`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
 [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md),
 [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md),
 [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)

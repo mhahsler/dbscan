@@ -222,6 +222,7 @@ Other clustering functions:
 [`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
 [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md),
+[`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
 [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md),
 [`optics()`](https://michael.hahsler.net/dbscan/reference/optics.md),
 [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
@@ -230,7 +231,8 @@ Other HDBSCAN functions:
 [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md),
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md),
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md),
-[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
+[`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
 
 ## Author
 
@@ -244,9 +246,9 @@ data("moons")
 ## Regular HDBSCAN using stability-based extraction (unsupervised)
 cl <- hdbscan(moons, minPts = 5)
 cl$cluster
-#>   [1] 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
-#>  [38] 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 1 1 1 1 1 2 2 1 2 2 2 1 1 2 1 1 1 2 1 1 2 2
-#>  [75] 2 1 2 1 2 2 1 2 2 1 1 2 2 1 2 2 1 2 2 2 1 1 1 2 1 1
+#>   [1] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+#>  [38] 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 3 3 3 2 2 3 2 2 2 3 3 2 3 3 3 2 3 3 2 2
+#>  [75] 2 3 2 3 2 2 3 2 2 3 3 2 2 3 2 2 3 2 2 2 3 3 3 2 3 3
 hullplot(moons, cl)
 
 
@@ -258,9 +260,9 @@ cl_con <- extractFOSC(cl$hc, minPts = 5,
   constraints = list("12" = c(+49, -47)),
   alpha = 0)
 cl_con$cluster
-#>   [1] 6 5 5 5 5 6 5 6 6 5 6 0 6 6 5 5 5 5 5 5 5 6 5 6 5 5 6 6 6 5 6 0 5 6 6 6 5
-#>  [38] 5 0 6 6 6 5 6 5 6 5 6 0 5 3 3 1 1 1 1 1 3 3 1 3 3 3 1 1 3 1 1 1 3 1 1 3 3
-#>  [75] 3 1 3 1 3 3 1 3 3 1 1 3 3 1 3 3 1 3 3 3 1 1 1 3 1 1
+#>   [1] 5 6 6 6 6 5 6 5 5 6 5 0 5 5 6 6 6 6 6 6 6 5 6 5 6 6 5 5 5 6 5 0 6 5 5 5 6
+#>  [38] 6 0 5 5 5 6 5 6 5 6 5 0 6 4 4 2 2 2 2 2 4 4 2 4 4 4 2 2 4 2 2 2 4 2 2 4 4
+#>  [75] 4 2 4 2 4 4 2 4 4 2 2 4 4 2 4 4 2 4 4 4 2 2 2 4 2 2
 hullplot(moons, cl_con)
 
 

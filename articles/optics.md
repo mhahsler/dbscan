@@ -23,7 +23,7 @@ x <- cbind(
   y = runif(4, 0, 1) + rnorm(n, sd = 0.1)
 )
 
-plot(x, asp = 1, main = "Example data")
+plot(x, asp = 1, col = 1:4, main = "Example data")
 ```
 
 ![](optics_files/figure-html/data-1.png)
@@ -93,6 +93,24 @@ points(x[opt$order[1], , drop = FALSE], pch = 19, col = 2)
 ```
 
 ![](optics_files/figure-html/order-1.png)
+
+## The used MST
+
+The optics order is the order in which points are added to the minimum
+spanning tree (MST) using reachability distance. The following code
+shows the MST and labels the first few added objects.
+
+``` r
+
+o <- mst_order(reachdist(x, minPts = 10))
+
+plot(x, col = "gray", pch = 19)
+segments(x[o$mst[, "from"], 1], x[o$mst[, "from"], 2],
+          x[o$mst[, "to"], 1], x[o$mst[, "to"], 2])
+text(x[o$order[1:5], ], labels = 1:5, pos = 3, col = "red")
+```
+
+![](optics_files/figure-html/unnamed-chunk-1-1.png)
 
 ## Choose `minPts`
 

@@ -271,6 +271,7 @@ Discovery</em> 27(3): 344-371.
 <code><a href="dbscan.html">dbscan()</a></code>,
 <code><a href="hdbscan.html">hdbscan()</a></code>,
 <code><a href="jpclust.html">jpclust()</a></code>,
+<code><a href="leader.html">leader()</a></code>,
 <code><a href="ncluster.html">ncluster()</a></code>,
 <code><a href="optics.html">optics()</a></code>,
 <code><a href="sNNclust.html">sNNclust()</a></code></p>
@@ -278,7 +279,8 @@ Discovery</em> 27(3): 344-371.
 <code><a href="coredist.html">coredist()</a></code>,
 <code><a href="glosh.html">glosh()</a></code>,
 <code><a href="hdbscan.html">hdbscan()</a></code>,
-<code><a href="mst_hclust.html">mst_hclust()</a></code></p></div>
+<code><a href="mst_hclust.html">mst_hclust()</a></code>,
+<code><a href="mst_order.html">mst_order()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -292,9 +294,9 @@ Discovery</em> 27(3): 344-371.
 <span class="r-in"><span><span class="co">## Regular HDBSCAN using stability-based extraction (unsupervised)</span></span></span>
 <span class="r-in"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="hdbscan.html">hdbscan</a></span><span class="op">(</span><span class="va">moons</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [38] 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 1 1 1 1 1 2 2 1 2 2 2 1 1 2 1 1 1 2 1 1 2 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [75] 2 1 2 1 2 2 1 2 2 1 1 2 2 1 2 2 1 2 2 2 1 1 1 2 1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [38] 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 3 3 3 2 2 3 2 2 2 3 3 2 3 3 3 2 3 3 2 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [75] 2 3 2 3 2 2 3 2 2 3 3 2 2 3 2 2 3 2 2 2 3 3 3 2 3 3</span>
 <span class="r-in"><span><span class="fu"><a href="hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">moons</span>, <span class="va">cl</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="extractFOSC-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
@@ -306,9 +308,9 @@ Discovery</em> 27(3): 344-371.
 <span class="r-in"><span>  constraints <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"12"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">+</span><span class="fl">49</span>, <span class="op">-</span><span class="fl">47</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  alpha <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cl_con</span><span class="op">$</span><span class="va">cluster</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 6 5 5 5 5 6 5 6 6 5 6 0 6 6 5 5 5 5 5 5 5 6 5 6 5 5 6 6 6 5 6 0 5 6 6 6 5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [38] 5 0 6 6 6 5 6 5 6 5 6 0 5 3 3 1 1 1 1 1 3 3 1 3 3 3 1 1 3 1 1 1 3 1 1 3 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [75] 3 1 3 1 3 3 1 3 3 1 1 3 3 1 3 3 1 3 3 3 1 1 1 3 1 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 5 6 6 6 6 5 6 5 5 6 5 0 5 5 6 6 6 6 6 6 6 5 6 5 6 6 5 5 5 6 5 0 6 5 5 5 6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [38] 6 0 5 5 5 6 5 6 5 6 5 0 6 4 4 2 2 2 2 2 4 4 2 4 4 4 2 2 4 2 2 2 4 2 2 4 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [75] 4 2 4 2 4 4 2 4 4 2 2 4 4 2 4 4 2 4 4 4 2 2 2 4 2 2</span>
 <span class="r-in"><span><span class="fu"><a href="hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">moons</span>, <span class="va">cl_con</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="extractFOSC-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>

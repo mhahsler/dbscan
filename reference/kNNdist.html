@@ -72,7 +72,7 @@ plot can be used to help find suitable parameter values for <code><a href="dbsca
 <span><span class="fu">kNNdistplot</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">k</span>,</span>
-<span>  <span class="va">minPts</span>,</span>
+<span>  minPts <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"l"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -109,7 +109,9 @@ parameters are passed on to <code><a href="https://rdrr.io/r/graphics/plot.defau
 
 <dt id="arg-minpts">minPts<a class="anchor" aria-label="anchor" href="#arg-minpts"></a></dt>
 <dd><p>to use a k-NN plot to determine a suitable <code>eps</code> value for <code><a href="dbscan.html">dbscan()</a></code>,
-<code>minPts</code> used in dbscan can be specified and will set <code>k = minPts - 1</code>.</p></dd>
+<code>minPts</code> used in dbscan can be specified and will set <code>k = minPts - 1</code>.
+It is only used if <code>k</code> is missing. The default of 5 is a common starting
+point.</p></dd>
 
 
 <dt id="arg-type-xlab-ylab">type, xlab, ylab<a class="anchor" aria-label="anchor" href="#arg-type-xlab-ylab"></a></dt>

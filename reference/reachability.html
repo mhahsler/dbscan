@@ -70,10 +70,7 @@ reachability plots. We implement dendrogram conversion and reachability plots.</
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'dendrogram'</span></span>
-<span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'reachability'</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'reachability'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  order_labels <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -85,6 +82,9 @@ reachability plots. We implement dendrogram conversion and reachability plots.</
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># S3 method for class 'dendrogram'</span></span>
+<span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">as.reachability</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'reachability'</span></span>
@@ -95,18 +95,7 @@ reachability plots. We implement dendrogram conversion and reachability plots.</
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>any object that can be coerced to class
-<code>reachability</code>, such as an object of class <a href="optics.html">optics</a> or <a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">stats::dendrogram</a>.</p></dd>
-
-
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>for <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> graphical parameters are passed on to
-<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">graphics::plot.default()</a></code>.
-or arguments for other methods.</p></dd>
-
-
-<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>object of class <code>reachability</code>.</p></dd>
 
 
@@ -136,6 +125,17 @@ drawn at the top of the plot.</p></dd>
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
 <dd><p>plot type passed on to <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>. The default <code>"h"</code> draws
 vertical bars. You can increase <code>lwd</code> to increase the width of the bars.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>for <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> graphical parameters are passed on to
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">graphics::plot.default()</a></code>.
+or arguments for other methods.</p></dd>
+
+
+<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>any object that can be coerced to class
+<code>reachability</code>, such as an object of class <a href="optics.html">optics</a> or <a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">stats::dendrogram</a>.</p></dd>
 
 </dl></div>
     <div class="section level2">

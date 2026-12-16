@@ -44,7 +44,7 @@ To run HDBSCAN, pass the data and the single parameter `minPts` to
     ## The clustering contains 3 cluster(s) and 0 noise points.
     ## 
     ##  1  2  3 
-    ## 25 25 50 
+    ## 50 25 25 
     ## 
     ## Available fields: cluster, minPts, coredist, cluster_scores,
     ##                   membership_prob, outlier_scores, hc
@@ -192,7 +192,7 @@ print(cl$cluster_scores)
 ```
 
     ##         1         2         3 
-    ## 110.70613  90.86559  45.62762
+    ##  45.62762  90.86559 110.70613
 
 The membership “probabilities” of the individual points are stored in
 `membership_prob`. They are derived from the core distances and are not
@@ -271,7 +271,7 @@ cl2
     ## The clustering contains 6 cluster(s) and 814 noise points.
     ## 
     ##    0    1    2    3    4    5    6 
-    ##  814 1585  618  614  924 1656 1789 
+    ##  814 1789 1656  924  614  618 1585 
     ## 
     ## Available fields: cluster, minPts, coredist, cluster_scores,
     ##                   membership_prob, outlier_scores, hc

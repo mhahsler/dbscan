@@ -58,7 +58,7 @@ Steinbach and Kumar (2003).</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sNNclust</span><span class="op">(</span><span class="va">x</span>, <span class="va">k</span>, <span class="va">eps</span>, <span class="va">minPts</span>, borderPoints <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sNNclust</span><span class="op">(</span><span class="va">x</span>, <span class="va">k</span>, <span class="va">eps</span>, minPts <span class="op">=</span> <span class="fl">5</span>, borderPoints <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -82,7 +82,8 @@ least <code>eps</code> nearest neighbors. Note: this is different from the <code
 
 <dt id="arg-minpts">minPts<a class="anchor" aria-label="anchor" href="#arg-minpts"></a></dt>
 <dd><p>minimum number of points that share at least <code>eps</code>
-nearest neighbors for a point to be considered a core points.</p></dd>
+nearest neighbors for a point to be considered a core points. The default of
+5 is a common starting point.</p></dd>
 
 
 <dt id="arg-borderpoints">borderPoints<a class="anchor" aria-label="anchor" href="#arg-borderpoints"></a></dt>
@@ -142,6 +143,7 @@ of Different Sizes, Shapes, and Densities in Noisy, High Dimensional Data,
 <code><a href="extractFOSC.html">extractFOSC()</a></code>,
 <code><a href="hdbscan.html">hdbscan()</a></code>,
 <code><a href="jpclust.html">jpclust()</a></code>,
+<code><a href="leader.html">leader()</a></code>,
 <code><a href="ncluster.html">ncluster()</a></code>,
 <code><a href="optics.html">optics()</a></code></p></div>
     </div>

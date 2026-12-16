@@ -192,7 +192,8 @@ useful starting point is:</p>
 <li>Choose <code>minPts</code> based on the smallest dense group that
 should count as a cluster. For low-dimensional data, the number of
 dimensions plus one is a common lower bound; larger values produce
-smoother, more conservative results.</li>
+smoother, more conservative results. A popular starting point is 4 or
+5.</li>
 <li>Inspect the sorted distance to each point’s <code>minPts - 1</code>
 nearest neighbor.</li>
 <li>Choose <code>eps</code> near a visible bend where the distances
@@ -290,7 +291,7 @@ extracts stable clusters from a density hierarchy:</p>
 <span><span class="co">#&gt; The clustering contains 3 cluster(s) and 0 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  1  2  3 </span></span>
-<span><span class="co">#&gt; 25 25 50 </span></span>
+<span><span class="co">#&gt; 50 25 25 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: cluster, minPts, coredist, cluster_scores,</span></span>
 <span><span class="co">#&gt;                   membership_prob, outlier_scores, hc</span></span>

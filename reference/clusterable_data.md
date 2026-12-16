@@ -45,7 +45,7 @@ cl
 #> The clustering contains 6 cluster(s) and 565 noise points.
 #> 
 #>   0   1   2   3   4   5   6 
-#> 565 271 312 197 200 356 408 
+#> 565 408 356 200 197 312 271 
 #> 
 #> Available fields: cluster, minPts, coredist, cluster_scores,
 #>                   membership_prob, outlier_scores, hc

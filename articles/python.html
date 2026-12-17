@@ -41,18 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/dbscan.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/hdbscan.html">Using Hierarchical DBSCAN (HDBSCAN)</a></li>
-    <li><a class="dropdown-item" href="../articles/knn.html">Nearest-Neighbor Search and Graphs</a></li>
-    <li><a class="dropdown-item" href="../articles/nnclustering.html">Nearest-Neighbor Clustering with jpclust and sNNclust</a></li>
-    <li><a class="dropdown-item" href="../articles/optics.html">Ordering Points With OPTICS</a></li>
-    <li><a class="dropdown-item" href="../articles/outlier.html">Outlier Detection with Package dbscan</a></li>
-    <li><a class="dropdown-item" href="../articles/python.html">Using dbscan from Python</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using dbscan with tidyverse</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -83,9 +72,10 @@ Hahsler</h4>
 
     
     
-<p>R, the R package <strong>dbscan</strong>, and the Python package
-<strong>rpy2</strong> need to be installed. The following example reads
-the iris data and calls the R implementation of DBSCAN from Python.</p>
+<p>R, the R package <strong>dbscan</strong> <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al. 2019</a>)</span>, and the
+Python package <strong>rpy2</strong> need to be installed. The following
+example reads the iris data and calls the R implementation of DBSCAN
+from Python.</p>
 <p>The Python chunks are not run during a normal package build. To
 execute them while rendering this vignette, set the environment variable
 <code>DBSCAN_RUN_PYTHON_VIGNETTE=true</code>. The first run uses
@@ -122,7 +112,20 @@ Python chunks run in one shared session.</p>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>labels</span></code></pre></div>
 <p>Cluster label <code>0</code> identifies noise; positive integers
 identify clusters.</p>
-  </main>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-hahsler2019dbscan" class="csl-entry">
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019.
+<span>“<span class="nocase">dbscan</span>: Fast Density-Based Clustering
+with <span>R</span>.”</span> <em>Journal of Statistical Software</em> 91
+(1): 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">https://doi.org/10.18637/jss.v091.i01</a>.
+</div>
+</div>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 

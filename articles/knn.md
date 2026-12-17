@@ -1,11 +1,12 @@
 # Nearest-Neighbor Search and Graphs
 
 Nearest-neighbor search is the computational foundation for the
-clustering and outlier-detection algorithms in **dbscan**. Many
-algorithms define neighborhoods using a `minPts` parameter. The
-neighborhood typically includes the point at the center as well, while
-`kNN` algorithms do not it in `k`. Therefore, we have `k = minPts - 1`
-when we go from clustering to `kNN` search.
+clustering and outlier-detection algorithms in **dbscan** ([Hahsler et
+al. 2019](#ref-hahsler2019dbscan)). Many algorithms define neighborhoods
+using a `minPts` parameter. The neighborhood typically includes the
+point at the center as well, while `kNN` algorithms do not it in `k`.
+Therefore, we have `k = minPts - 1` when we go from clustering to `kNN`
+search.
 
 The package exposes `kNN` search algorithms and resulting graphs
 directly:
@@ -27,7 +28,9 @@ and [`comps()`](https://michael.hahsler.net/dbscan/reference/comps.md)
 for finding connected components.
 
 Nearest neighbor search is optimized for Euclidean distance where it
-used k-d tree implemented in the ANN library (Mount and Arya, 2010).
+used k-d tree ([Bentley 1975](#ref-bentley1975multidimensional))
+implemented in the ANN library ([Mount and Arya
+2010](#ref-mount1998ann)).
 
 ## Example data
 
@@ -628,8 +631,15 @@ settings.
 - IDs always refer to row positions in the reference data. Preserve a
   separate stable identifier if rows may later be reordered.
 
-## Reference
+## References
 
-Mount, D. M. and Arya, S. (2010). *ANN: A Library for Approximate
-Nearest Neighbor Searching*. [ANN project
-page](https://www.cs.umd.edu/~mount/ANN/).
+Bentley, Jon Louis. 1975. “Multidimensional Binary Search Trees Used for
+Associative Searching.” *Communications of the ACM* 18 (9): 509–17.
+<https://doi.org/10.1145/361002.361007>.
+
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.
+
+Mount, David M, and Sunil Arya. 2010. *ANN: Library for Approximate
+Nearest Neighbour Searching*. <http://www.cs.umd.edu/~mount/ANN/>.

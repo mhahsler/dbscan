@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Ordering Points With OPTICS • dbscan</title>
+<title>OPTICS: Ordering Points With OPTICS • dbscan</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Ordering Points With OPTICS">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="OPTICS: Ordering Points With OPTICS">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -41,18 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/dbscan.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/hdbscan.html">Using Hierarchical DBSCAN (HDBSCAN)</a></li>
-    <li><a class="dropdown-item" href="../articles/knn.html">Nearest-Neighbor Search and Graphs</a></li>
-    <li><a class="dropdown-item" href="../articles/nnclustering.html">Nearest-Neighbor Clustering with jpclust and sNNclust</a></li>
-    <li><a class="dropdown-item" href="../articles/optics.html">Ordering Points With OPTICS</a></li>
-    <li><a class="dropdown-item" href="../articles/outlier.html">Outlier Detection with Package dbscan</a></li>
-    <li><a class="dropdown-item" href="../articles/python.html">Using dbscan from Python</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using dbscan with tidyverse</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -72,7 +61,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>Ordering Points With OPTICS</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>OPTICS: Ordering Points With OPTICS</h1>
                         <h4 data-toc-skip class="author">Michael
 Hahsler, Matthew Piekenbrock</h4>
             
@@ -94,14 +83,15 @@ and how to extract flat or hierarchical clusters from it.</p>
 <div class="section level2">
 <h2 id="the-optics-algorithm">The OPTICS algorithm<a class="anchor" aria-label="anchor" href="#the-optics-algorithm"></a>
 </h2>
-<p>This implementation of OPTICS implements the original algorithm as
-described by Ankerst et al. (1999). OPTICS is an ordering algorithm with
-methods to extract a clustering from the ordering. While using similar
-concepts as DBSCAN, <code>minPts</code> in OPTICS has a different effect
-than in DBSCAN. Since it is also used to calculate the reachability
-distance, larger values will make the reachability distance plot
-smoother. The parameter <code>eps</code> is optional. It represents an
-upper limit for the neighborhood size that can be used to reduce
+<p>This implementation of OPTICS in the <strong>dbscan</strong> package
+<span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al.
+2019</a>)</span> implements the original algorithm as described by <span class="citation">Ankerst et al. (<a href="#ref-ankerst1999optics">1999</a>)</span>. OPTICS is an ordering
+algorithm with methods to extract a clustering from the ordering. While
+using similar concepts as DBSCAN, <code>minPts</code> in OPTICS has a
+different effect than in DBSCAN. Since it is also used to calculate the
+reachability distance, larger values will make the reachability distance
+plot smoother. The parameter <code>eps</code> is optional. It represents
+an upper limit for the neighborhood size that can be used to reduce
 computational complexity for large data sets. The default
 <code>eps = Inf</code> does not limit the neighborhood size and gives
 the complete reachability structure.</p>
@@ -354,7 +344,8 @@ described next.</p>
 regions in the reachability plot. The <code>xi</code> value is the
 minimum relative change in reachability used to recognize a boundary.
 This can find nested clusters and clusters at different density levels
-without selecting one global distance threshold.</p>
+without selecting one global distance threshold. For a discussion of how
+clusters are extracted from OPTICS plots, see also <span class="citation">Schubert and Gertz (<a href="#ref-DBLP:conf/lwa/SchubertG18">2018</a>)</span>.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">opt_xi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">extractXi</a></span><span class="op">(</span><span class="va">opt</span>, xi <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
 <span><span class="va">opt_xi</span></span>
@@ -452,19 +443,28 @@ the supplied pairwise distances rather than the k-d tree search.</p>
 available, because distances from new observations to the training data
 are not stored in the <code>dist</code> object.</p>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Ankerst, M., Breunig, M. M., Kriegel, H.-P., and Sander, J. (1999).
-OPTICS: Ordering Points To Identify the Clustering Structure.
-<em>Proceedings of the 1999 ACM SIGMOD International Conference on
-Management of Data</em>, 49–60. <a href="https://doi.org/10.1145/304181.304187" class="external-link">doi:10.1145/304181.304187</a>.</p>
-<p>Schubert, E. and Gertz, M. (2018). Improving the Cluster Structure
-Extracted from OPTICS Plots. <em>Lernen, Wissen, Daten, Analysen (LWDA
-2018)</em>, 318–329.</p>
-<p>Hahsler, M., Piekenbrock, M., and Doran, D. (2019). dbscan: Fast
-Density-Based Clustering with R. <em>Journal of Statistical
-Software</em>, 91(1), 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">doi:10.18637/jss.v091.i01</a>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-ankerst1999optics" class="csl-entry">
+Ankerst, Mihael, Markus M Breunig, Hans-Peter Kriegel, and Jörg Sander.
+1999. <span>“OPTICS: Ordering Points to Identify the Clustering
+Structure.”</span> <em>ACM Sigmod Record</em> 28: 49–60. <a href="https://doi.org/10.1145/304181.304187" class="external-link">https://doi.org/10.1145/304181.304187</a>.
+</div>
+<div id="ref-hahsler2019dbscan" class="csl-entry">
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019.
+<span>“<span class="nocase">dbscan</span>: Fast Density-Based Clustering
+with <span>R</span>.”</span> <em>Journal of Statistical Software</em> 91
+(1): 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">https://doi.org/10.18637/jss.v091.i01</a>.
+</div>
+<div id="ref-DBLP:conf/lwa/SchubertG18" class="csl-entry">
+Schubert, Erich, and Michael Gertz. 2018. <span>“Improving the Cluster
+Structure Extracted from <span>OPTICS</span> Plots.”</span> <em>Lernen,
+Wissen, Daten, Analysen (LWDA 2018)</em>, <span>CEUR</span> workshop
+proceedings, vol. 2191: 318–29.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

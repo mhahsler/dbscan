@@ -41,18 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/dbscan.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/hdbscan.html">Using Hierarchical DBSCAN (HDBSCAN)</a></li>
-    <li><a class="dropdown-item" href="../articles/knn.html">Nearest-Neighbor Search and Graphs</a></li>
-    <li><a class="dropdown-item" href="../articles/nnclustering.html">Nearest-Neighbor Clustering with jpclust and sNNclust</a></li>
-    <li><a class="dropdown-item" href="../articles/optics.html">Ordering Points With OPTICS</a></li>
-    <li><a class="dropdown-item" href="../articles/outlier.html">Outlier Detection with Package dbscan</a></li>
-    <li><a class="dropdown-item" href="../articles/python.html">Using dbscan from Python</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using dbscan with tidyverse</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -83,8 +72,8 @@ Hahsler</h4>
 
     
     
-<p>The <strong>dbscan</strong> package provides several related
-approaches to unsupervised outlier detection:</p>
+<p>The <strong>dbscan</strong> package <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al. 2019</a>)</span> provides
+several related approaches to unsupervised outlier detection:</p>
 <ul>
 <li>
 <code><a href="../reference/pointdensity.html">pointdensity()</a></code> finds observations in low-density
@@ -205,10 +194,12 @@ such as LOF can be preferable.</p>
 <div class="section level3">
 <h3 id="local-outlier-factor-lof">Local Outlier Factor (LOF)<a class="anchor" aria-label="anchor" href="#local-outlier-factor-lof"></a>
 </h3>
-<p>LOF compares the local reachability density of an observation with
-those of its nearest neighbors. Values near 1 mean that an observation
-has density similar to its neighbors. Values substantially larger than 1
-indicate a lower local density and stronger evidence of an outlier.</p>
+<p>LOF <span class="citation">(<a href="#ref-breunig2000lof">Breunig et
+al. 2000</a>)</span> compares the local reachability density of an
+observation with those of its nearest neighbors. Values near 1 mean that
+an observation has density similar to its neighbors. Values
+substantially larger than 1 indicate a lower local density and stronger
+evidence of an outlier.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lof_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lof.html">lof</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">lof_score</span><span class="op">)</span></span>
@@ -232,10 +223,11 @@ than 2.</p>
 <div class="section level3">
 <h3 id="global-local-outlier-score-from-hierarchies-glosh">Global-Local Outlier Score from Hierarchies (GLOSH)<a class="anchor" aria-label="anchor" href="#global-local-outlier-score-from-hierarchies-glosh"></a>
 </h3>
-<p>GLOSH uses a hierarchy of density levels (related to HDBSCAN) rather
-than one fixed neighborhood comparison. Scores close to 1 indicate
-stronger outlier evidence, while scores close to 0 indicate points that
-persist in a dense part of the hierarchy.</p>
+<p>GLOSH <span class="citation">(<a href="#ref-campello2015hierarchical">Campello et al. 2015</a>)</span>
+uses a hierarchy of density levels (related to HDBSCAN) rather than one
+fixed neighborhood comparison. Scores close to 1 indicate stronger
+outlier evidence, while scores close to 0 indicate points that persist
+in a dense part of the hierarchy.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">glosh_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/glosh.html">glosh</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">glosh_score</span><span class="op">)</span></span>
@@ -351,17 +343,28 @@ reduction can help, but the complete preprocessing and scoring procedure
 should be validated together to avoid interpreting artifacts as
 anomalies.</p>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Breunig, M. M., Kriegel, H.-P., Ng, R. T., and Sander, J. (2000).
-LOF: Identifying density-based local outliers. <em>Proceedings of the
-2000 ACM SIGMOD International Conference on Management of Data</em>,
-93–104. doi: <a href="https://doi.org/10.1145/335191.335388" class="external-link">10.1145/335191.335388</a>.</p>
-<p>Campello, R. J. G. B., Moulavi, D., Zimek, A., and Sander, J. (2015).
-Hierarchical density estimates for data clustering, visualization, and
-outlier detection. <em>ACM Transactions on Knowledge Discovery from
-Data</em>, 10(1), 1–51. doi: <a href="https://doi.org/10.1145/2733381" class="external-link">10.1145/2733381</a>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-breunig2000lof" class="csl-entry">
+Breunig, Markus M, Hans-Peter Kriegel, Raymond T Ng, and Jörg Sander.
+2000. <span>“LOF: Identifying Density-Based Local Outliers.”</span>
+<em>ACM Int. Conf. On Management of Data</em> 29: 93–104. <a href="https://doi.org/10.1145/335191.335388" class="external-link">https://doi.org/10.1145/335191.335388</a>.
+</div>
+<div id="ref-campello2015hierarchical" class="csl-entry">
+Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Joerg Sander.
+2015. <span>“Hierarchical Density Estimates for Data Clustering,
+Visualization, and Outlier Detection.”</span> <em>ACM Transactions on
+Knowledge Discovery from Data (TKDD)</em> 10 (1): 5. <a href="https://doi.org/10.1145/2733381" class="external-link">https://doi.org/10.1145/2733381</a>.
+</div>
+<div id="ref-hahsler2019dbscan" class="csl-entry">
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019.
+<span>“<span class="nocase">dbscan</span>: Fast Density-Based Clustering
+with <span>R</span>.”</span> <em>Journal of Statistical Software</em> 91
+(1): 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">https://doi.org/10.18637/jss.v091.i01</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

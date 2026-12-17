@@ -1,6 +1,7 @@
 # Using dbscan with tidyverse
 
-The **dbscan** package provides
+The **dbscan** package ([Hahsler et al. 2019](#ref-hahsler2019dbscan))
+provides
 [`tidy()`](https://michael.hahsler.net/dbscan/reference/dbscan_tidiers.md),
 [`augment()`](https://michael.hahsler.net/dbscan/reference/dbscan_tidiers.md),
 and
@@ -74,3 +75,9 @@ data](tidyverse_files/figure-html/plot-1.png)
 [`scale_shape_manual()`](https://ggplot2.tidyverse.org/reference/scale_manual.html)
 sets the point symbols to filled circles for regular points and x for
 noise points.
+
+## References
+
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.

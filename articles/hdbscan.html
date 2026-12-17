@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Using Hierarchical DBSCAN (HDBSCAN) • dbscan</title>
+<title>HDBSCAN: Using Hierarchical DBSCAN • dbscan</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Using Hierarchical DBSCAN (HDBSCAN)">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="HDBSCAN: Using Hierarchical DBSCAN">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -41,18 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/dbscan.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/hdbscan.html">Using Hierarchical DBSCAN (HDBSCAN)</a></li>
-    <li><a class="dropdown-item" href="../articles/knn.html">Nearest-Neighbor Search and Graphs</a></li>
-    <li><a class="dropdown-item" href="../articles/nnclustering.html">Nearest-Neighbor Clustering with jpclust and sNNclust</a></li>
-    <li><a class="dropdown-item" href="../articles/optics.html">Ordering Points With OPTICS</a></li>
-    <li><a class="dropdown-item" href="../articles/outlier.html">Outlier Detection with Package dbscan</a></li>
-    <li><a class="dropdown-item" href="../articles/python.html">Using dbscan from Python</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using dbscan with tidyverse</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -72,7 +61,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>Using Hierarchical DBSCAN (HDBSCAN)</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>HDBSCAN: Using Hierarchical DBSCAN</h1>
                         <h4 data-toc-skip class="author">Matt
 Piekenbrock, Michael Hahsler</h4>
             
@@ -83,11 +72,12 @@ Piekenbrock, Michael Hahsler</h4>
 
     
     
-<p>The dbscan package [6] provides a fast implementation of Hierarchical
-DBSCAN (HDBSCAN) and related algorithms for R. Nearest-neighbor searches
-use k-d trees, and for data matrices the minimum spanning tree (MST) is
-computed with Prim’s algorithm without materializing the full distance
-matrix. This vignette introduces the corresponding interface.</p>
+<p>The <strong>dbscan</strong> package <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al. 2019</a>)</span> provides a
+fast implementation of Hierarchical DBSCAN (HDBSCAN) and related
+algorithms for R. Nearest-neighbor searches use k-d trees, and for data
+matrices the minimum spanning tree (MST) is computed with Prim’s
+algorithm without materializing the full distance matrix. This vignette
+introduces the corresponding interface.</p>
 <p>We use a simple sample dataset:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/dbscan" class="external-link">"dbscan"</a></span><span class="op">)</span></span>
@@ -119,7 +109,8 @@ the data.</p>
 <div class="section level2">
 <h2 id="the-hdbscan-algorithm">The HDBSCAN algorithm<a class="anchor" aria-label="anchor" href="#the-hdbscan-algorithm"></a>
 </h2>
-<p>HDBSCAN (Campello et al., 2013 [3]) computes the hierarchical cluster
+<p>HDBSCAN <span class="citation">(<a href="#ref-campello2013density">R.
+J. Campello et al. 2013</a>)</span> computes the hierarchical cluster
 tree representing density estimates along with the stability-based flat
 cluster extraction. HDBSCAN essentially computes the hierarchy of all
 DBSCAN* clusterings, and then uses a stability-based extraction method
@@ -201,10 +192,11 @@ component as an <code>hclust</code> object (see
 <span><span class="co">#&gt; Number of objects: 100</span></span></code></pre></div>
 <p>The object can be used with functions that accept <code>hclust</code>
 objects. Note, however, that the hierarchy is a single-linkage hierarchy
-under the mutual reachability distance (see [3]), which
-<code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> does not provide as a linkage method. It is
-called the “HDBSCAN* hierarchy” in [3, 4] and can be visualized with the
-plot method for <code>hclust</code> objects from the stats package:</p>
+under the mutual reachability distance (see <span class="citation">(<a href="#ref-campello2013density">R. J. Campello et al. 2013</a>)</span>),
+which <code><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">stats::hclust()</a></code> does not provide as a linkage method.
+It is called the “HDBSCAN* hierarchy” in <span class="citation">(<a href="#ref-campello2013density">R. J. Campello et al. 2013</a>; <a href="#ref-campello2015hierarchical">Campello et al. 2015</a>)</span>
+and can be visualized with the plot method for <code>hclust</code>
+objects from the stats package:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">hc</span>, main<span class="op">=</span><span class="st">"HDBSCAN* Hierarchy"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="hdbscan_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="576"></p>
@@ -213,7 +205,8 @@ plot method for <code>hclust</code> objects from the stats package:</p>
 <h2 id="cutting-the-hdbscan-hierarchy">Cutting the HDBSCAN* hierarchy<a class="anchor" aria-label="anchor" href="#cutting-the-hdbscan-hierarchy"></a>
 </h2>
 <p>A global cut of the HDBSCAN* hierarchy at height <span class="math inline">\(\varepsilon\)</span> is equivalent to running
-DBSCAN* (DBSCAN [1] without border points) with <span class="math inline">\(\varepsilon\)</span> and the same <span class="math inline">\(minPts\)</span>. We can verify this empirically.
+DBSCAN* (DBSCAN <span class="citation">(<a href="#ref-ester1996density"><span class="nocase">Ester et al.</span>
+1996</a>)</span> without border points) with <span class="math inline">\(\varepsilon\)</span> and the same <span class="math inline">\(minPts\)</span>. We can verify this empirically.
 <code><a href="https://rdrr.io/r/stats/cutree.html" class="external-link">stats::cutree()</a></code> does not label singletons as noise, so the
 function below assigns noise (cluster id 0) to all points whose core
 distance exceeds <span class="math inline">\(\varepsilon\)</span>. The
@@ -247,8 +240,9 @@ clusterings are then compared across all cut heights.</p>
 <p>The full HDBSCAN* hierarchy becomes unwieldy for larger datasets
 because every observation is a leaf. The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for
 <code>hdbscan</code> objects instead shows the simplified (condensed)
-cluster tree (see [3, 4]), which displays <strong>cluster-wide</strong>
-changes over all values of <span class="math inline">\(\varepsilon\)</span>. It is the default
+cluster tree (see <span class="citation">(<a href="#ref-campello2013density">R. J. Campello et al. 2013</a>; <a href="#ref-campello2015hierarchical">Campello et al. 2015</a>)</span>),
+which displays <strong>cluster-wide</strong> changes over all values of
+<span class="math inline">\(\varepsilon\)</span>. It is the default
 visualization:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span><span class="op">)</span></span></code></pre></div>
@@ -262,7 +256,8 @@ visualization:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span>, gradient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"purple"</span>, <span class="st">"blue"</span>, <span class="st">"green"</span>, <span class="st">"yellow"</span><span class="op">)</span>, scale<span class="op">=</span><span class="fl">1.5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="hdbscan_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="576"></p>
 <p>and the clusters selected for the flat solution (those with maximal
-stability [2]) can be outlined:</p>
+stability <span class="citation">(<a href="#ref-campello2013framework">R. J. G. B. Campello et al.
+2013</a>)</span>) can be outlined:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span>, gradient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"purple"</span>, <span class="st">"blue"</span>, <span class="st">"green"</span>, <span class="st">"yellow"</span><span class="op">)</span>, show_flat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="hdbscan_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="576"></p>
@@ -297,12 +292,12 @@ example, by mapping it to the transparency of the points.</p>
 <div class="section level2">
 <h2 id="global-local-outlier-score-from-hierarchies">Global-local outlier score from hierarchies<a class="anchor" aria-label="anchor" href="#global-local-outlier-score-from-hierarchies"></a>
 </h2>
-<p>The Global-Local Outlier Score from Hierarchies (GLOSH) [4] assigns
-an outlier score to each point based on both local <em>and</em> global
-properties of the hierarchy. The scores are available in the
-<code>outlier_scores</code> component. In the plot below, the opacity of
-a point represents its outlier score, and the ten points with the
-highest scores are labeled.</p>
+<p>The Global-Local Outlier Score from Hierarchies (GLOSH) <span class="citation">(<a href="#ref-campello2015hierarchical">Campello et
+al. 2015</a>)</span> assigns an outlier score to each point based on
+both local <em>and</em> global properties of the hierarchy. The scores
+are available in the <code>outlier_scores</code> component. In the plot
+below, the opacity of a point represents its outlier score, and the ten
+points with the highest scores are labeled.</p>
 <p><strong>Note:</strong> GLOSH is computed from the hierarchy. It is
 not simply the complement of the membership probabilities, which are
 based on the core distances of the points within the selected clusters.
@@ -321,8 +316,9 @@ in the definition of an outlier.</p>
 </h2>
 <p>A larger dataset illustrates the advantages of HDBSCAN more clearly.
 The <code>DS3</code> dataset was published as a benchmark for the
-Chameleon clustering algorithm [5]. Its shapes are easy to identify
-visually, but many clustering algorithms fail to recover them.</p>
+Chameleon clustering algorithm <span class="citation">(<a href="#ref-karypis1999chameleon">Karypis et al. 1999</a>)</span>. Its
+shapes are easy to identify visually, but many clustering algorithms
+fail to recover them.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"DS3"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">DS3</span>, pch<span class="op">=</span><span class="fl">20</span>, cex<span class="op">=</span><span class="fl">0.25</span><span class="op">)</span></span></code></pre></div>
@@ -374,35 +370,47 @@ quadratic in <span class="math inline">\(n\)</span>.</p>
 its distances are used directly. This supports other distance measures,
 but requires <span class="math inline">\(O(n^2)\)</span> memory.</p>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<ol style="list-style-type: decimal">
-<li>Martin Ester, Hans-Peter Kriegel, Joerg Sander, Xiaowei Xu (1996). A
-Density-Based Algorithm for Discovering Clusters in Large Spatial
-Databases with Noise. Institute for Computer Science, University of
-Munich. Proceedings of 2nd International Conference on Knowledge
-Discovery and Data Mining (KDD-96).</li>
-<li>Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Jörg
-Sander. “A framework for semi-supervised and unsupervised optimal
-extraction of clusters from hierarchies.” Data Mining and Knowledge
-Discovery 27, no. 3 (2013): 344-371.</li>
-<li>Campello, Ricardo JGB, Davoud Moulavi, and Joerg Sander.
-“Density-based clustering based on hierarchical density estimates.” In
-Pacific-Asia Conference on Knowledge Discovery and Data Mining,
-pp. 160-172. Springer Berlin Heidelberg, 2013.</li>
-<li>Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Jörg
-Sander. “Hierarchical density estimates for data clustering,
-visualization, and outlier detection.” ACM Transactions on Knowledge
-Discovery from Data (TKDD) 10, no. 1 (2015): 5.</li>
-<li>Karypis, George, Eui-Hong Han, and Vipin Kumar. “Chameleon:
-Hierarchical clustering using dynamic modeling.” Computer 32, no. 8
-(1999): 68-75.</li>
-<li>Hahsler M, Piekenbrock M, Doran D (2019). “dbscan: Fast
-Density-Based Clustering with R.” Journal of Statistical Software,
-91(1), 1-30. doi: <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">10.18637/jss.v091.i01</a>
-</li>
-</ol>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-campello2013framework" class="csl-entry">
+Campello, Ricardo J. G. B., Davoud Moulavi, Arthur Zimek, and Jörg
+Sander. 2013. <span>“A Framework for Semi-Supervised and Unsupervised
+Optimal Extraction of Clusters from Hierarchies.”</span> <em>Data Mining
+and Knowledge Discovery</em> 27 (3): 344–71. <a href="https://doi.org/10.1007/s10618-013-0311-4" class="external-link">https://doi.org/10.1007/s10618-013-0311-4</a>.
+</div>
+<div id="ref-campello2013density" class="csl-entry">
+Campello, Ricardo JGB, Davoud Moulavi, and Jörg Sander. 2013.
+<span>“Density-Based Clustering Based on Hierarchical Density
+Estimates.”</span> <em>Pacific-Asia Conference on Knowledge Discovery
+and Data Mining</em>, 160–72. <a href="https://doi.org/10.1007/978-3-642-37456-2_14" class="external-link">https://doi.org/10.1007/978-3-642-37456-2_14</a>.
+</div>
+<div id="ref-campello2015hierarchical" class="csl-entry">
+Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Joerg Sander.
+2015. <span>“Hierarchical Density Estimates for Data Clustering,
+Visualization, and Outlier Detection.”</span> <em>ACM Transactions on
+Knowledge Discovery from Data (TKDD)</em> 10 (1): 5. <a href="https://doi.org/10.1145/2733381" class="external-link">https://doi.org/10.1145/2733381</a>.
+</div>
+<div id="ref-ester1996density" class="csl-entry">
+<span class="nocase">Ester, Martin, Hans-Peter Kriegel, Jörg Sander,
+Xiaowei Xu, et al.</span> 1996. <span>“A Density-Based Algorithm for
+Discovering Clusters in Large Spatial Databases with Noise.”</span>
+<em>Proceedings of 2nd International Conference on Knowledge Discovery
+and Data Mining (KDD-96)</em>, 226–31. <a href="https://dl.acm.org/doi/10.5555/3001460.3001507" class="external-link">https://dl.acm.org/doi/10.5555/3001460.3001507</a>.
+</div>
+<div id="ref-hahsler2019dbscan" class="csl-entry">
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019.
+<span>“<span class="nocase">dbscan</span>: Fast Density-Based Clustering
+with <span>R</span>.”</span> <em>Journal of Statistical Software</em> 91
+(1): 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">https://doi.org/10.18637/jss.v091.i01</a>.
+</div>
+<div id="ref-karypis1999chameleon" class="csl-entry">
+Karypis, George, Eui-Hong Han, and Vipin Kumar. 1999. <span>“Chameleon:
+Hierarchical Clustering Using Dynamic Modeling.”</span>
+<em>Computer</em> 32 (8): 68–75. <a href="https://doi.org/10.1109/2.781637" class="external-link">https://doi.org/10.1109/2.781637</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

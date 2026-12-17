@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Nearest-Neighbor Clustering with jpclust and sNNclust • dbscan</title>
+<title>Nearest-Neighbor Clustering • dbscan</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Nearest-Neighbor Clustering with jpclust and sNNclust">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Nearest-Neighbor Clustering">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -41,18 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/dbscan.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/hdbscan.html">Using Hierarchical DBSCAN (HDBSCAN)</a></li>
-    <li><a class="dropdown-item" href="../articles/knn.html">Nearest-Neighbor Search and Graphs</a></li>
-    <li><a class="dropdown-item" href="../articles/nnclustering.html">Nearest-Neighbor Clustering with jpclust and sNNclust</a></li>
-    <li><a class="dropdown-item" href="../articles/optics.html">Ordering Points With OPTICS</a></li>
-    <li><a class="dropdown-item" href="../articles/outlier.html">Outlier Detection with Package dbscan</a></li>
-    <li><a class="dropdown-item" href="../articles/python.html">Using dbscan from Python</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using dbscan with tidyverse</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -72,7 +61,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>Nearest-Neighbor Clustering with jpclust and sNNclust</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>Nearest-Neighbor Clustering</h1>
                         <h4 data-toc-skip class="author">Michael
 Hahsler</h4>
             
@@ -83,15 +72,16 @@ Hahsler</h4>
 
     
     
-<p>The <strong>dbscan</strong> package implements two clustering
-algorithms based on shared nearest neighbors:</p>
+<p>The <strong>dbscan</strong> package <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al. 2019</a>)</span> implements
+two clustering algorithms based on shared nearest neighbors:</p>
 <ul>
 <li>
-<code><a href="../reference/jpclust.html">jpclust()</a></code> implements Jarvis–Patrick clustering;
-and</li>
+<code><a href="../reference/jpclust.html">jpclust()</a></code> implements Jarvis–Patrick clustering <span class="citation">(<a href="#ref-jarvis1973">Jarvis and Patrick
+1973</a>)</span>; and</li>
 <li>
 <code><a href="../reference/sNNclust.html">sNNclust()</a></code> implements shared nearest neighbor (SNN)
-clustering with a DBSCAN-style density step.</li>
+clustering <span class="citation">(<a href="#ref-ertoz2003finding">Ertöz
+et al. 2003</a>)</span> with a DBSCAN-style density step.</li>
 </ul>
 <p>Both algorithms replace the original distances between observations
 with a local similarity: two observations are more similar when their
@@ -397,16 +387,28 @@ core and border points. For either method, <code>k</code> sets the
 neighborhood scale and should reflect the smallest local structure that
 needs to be retained.</p>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Jarvis, R. A. and Patrick, E. A. (1973). Clustering Using a
-Similarity Measure Based on Shared Near Neighbors. <em>IEEE Transactions
-on Computers</em>, 22(11), 1025–1034. <a href="https://doi.org/10.1109/T-C.1973.223640" class="external-link">doi:10.1109/T-C.1973.223640</a>.</p>
-<p>Ertoz, L., Steinbach, M., and Kumar, V. (2003). Finding Clusters of
-Different Sizes, Shapes, and Densities in Noisy, High Dimensional Data.
-<em>Proceedings of the 2003 SIAM International Conference on Data
-Mining</em>, 47–58. <a href="https://doi.org/10.1137/1.9781611972733.5" class="external-link">doi:10.1137/1.9781611972733.5</a>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-ertoz2003finding" class="csl-entry">
+Ertöz, Levent, Michael Steinbach, and Vipin Kumar. 2003. <span>“Finding
+Clusters of Different Sizes, Shapes, and Densities in Noisy, High
+Dimensional Data.”</span> <em>Proceedings of the 2003 SIAM International
+Conference on Data Mining (SDM)</em>, 47–58. <a href="https://doi.org/10.1137/1.9781611972733.5" class="external-link">https://doi.org/10.1137/1.9781611972733.5</a>.
+</div>
+<div id="ref-hahsler2019dbscan" class="csl-entry">
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019.
+<span>“<span class="nocase">dbscan</span>: Fast Density-Based Clustering
+with <span>R</span>.”</span> <em>Journal of Statistical Software</em> 91
+(1): 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">https://doi.org/10.18637/jss.v091.i01</a>.
+</div>
+<div id="ref-jarvis1973" class="csl-entry">
+Jarvis, R. A., and E. A. Patrick. 1973. <span>“Clustering Using a
+Similarity Measure Based on Shared Near Neighbors.”</span> <em>IEEE
+Transactions on Computers</em> C-22 (11): 1025–34. <a href="https://doi.org/10.1109/T-C.1973.223640" class="external-link">https://doi.org/10.1109/T-C.1973.223640</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

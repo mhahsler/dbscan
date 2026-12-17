@@ -1,4 +1,4 @@
-# Ordering Points With OPTICS
+# OPTICS: Ordering Points With OPTICS
 
 OPTICS (Ordering Points To Identify the Clustering Structure) is a
 density-based ordering algorithm. Like DBSCAN, it describes dense
@@ -12,16 +12,18 @@ how to extract flat or hierarchical clusters from it.
 
 ## The OPTICS algorithm
 
-This implementation of OPTICS implements the original algorithm as
-described by Ankerst et al. (1999). OPTICS is an ordering algorithm with
-methods to extract a clustering from the ordering. While using similar
-concepts as DBSCAN, `minPts` in OPTICS has a different effect than in
-DBSCAN. Since it is also used to calculate the reachability distance,
-larger values will make the reachability distance plot smoother. The
-parameter `eps` is optional. It represents an upper limit for the
-neighborhood size that can be used to reduce computational complexity
-for large data sets. The default `eps = Inf` does not limit the
-neighborhood size and gives the complete reachability structure.
+This implementation of OPTICS in the **dbscan** package ([Hahsler et al.
+2019](#ref-hahsler2019dbscan)) implements the original algorithm as
+described by Ankerst et al. ([1999](#ref-ankerst1999optics)). OPTICS is
+an ordering algorithm with methods to extract a clustering from the
+ordering. While using similar concepts as DBSCAN, `minPts` in OPTICS has
+a different effect than in DBSCAN. Since it is also used to calculate
+the reachability distance, larger values will make the reachability
+distance plot smoother. The parameter `eps` is optional. It represents
+an upper limit for the neighborhood size that can be used to reduce
+computational complexity for large data sets. The default `eps = Inf`
+does not limit the neighborhood size and gives the complete reachability
+structure.
 
 OPTICS calculates reachability distances on the fly and does not need a
 distance matrix. The matrix of all pairwise reachability distances
@@ -323,7 +325,9 @@ identifies relative steep-down and steep-up regions in the reachability
 plot. The `xi` value is the minimum relative change in reachability used
 to recognize a boundary. This can find nested clusters and clusters at
 different density levels without selecting one global distance
-threshold.
+threshold. For a discussion of how clusters are extracted from OPTICS
+plots, see also Schubert and Gertz
+([2018](#ref-DBLP:conf/lwa/SchubertG18)).
 
 ``` r
 
@@ -449,17 +453,14 @@ are not stored in the `dist` object.
 
 ## References
 
-Ankerst, M., Breunig, M. M., Kriegel, H.-P., and Sander, J. (1999).
-OPTICS: Ordering Points To Identify the Clustering Structure.
-*Proceedings of the 1999 ACM SIGMOD International Conference on
-Management of Data*, 49–60.
-[doi:10.1145/304181.304187](https://doi.org/10.1145/304181.304187).
+Ankerst, Mihael, Markus M Breunig, Hans-Peter Kriegel, and Jörg Sander.
+1999. “OPTICS: Ordering Points to Identify the Clustering Structure.”
+*ACM Sigmod Record* 28: 49–60. <https://doi.org/10.1145/304181.304187>.
 
-Schubert, E. and Gertz, M. (2018). Improving the Cluster Structure
-Extracted from OPTICS Plots. *Lernen, Wissen, Daten, Analysen (LWDA
-2018)*, 318–329.
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.
 
-Hahsler, M., Piekenbrock, M., and Doran, D. (2019). dbscan: Fast
-Density-Based Clustering with R. *Journal of Statistical Software*,
-91(1), 1–30.
-[doi:10.18637/jss.v091.i01](https://doi.org/10.18637/jss.v091.i01).
+Schubert, Erich, and Michael Gertz. 2018. “Improving the Cluster
+Structure Extracted from OPTICS Plots.” *Lernen, Wissen, Daten, Analysen
+(LWDA 2018)*, CEUR workshop proceedings, vol. 2191: 318–29.

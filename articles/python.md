@@ -1,7 +1,8 @@
 # Using dbscan from Python
 
-R, the R package **dbscan**, and the Python package **rpy2** need to be
-installed. The following example reads the iris data and calls the R
+R, the R package **dbscan** ([Hahsler et al.
+2019](#ref-hahsler2019dbscan)), and the Python package **rpy2** need to
+be installed. The following example reads the iris data and calls the R
 implementation of DBSCAN from Python.
 
 The Python chunks are not run during a normal package build. To execute
@@ -46,3 +47,9 @@ labels
 ```
 
 Cluster label `0` identifies noise; positive integers identify clusters.
+
+## References
+
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.

@@ -1,7 +1,7 @@
 # Outlier Detection with Package dbscan
 
-The **dbscan** package provides several related approaches to
-unsupervised outlier detection:
+The **dbscan** package ([Hahsler et al. 2019](#ref-hahsler2019dbscan))
+provides several related approaches to unsupervised outlier detection:
 
 - [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
   finds observations in low-density regions;
@@ -137,10 +137,11 @@ such as LOF can be preferable.
 
 ### Local Outlier Factor (LOF)
 
-LOF compares the local reachability density of an observation with those
-of its nearest neighbors. Values near 1 mean that an observation has
-density similar to its neighbors. Values substantially larger than 1
-indicate a lower local density and stronger evidence of an outlier.
+LOF ([Breunig et al. 2000](#ref-breunig2000lof)) compares the local
+reachability density of an observation with those of its nearest
+neighbors. Values near 1 mean that an observation has density similar to
+its neighbors. Values substantially larger than 1 indicate a lower local
+density and stronger evidence of an outlier.
 
 ``` r
 
@@ -173,10 +174,11 @@ We see that more than the eight outliers reach a LOF score larger than
 
 ### Global-Local Outlier Score from Hierarchies (GLOSH)
 
-GLOSH uses a hierarchy of density levels (related to HDBSCAN) rather
-than one fixed neighborhood comparison. Scores close to 1 indicate
-stronger outlier evidence, while scores close to 0 indicate points that
-persist in a dense part of the hierarchy.
+GLOSH ([Campello et al. 2015](#ref-campello2015hierarchical)) uses a
+hierarchy of density levels (related to HDBSCAN) rather than one fixed
+neighborhood comparison. Scores close to 1 indicate stronger outlier
+evidence, while scores close to 0 indicate points that persist in a
+dense part of the hierarchy.
 
 ``` r
 
@@ -307,12 +309,17 @@ anomalies.
 
 ## References
 
-Breunig, M. M., Kriegel, H.-P., Ng, R. T., and Sander, J. (2000). LOF:
-Identifying density-based local outliers. *Proceedings of the 2000 ACM
-SIGMOD International Conference on Management of Data*, 93–104. doi:
-[10.1145/335191.335388](https://doi.org/10.1145/335191.335388).
+Breunig, Markus M, Hans-Peter Kriegel, Raymond T Ng, and Jörg Sander.
+2000. “LOF: Identifying Density-Based Local Outliers.” *ACM Int. Conf.
+On Management of Data* 29: 93–104.
+<https://doi.org/10.1145/335191.335388>.
 
-Campello, R. J. G. B., Moulavi, D., Zimek, A., and Sander, J. (2015).
-Hierarchical density estimates for data clustering, visualization, and
-outlier detection. *ACM Transactions on Knowledge Discovery from Data*,
-10(1), 1–51. doi: [10.1145/2733381](https://doi.org/10.1145/2733381).
+Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Joerg Sander.
+2015. “Hierarchical Density Estimates for Data Clustering,
+Visualization, and Outlier Detection.” *ACM Transactions on Knowledge
+Discovery from Data (TKDD)* 10 (1): 5.
+<https://doi.org/10.1145/2733381>.
+
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.

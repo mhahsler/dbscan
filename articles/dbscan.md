@@ -1,10 +1,11 @@
 # Getting started with dbscan
 
-The **dbscan** package provides fast implementations of density-based
-clustering algorithms. These algorithms can find clusters with irregular
-shapes and identify observations in sparse regions as noise. This
-vignette introduces the usual workflow with DBSCAN and briefly shows
-when HDBSCAN or OPTICS may be a better choice.
+The **dbscan** package ([Hahsler et al. 2019](#ref-hahsler2019dbscan))
+provides fast implementations of density-based clustering algorithms.
+These algorithms can find clusters with irregular shapes and identify
+observations in sparse regions as noise. This vignette introduces the
+usual workflow with DBSCAN and briefly shows when HDBSCAN or OPTICS may
+be a better choice.
 
 ## Installation
 
@@ -129,7 +130,8 @@ this does not use the fast k-d tree search.
 ## The DBSCAN algorithm
 
 This implementation of DBSCAN follows the original algorithm as
-described by Ester et al. (1996). DBSCAN performs the following steps:
+described by Ester et al. ([1996](#ref-ester1996density)). DBSCAN
+performs the following steps:
 
 1.  Estimate the density around each data point by counting the number
     of points in a user-specified `eps` neighborhood and apply a
@@ -149,8 +151,9 @@ The algorithm needs the parameters `eps` (the radius of the epsilon
 neighborhood) and `minPts` (the density threshold).
 
 Border points are arbitrarily assigned to clusters in the original
-algorithm. DBSCAN\* (see Campello et al., 2013) treats all border points
-as noise points. This is implemented with `borderPoints = FALSE`.
+algorithm. DBSCAN\* (see Campello et al.
+([2013](#ref-campello2013density))) treats all border points as noise
+points. This is implemented with `borderPoints = FALSE`.
 
 ## Choose `minPts` and `eps`
 
@@ -315,16 +318,41 @@ Useful help pages include:
 - [`?dbcv`](https://michael.hahsler.net/dbscan/reference/dbcv.md) for
   density-based cluster validation.
 
-For a citable description of the algorithms and implementation, use
+For a citable description of the algorithms and implementation, see
+Hahsler et al. ([2019](#ref-hahsler2019dbscan)) or use
 `citation("dbscan")`.
+
+The package vignettes can also be read online at
+<https://michael.hahsler.net/dbscan/>:
+
+- [HDBSCAN: Using Hierarchical
+  DBSCAN](https://michael.hahsler.net/dbscan/articles/hdbscan.html)
+- [OPTICS: Ordering Points With
+  OPTICS](https://michael.hahsler.net/dbscan/articles/optics.html)
+- [Outlier Detection with Package
+  dbscan](https://michael.hahsler.net/dbscan/articles/outlier.html)
+- [Nearest-Neighbor Clustering with jpclust and
+  sNNclust](https://michael.hahsler.net/dbscan/articles/nnclustering.html)
+- [Nearest-Neighbor Search and
+  Graphs](https://michael.hahsler.net/dbscan/articles/knn.html)
+- [Using dbscan with
+  tidyverse](https://michael.hahsler.net/dbscan/articles/tidyverse.html)
+- [Using dbscan from
+  Python](https://michael.hahsler.net/dbscan/articles/python.html)
 
 ## References
 
-Campello, R. J. G. B., Moulavi, D., and Sander, J. (2013). Density-based
-clustering based on hierarchical density estimates. *Pacific-Asia
-Conference on Knowledge Discovery and Data Mining*, 160–172. Springer.
+Campello, Ricardo JGB, Davoud Moulavi, and Jörg Sander. 2013.
+“Density-Based Clustering Based on Hierarchical Density Estimates.”
+*Pacific-Asia Conference on Knowledge Discovery and Data Mining*,
+160–72. <https://doi.org/10.1007/978-3-642-37456-2_14>.
 
-Ester, M., Kriegel, H.-P., Sander, J., and Xu, X. (1996). A
-density-based algorithm for discovering clusters in large spatial
-databases with noise. *Proceedings of the 2nd International Conference
-on Knowledge Discovery and Data Mining (KDD-96)*, 226–231.
+Ester, Martin, Hans-Peter Kriegel, Jörg Sander, Xiaowei Xu, et al. 1996.
+“A Density-Based Algorithm for Discovering Clusters in Large Spatial
+Databases with Noise.” *Proceedings of 2nd International Conference on
+Knowledge Discovery and Data Mining (KDD-96)*, 226–31.
+<https://dl.acm.org/doi/10.5555/3001460.3001507>.
+
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.

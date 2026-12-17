@@ -41,18 +41,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/dbscan.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/hdbscan.html">Using Hierarchical DBSCAN (HDBSCAN)</a></li>
-    <li><a class="dropdown-item" href="../articles/knn.html">Nearest-Neighbor Search and Graphs</a></li>
-    <li><a class="dropdown-item" href="../articles/nnclustering.html">Nearest-Neighbor Clustering with jpclust and sNNclust</a></li>
-    <li><a class="dropdown-item" href="../articles/optics.html">Ordering Points With OPTICS</a></li>
-    <li><a class="dropdown-item" href="../articles/outlier.html">Outlier Detection with Package dbscan</a></li>
-    <li><a class="dropdown-item" href="../articles/python.html">Using dbscan from Python</a></li>
-    <li><a class="dropdown-item" href="../articles/tidyverse.html">Using dbscan with tidyverse</a></li>
-  </ul>
-</li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -84,12 +73,13 @@ Hahsler</h4>
     
     
 <p>Nearest-neighbor search is the computational foundation for the
-clustering and outlier-detection algorithms in <strong>dbscan</strong>.
-Many algorithms define neighborhoods using a <code>minPts</code>
-parameter. The neighborhood typically includes the point at the center
-as well, while <code>kNN</code> algorithms do not it in <code>k</code>.
-Therefore, we have <code>k = minPts - 1</code> when we go from
-clustering to <code>kNN</code> search.</p>
+clustering and outlier-detection algorithms in <strong>dbscan</strong>
+<span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al.
+2019</a>)</span>. Many algorithms define neighborhoods using a
+<code>minPts</code> parameter. The neighborhood typically includes the
+point at the center as well, while <code>kNN</code> algorithms do not it
+in <code>k</code>. Therefore, we have <code>k = minPts - 1</code> when
+we go from clustering to <code>kNN</code> search.</p>
 <p>The package exposes <code>kNN</code> search algorithms and resulting
 graphs directly:</p>
 <table class="table">
@@ -139,7 +129,8 @@ neighbors</td>
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="../reference/NN.html">adjacencylist()</a></code>, and
 <code><a href="../reference/comps.html">comps()</a></code> for finding connected components.</p>
 <p>Nearest neighbor search is optimized for Euclidean distance where it
-used k-d tree implemented in the ANN library (Mount and Arya, 2010).</p>
+used k-d tree <span class="citation">(<a href="#ref-bentley1975multidimensional">Bentley 1975</a>)</span>
+implemented in the ANN library <span class="citation">(<a href="#ref-mount1998ann">Mount and Arya 2010</a>)</span>.</p>
 <div class="section level2">
 <h2 id="example-data">Example data<a class="anchor" aria-label="anchor" href="#example-data"></a>
 </h2>
@@ -649,11 +640,26 @@ others are omitted.</li>
 separate stable identifier if rows may later be reordered.</li>
 </ul>
 </div>
-<div class="section level2">
-<h2 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Mount, D. M. and Arya, S. (2010). <em>ANN: A Library for Approximate
-Nearest Neighbor Searching</em>. <a href="https://www.cs.umd.edu/~mount/ANN/" class="external-link">ANN project page</a>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-bentley1975multidimensional" class="csl-entry">
+Bentley, Jon Louis. 1975. <span>“Multidimensional Binary Search Trees
+Used for Associative Searching.”</span> <em>Communications of the
+ACM</em> 18 (9): 509–17. <a href="https://doi.org/10.1145/361002.361007" class="external-link">https://doi.org/10.1145/361002.361007</a>.
+</div>
+<div id="ref-hahsler2019dbscan" class="csl-entry">
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019.
+<span>“<span class="nocase">dbscan</span>: Fast Density-Based Clustering
+with <span>R</span>.”</span> <em>Journal of Statistical Software</em> 91
+(1): 1–30. <a href="https://doi.org/10.18637/jss.v091.i01" class="external-link">https://doi.org/10.18637/jss.v091.i01</a>.
+</div>
+<div id="ref-mount1998ann" class="csl-entry">
+Mount, David M, and Sunil Arya. 2010. <em>ANN: Library for Approximate
+Nearest Neighbour Searching</em>. <a href="http://www.cs.umd.edu/~mount/ANN/" class="external-link">http://www.cs.umd.edu/~mount/ANN/</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

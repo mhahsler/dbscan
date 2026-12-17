@@ -1,13 +1,14 @@
-# Nearest-Neighbor Clustering with jpclust and sNNclust
+# Nearest-Neighbor Clustering
 
-The **dbscan** package implements two clustering algorithms based on
-shared nearest neighbors:
+The **dbscan** package ([Hahsler et al. 2019](#ref-hahsler2019dbscan))
+implements two clustering algorithms based on shared nearest neighbors:
 
 - [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md)
-  implements Jarvis–Patrick clustering; and
+  implements Jarvis–Patrick clustering ([Jarvis and Patrick
+  1973](#ref-jarvis1973)); and
 - [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
-  implements shared nearest neighbor (SNN) clustering with a
-  DBSCAN-style density step.
+  implements shared nearest neighbor (SNN) clustering ([Ertöz et al.
+  2003](#ref-ertoz2003finding)) with a DBSCAN-style density step.
 
 Both algorithms replace the original distances between observations with
 a local similarity: two observations are more similar when their lists
@@ -333,13 +334,17 @@ needs to be retained.
 
 ## References
 
-Jarvis, R. A. and Patrick, E. A. (1973). Clustering Using a Similarity
-Measure Based on Shared Near Neighbors. *IEEE Transactions on
-Computers*, 22(11), 1025–1034.
-[doi:10.1109/T-C.1973.223640](https://doi.org/10.1109/T-C.1973.223640).
+Ertöz, Levent, Michael Steinbach, and Vipin Kumar. 2003. “Finding
+Clusters of Different Sizes, Shapes, and Densities in Noisy, High
+Dimensional Data.” *Proceedings of the 2003 SIAM International
+Conference on Data Mining (SDM)*, 47–58.
+<https://doi.org/10.1137/1.9781611972733.5>.
 
-Ertoz, L., Steinbach, M., and Kumar, V. (2003). Finding Clusters of
-Different Sizes, Shapes, and Densities in Noisy, High Dimensional Data.
-*Proceedings of the 2003 SIAM International Conference on Data Mining*,
-47–58.
-[doi:10.1137/1.9781611972733.5](https://doi.org/10.1137/1.9781611972733.5).
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.
+
+Jarvis, R. A., and E. A. Patrick. 1973. “Clustering Using a Similarity
+Measure Based on Shared Near Neighbors.” *IEEE Transactions on
+Computers* C-22 (11): 1025–34.
+<https://doi.org/10.1109/T-C.1973.223640>.

@@ -1,10 +1,11 @@
-# Using Hierarchical DBSCAN (HDBSCAN)
+# HDBSCAN: Using Hierarchical DBSCAN
 
-The dbscan package \[6\] provides a fast implementation of Hierarchical
-DBSCAN (HDBSCAN) and related algorithms for R. Nearest-neighbor searches
-use k-d trees, and for data matrices the minimum spanning tree (MST) is
-computed with Prim’s algorithm without materializing the full distance
-matrix. This vignette introduces the corresponding interface.
+The **dbscan** package ([Hahsler et al. 2019](#ref-hahsler2019dbscan))
+provides a fast implementation of Hierarchical DBSCAN (HDBSCAN) and
+related algorithms for R. Nearest-neighbor searches use k-d trees, and
+for data matrices the minimum spanning tree (MST) is computed with
+Prim’s algorithm without materializing the full distance matrix. This
+vignette introduces the corresponding interface.
 
 We use a simple sample dataset:
 
@@ -51,13 +52,13 @@ data.
 
 ## The HDBSCAN algorithm
 
-HDBSCAN (Campello et al., 2013 \[3\]) computes the hierarchical cluster
-tree representing density estimates along with the stability-based flat
-cluster extraction. HDBSCAN essentially computes the hierarchy of all
-DBSCAN\* clusterings, and then uses a stability-based extraction method
-to find optimal cuts in the hierarchy, thus producing a flat solution.
-It uses Prim’s algorithm and is memory efficient by avoiding to create a
-complete distance matrix.
+HDBSCAN ([R. J. Campello et al. 2013](#ref-campello2013density))
+computes the hierarchical cluster tree representing density estimates
+along with the stability-based flat cluster extraction. HDBSCAN
+essentially computes the hierarchy of all DBSCAN\* clusterings, and then
+uses a stability-based extraction method to find optimal cuts in the
+hierarchy, thus producing a flat solution. It uses Prim’s algorithm and
+is memory efficient by avoiding to create a complete distance matrix.
 
 The algorithm uses as the main parameter `minPts` which is used in
 several of the HDBSCAN steps:
@@ -139,11 +140,13 @@ cl$hc
 
 The object can be used with functions that accept `hclust` objects.
 Note, however, that the hierarchy is a single-linkage hierarchy under
-the mutual reachability distance (see \[3\]), which
+the mutual reachability distance (see ([R. J. Campello et al.
+2013](#ref-campello2013density))), which
 [`stats::hclust()`](https://rdrr.io/r/stats/hclust.html) does not
 provide as a linkage method. It is called the “HDBSCAN\* hierarchy” in
-\[3, 4\] and can be visualized with the plot method for `hclust` objects
-from the stats package:
+([R. J. Campello et al. 2013](#ref-campello2013density); [Campello et
+al. 2015](#ref-campello2015hierarchical)) and can be visualized with the
+plot method for `hclust` objects from the stats package:
 
 ``` r
 
@@ -155,7 +158,8 @@ plot(cl$hc, main="HDBSCAN* Hierarchy")
 ## Cutting the HDBSCAN\* hierarchy
 
 A global cut of the HDBSCAN\* hierarchy at height \\\varepsilon\\ is
-equivalent to running DBSCAN\* (DBSCAN \[1\] without border points) with
+equivalent to running DBSCAN\* (DBSCAN ([Ester et al.
+1996](#ref-ester1996density)) without border points) with
 \\\varepsilon\\ and the same \\minPts\\. We can verify this empirically.
 [`stats::cutree()`](https://rdrr.io/r/stats/cutree.html) does not label
 singletons as noise, so the function below assigns noise (cluster id 0)
@@ -193,8 +197,10 @@ The full HDBSCAN\* hierarchy becomes unwieldy for larger datasets
 because every observation is a leaf. The
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
 `hdbscan` objects instead shows the simplified (condensed) cluster tree
-(see \[3, 4\]), which displays **cluster-wide** changes over all values
-of \\\varepsilon\\. It is the default visualization:
+(see ([R. J. Campello et al. 2013](#ref-campello2013density); [Campello
+et al. 2015](#ref-campello2015hierarchical))), which displays
+**cluster-wide** changes over all values of \\\varepsilon\\. It is the
+default visualization:
 
 ``` r
 
@@ -222,7 +228,8 @@ plot(cl, gradient = c("purple", "blue", "green", "yellow"), scale=1.5)
 ![](hdbscan_files/figure-html/unnamed-chunk-8-1.png)
 
 and the clusters selected for the flat solution (those with maximal
-stability \[2\]) can be outlined:
+stability ([R. J. G. B. Campello et al.
+2013](#ref-campello2013framework))) can be outlined:
 
 ``` r
 
@@ -271,11 +278,12 @@ example, by mapping it to the transparency of the points.
 
 ## Global-local outlier score from hierarchies
 
-The Global-Local Outlier Score from Hierarchies (GLOSH) \[4\] assigns an
-outlier score to each point based on both local *and* global properties
-of the hierarchy. The scores are available in the `outlier_scores`
-component. In the plot below, the opacity of a point represents its
-outlier score, and the ten points with the highest scores are labeled.
+The Global-Local Outlier Score from Hierarchies (GLOSH) ([Campello et
+al. 2015](#ref-campello2015hierarchical)) assigns an outlier score to
+each point based on both local *and* global properties of the hierarchy.
+The scores are available in the `outlier_scores` component. In the plot
+below, the opacity of a point represents its outlier score, and the ten
+points with the highest scores are labeled.
 
 **Note:** GLOSH is computed from the hierarchy. It is not simply the
 complement of the membership probabilities, which are based on the core
@@ -298,8 +306,9 @@ definition of an outlier.
 
 A larger dataset illustrates the advantages of HDBSCAN more clearly. The
 `DS3` dataset was published as a benchmark for the Chameleon clustering
-algorithm \[5\]. Its shapes are easy to identify visually, but many
-clustering algorithms fail to recover them.
+algorithm ([Karypis et al. 1999](#ref-karypis1999chameleon)). Its shapes
+are easy to identify visually, but many clustering algorithms fail to
+recover them.
 
 ``` r
 
@@ -371,27 +380,32 @@ are used directly. This supports other distance measures, but requires
 
 ## References
 
-1.  Martin Ester, Hans-Peter Kriegel, Joerg Sander, Xiaowei Xu (1996). A
-    Density-Based Algorithm for Discovering Clusters in Large Spatial
-    Databases with Noise. Institute for Computer Science, University of
-    Munich. Proceedings of 2nd International Conference on Knowledge
-    Discovery and Data Mining (KDD-96).
-2.  Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Jörg
-    Sander. “A framework for semi-supervised and unsupervised optimal
-    extraction of clusters from hierarchies.” Data Mining and Knowledge
-    Discovery 27, no. 3 (2013): 344-371.
-3.  Campello, Ricardo JGB, Davoud Moulavi, and Joerg Sander.
-    “Density-based clustering based on hierarchical density estimates.”
-    In Pacific-Asia Conference on Knowledge Discovery and Data Mining,
-    pp. 160-172. Springer Berlin Heidelberg, 2013.
-4.  Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Jörg
-    Sander. “Hierarchical density estimates for data clustering,
-    visualization, and outlier detection.” ACM Transactions on Knowledge
-    Discovery from Data (TKDD) 10, no. 1 (2015): 5.
-5.  Karypis, George, Eui-Hong Han, and Vipin Kumar. “Chameleon:
-    Hierarchical clustering using dynamic modeling.” Computer 32, no. 8
-    (1999): 68-75.
-6.  Hahsler M, Piekenbrock M, Doran D (2019). “dbscan: Fast
-    Density-Based Clustering with R.” Journal of Statistical Software,
-    91(1), 1-30. doi:
-    [10.18637/jss.v091.i01](https://doi.org/10.18637/jss.v091.i01)
+Campello, Ricardo J. G. B., Davoud Moulavi, Arthur Zimek, and Jörg
+Sander. 2013. “A Framework for Semi-Supervised and Unsupervised Optimal
+Extraction of Clusters from Hierarchies.” *Data Mining and Knowledge
+Discovery* 27 (3): 344–71. <https://doi.org/10.1007/s10618-013-0311-4>.
+
+Campello, Ricardo JGB, Davoud Moulavi, and Jörg Sander. 2013.
+“Density-Based Clustering Based on Hierarchical Density Estimates.”
+*Pacific-Asia Conference on Knowledge Discovery and Data Mining*,
+160–72. <https://doi.org/10.1007/978-3-642-37456-2_14>.
+
+Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Joerg Sander.
+2015. “Hierarchical Density Estimates for Data Clustering,
+Visualization, and Outlier Detection.” *ACM Transactions on Knowledge
+Discovery from Data (TKDD)* 10 (1): 5.
+<https://doi.org/10.1145/2733381>.
+
+Ester, Martin, Hans-Peter Kriegel, Jörg Sander, Xiaowei Xu, et al. 1996.
+“A Density-Based Algorithm for Discovering Clusters in Large Spatial
+Databases with Noise.” *Proceedings of 2nd International Conference on
+Knowledge Discovery and Data Mining (KDD-96)*, 226–31.
+<https://dl.acm.org/doi/10.5555/3001460.3001507>.
+
+Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
+Fast Density-Based Clustering with R.” *Journal of Statistical Software*
+91 (1): 1–30. <https://doi.org/10.18637/jss.v091.i01>.
+
+Karypis, George, Eui-Hong Han, and Vipin Kumar. 1999. “Chameleon:
+Hierarchical Clustering Using Dynamic Modeling.” *Computer* 32 (8):
+68–75. <https://doi.org/10.1109/2.781637>.

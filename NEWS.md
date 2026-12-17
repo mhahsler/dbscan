@@ -1,25 +1,18 @@
-# dbscan 1.3.1 (unreleased)
+# dbscan 1.3.1 (2026-12-17)
 
 ## New features
-* Added `leader()`, a fast implementation of leader clustering (Hartigan, 1975).
-* Added the dataset `clusterable_data`
-* Added the dataset `epsilon_data` from Malzer and Baum (2020).
-* Added `reachdist()` to calculate the matrix of pairwise OPTICS reachability
-  distances.
+* Added `leader()`, a fast implementation of leader clustering.
+* Added the datasets `clusterable_data` and `epsilon_data`.
+* Added `reachdist()` for pairwise OPTICS reachability distances.
 * Added `mst_order()`.
-* `hdbscan()` gained the parameter `min_cluster_size` (default: `minPts`) to
+* `hdbscan()` gained the parameter `min_cluster_size` to
   decouple the minimum cluster size used for stability calculation.
   
 ## Changes
 * `minPts` now has the default 5 in all functions. 
-* `mst_hclust()` now also accepts a square distance matrix (like a 
-  reachability distance).
-* `mst_dist()` was renamed to `mst_hclust()`. `mst_dist()` is deprecated.
-* The conversion of the minimum spanning tree into an `hclust` object (used by
-  `mst_hclust()`, `mst_mrdist()`, `hdbscan()` and `GLOSH()`) now uses union-find
-  and runs in near-linear time. 
+* `mst_dist()` was renamed to `mst_hclust()` (`mst_dist()` is deprecated). 
 * `hullplot()` and `clplot()` gained the parameter `asp` with the default 1 so
-  distances are easier to judge. Use `asp = NA` for the previous behavior.
+  distances are easier to judge.
 * `plot()` for `hdbscan` objects gained the parameter `yscale` to show the
   y-axis of the condensed tree as `"eps"` (default) or as
   `"lambda"` (1/eps). The `scale` parameter now defaults to 1. 

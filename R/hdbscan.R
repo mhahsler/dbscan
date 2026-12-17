@@ -570,16 +570,15 @@ plot.hdbscan <-
       }
     }
 
-    ## Split the plotting window: condensed tree on the left, color bar on the
-    ## right. Note: layout() replaces any existing mfrow/layout setting.
+    ## Condensed tree on the left (82% of the width), color bar on the right.
+    ## This uses par(fig) instead of layout() because layout() fails with
+    ## "invalid graphics state" on some devices (e.g., when knitting vignettes).
     if (colorbar) {
-      mar <- par("mar")
-      on.exit({
-        graphics::layout(1)
-        par(mar = mar)
-      }, add = TRUE)
-      graphics::layout(matrix(c(1, 2), nrow = 1), widths = c(5, 1))
-      par(mar = c(mar[1], mar[2], mar[3], 1))
+      op <- par(c("fig", "mar", "new"))
+      on.exit(par(op), add = TRUE)
+      mar <- op$mar
+      op_din <- par("din")[1]
+      par(fig = c(0, 0.82, 0, 1), mar = c(mar[1], mar[2], mar[3], 1), new = FALSE)
     }
 
     ## Run the recursive plotting. This calls stats::plot.dendrogram()
@@ -601,7 +600,10 @@ plot.hdbscan <-
             scale = scale)
 
     if (colorbar) {
-      par(mar = c(mar[1], 1, mar[3], 4))
+      ## panel width in lines of text; shrink margins on small devices
+      w <- 0.18 * op_din / par("csi")
+      m <- min(1, w / 4)
+      par(fig = c(0.82, 1, 0, 1), mar = c(mar[1], 0.5 * m, mar[3], 3.5 * m), new = TRUE)
       .plot_colorbar(points_to_color, max = npoints, label = "points")
     }
 

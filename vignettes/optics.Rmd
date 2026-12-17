@@ -174,7 +174,7 @@ par(mar = c(3, 4, 0.5, 1))
 plot(as.dendrogram(opt), leaflab = "none",
      xlim = c(0.5, length(opt$order) + 0.5), 
      xaxs = "i",
-     ylim = rev(range(hc$height)), yaxs = "i",
+     ylim = rev(range(opt$reachdist[is.finite(opt$reachdist)])), yaxs = "i",
      ylab = "Merge height", edgePar = list(lwd = 0.5))
 ```
 

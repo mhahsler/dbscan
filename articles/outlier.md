@@ -309,9 +309,9 @@ anomalies.
 
 ## References
 
-Breunig, Markus M, Hans-Peter Kriegel, Raymond T Ng, and Jörg Sander.
-2000. “LOF: Identifying Density-Based Local Outliers.” *ACM Int. Conf.
-On Management of Data* 29: 93–104.
+Breunig, Markus M., Hans-Peter Kriegel, Raymond T. Ng, and Jörg Sander.
+2000. “LOF: Identifying Density-Based Local Outliers.” *ACM SIGMOD
+Record* (New York, NY, USA) 29 (2): 93–104.
 <https://doi.org/10.1145/335191.335388>.
 
 Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Joerg Sander.

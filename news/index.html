@@ -40,29 +40,24 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.3.1" id="dbscan-131-unreleased">dbscan 1.3.1 (unreleased)<a class="anchor" aria-label="anchor" href="#dbscan-131-unreleased"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.3.1" id="dbscan-131-2026-12-17">dbscan 1.3.1 (2026-12-17)<a class="anchor" aria-label="anchor" href="#dbscan-131-2026-12-17"></a></h2>
 <div class="section level3">
 <h3 id="new-features-1-3-1">New features<a class="anchor" aria-label="anchor" href="#new-features-1-3-1"></a></h3>
-<ul><li>Added <code><a href="../reference/leader.html">leader()</a></code>, a fast implementation of leader clustering (Hartigan, 1975).</li>
-<li>Added the dataset <code>clusterable_data</code>
-</li>
-<li>Added the dataset <code>epsilon_data</code> from Malzer and Baum (2020).</li>
-<li>Added <code><a href="../reference/coredist.html">reachdist()</a></code> to calculate the matrix of pairwise OPTICS reachability distances.</li>
+<ul><li>Added <code><a href="../reference/leader.html">leader()</a></code>, a fast implementation of leader clustering.</li>
+<li>Added the datasets <code>clusterable_data</code> and <code>epsilon_data</code>.</li>
+<li>Added <code><a href="../reference/coredist.html">reachdist()</a></code> for pairwise OPTICS reachability distances.</li>
 <li>Added <code><a href="../reference/mst_order.html">mst_order()</a></code>.</li>
 <li>
-<code><a href="../reference/hdbscan.html">hdbscan()</a></code> gained the parameter <code>min_cluster_size</code> (default: <code>minPts</code>) to decouple the minimum cluster size used for stability calculation.</li>
+<code><a href="../reference/hdbscan.html">hdbscan()</a></code> gained the parameter <code>min_cluster_size</code> to decouple the minimum cluster size used for stability calculation.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-1-3-1">Changes<a class="anchor" aria-label="anchor" href="#changes-1-3-1"></a></h3>
 <ul><li>
 <code>minPts</code> now has the default 5 in all functions.</li>
 <li>
-<code><a href="../reference/mst_hclust.html">mst_hclust()</a></code> now also accepts a square distance matrix (like a reachability distance).</li>
+<code><a href="../reference/mst_hclust.html">mst_dist()</a></code> was renamed to <code><a href="../reference/mst_hclust.html">mst_hclust()</a></code> (<code><a href="../reference/mst_hclust.html">mst_dist()</a></code> is deprecated).</li>
 <li>
-<code><a href="../reference/mst_hclust.html">mst_dist()</a></code> was renamed to <code><a href="../reference/mst_hclust.html">mst_hclust()</a></code>. <code><a href="../reference/mst_hclust.html">mst_dist()</a></code> is deprecated.</li>
-<li>The conversion of the minimum spanning tree into an <code>hclust</code> object (used by <code><a href="../reference/mst_hclust.html">mst_hclust()</a></code>, <code><a href="../reference/mst_hclust.html">mst_mrdist()</a></code>, <code><a href="../reference/hdbscan.html">hdbscan()</a></code> and <code><a href="../reference/glosh.html">GLOSH()</a></code>) now uses union-find and runs in near-linear time.</li>
-<li>
-<code><a href="../reference/hullplot.html">hullplot()</a></code> and <code><a href="../reference/hullplot.html">clplot()</a></code> gained the parameter <code>asp</code> with the default 1 so distances are easier to judge. Use <code>asp = NA</code> for the previous behavior.</li>
+<code><a href="../reference/hullplot.html">hullplot()</a></code> and <code><a href="../reference/hullplot.html">clplot()</a></code> gained the parameter <code>asp</code> with the default 1 so distances are easier to judge.</li>
 <li>
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for <code>hdbscan</code> objects gained the parameter <code>yscale</code> to show the y-axis of the condensed tree as <code>"eps"</code> (default) or as <code>"lambda"</code> (1/eps). The <code>scale</code> parameter now defaults to 1. The value <code>"suggest"</code> is deprecated and is treated as 1.</li>
 </ul></div>

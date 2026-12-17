@@ -1,47 +1,35 @@
 # Changelog
 
-## dbscan 1.3.1 (unreleased)
+## dbscan 1.3.1 (2026-12-17)
 
 ### New features
 
 - Added
   [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md),
-  a fast implementation of leader clustering (Hartigan, 1975).
-- Added the dataset `clusterable_data`
-- Added the dataset `epsilon_data` from Malzer and Baum (2020).
+  a fast implementation of leader clustering.
+- Added the datasets `clusterable_data` and `epsilon_data`.
 - Added
   [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
-  to calculate the matrix of pairwise OPTICS reachability distances.
+  for pairwise OPTICS reachability distances.
 - Added
   [`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md).
 - [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
-  gained the parameter `min_cluster_size` (default: `minPts`) to
-  decouple the minimum cluster size used for stability calculation.
+  gained the parameter `min_cluster_size` to decouple the minimum
+  cluster size used for stability calculation.
 
 ### Changes
 
 - `minPts` now has the default 5 in all functions.
-- [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  now also accepts a square distance matrix (like a reachability
-  distance).
 - [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
   was renamed to
-  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md).
-  [`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
-  is deprecated.
-- The conversion of the minimum spanning tree into an `hclust` object
-  (used by
-  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
-  [`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md),
-  [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
-  and
-  [`GLOSH()`](https://michael.hahsler.net/dbscan/reference/glosh.md))
-  now uses union-find and runs in near-linear time.
+  [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  ([`mst_dist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+  is deprecated).
 - [`hullplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
   and
   [`clplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
   gained the parameter `asp` with the default 1 so distances are easier
-  to judge. Use `asp = NA` for the previous behavior.
+  to judge.
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for `hdbscan`
   objects gained the parameter `yscale` to show the y-axis of the
   condensed tree as `"eps"` (default) or as `"lambda"` (1/eps). The

@@ -453,9 +453,10 @@ are not stored in the `dist` object.
 
 ## References
 
-Ankerst, Mihael, Markus M Breunig, Hans-Peter Kriegel, and Jörg Sander.
+Ankerst, Mihael, Markus M. Breunig, Hans-Peter Kriegel, and Jörg Sander.
 1999. “OPTICS: Ordering Points to Identify the Clustering Structure.”
-*ACM Sigmod Record* 28: 49–60. <https://doi.org/10.1145/304181.304187>.
+*ACM SIGMOD Record* (New York, NY, USA) 28 (2): 49–60.
+<https://doi.org/10.1145/304181.304187>.
 
 Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
 Fast Density-Based Clustering with R.” *Journal of Statistical Software*

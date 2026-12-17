@@ -87,10 +87,8 @@ Piekenbrock, Michael Hahsler</h4>
 DBSCAN (HDBSCAN) and related algorithms for R. Nearest-neighbor searches
 use k-d trees, and for data matrices the minimum spanning tree (MST) is
 computed with Prim’s algorithm without materializing the full distance
-matrix. This vignette introduces the corresponding interface. For an
-introduction to the concepts of the algorithm, see the <a href="https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html" class="external-link">HDBSCAN
-documentation</a> of the Python library hdbscan. We use the same sample
-dataset as that documentation:</p>
+matrix. This vignette introduces the corresponding interface.</p>
+<p>We use a simple sample dataset:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/dbscan" class="external-link">"dbscan"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"moons"</span><span class="op">)</span></span>
@@ -119,7 +117,73 @@ color indices.</p>
 <p>The clustering recovers the intuitive, arbitrarily shaped groups in
 the data.</p>
 <div class="section level2">
-<h2 id="the-hdbscan-hierarchy">The HDBSCAN* Hierarchy<a class="anchor" aria-label="anchor" href="#the-hdbscan-hierarchy"></a>
+<h2 id="the-hdbscan-algorithm">The HDBSCAN algorithm<a class="anchor" aria-label="anchor" href="#the-hdbscan-algorithm"></a>
+</h2>
+<p>HDBSCAN (Campello et al., 2013 [3]) computes the hierarchical cluster
+tree representing density estimates along with the stability-based flat
+cluster extraction. HDBSCAN essentially computes the hierarchy of all
+DBSCAN* clusterings, and then uses a stability-based extraction method
+to find optimal cuts in the hierarchy, thus producing a flat solution.
+It uses Prim’s algorithm and is memory efficient by avoiding to create a
+complete distance matrix.</p>
+<p>The algorithm uses as the main parameter <code>minPts</code> which is
+used in several of the HDBSCAN steps:</p>
+<ol style="list-style-type: decimal">
+<li>Compute mutual reachability distances from core distances. For core
+distances, <code>minPts</code> is a smoothing parameter for the density
+estimates; larger values for <code>minPts</code> give larger and
+smoother density estimates.</li>
+<li>Construct a minimum spanning tree from the mutual reachability
+distances.</li>
+<li>Prune the tree using stability. Here <code>minPts</code> controls
+the minimum cluster size because splits are only allowed when both
+branches have at least <code>minPts</code> points.</li>
+<li>Extract the clusters from the pruned tree.</li>
+</ol>
+<p>The individual steps are described in the following.</p>
+<div class="section level3">
+<h3 id="core-and-mutual-reachability-distances">Core and mutual reachability distances<a class="anchor" aria-label="anchor" href="#core-and-mutual-reachability-distances"></a>
+</h3>
+<p>HDBSCAN* replaces the distance between two points with their mutual
+reachability distance, which increases distances in low density areas
+and separates clusters better. The core distance and mutual reachability
+distance can be calculated with <code><a href="../reference/coredist.html">coredist()</a></code> and
+<code><a href="../reference/coredist.html">mrdist()</a></code>. To use non-Euclidean distances, call
+<code><a href="../reference/hdbscan.html">hdbscan()</a></code> with a precomputed distance matrix.</p>
+</div>
+<div class="section level3">
+<h3 id="minimum-spanning-tree-construction">Minimum spanning tree construction<a class="anchor" aria-label="anchor" href="#minimum-spanning-tree-construction"></a>
+</h3>
+<p><code><a href="../reference/mst_hclust.html">mst_hclust()</a></code> constructs a MST from the mutual
+reachability distance matrix. Since distance matrices are of size <span class="math inline">\(O(n^2)\)</span> and thus can become very large,
+<code><a href="../reference/mst_hclust.html">mst_mrdist()</a></code> is also provided, which directly constructs
+the MST from matrix data without creating the full distance matrix. This
+reduces memory complexity to <span class="math inline">\(O(d n)\)</span>
+and speeds up the calculation, but only works with Euclidean
+distances.</p>
+</div>
+<div class="section level3">
+<h3 id="tree-pruning-and-cluster-selection">Tree pruning and cluster selection<a class="anchor" aria-label="anchor" href="#tree-pruning-and-cluster-selection"></a>
+</h3>
+<p>The MST is pruned using stability and clusters are extracted in the
+unsupervised version implemented in <code><a href="../reference/extractFOSC.html">extractFOSC()</a></code>.
+Stability is the excess-of-mass measure defined for HDBSCAN*. In the
+cluster tree, a child cluster replaces its parent only if the children’s
+combined stability is larger than the parent’s, so long-lived, high-mass
+clusters are favored.</p>
+<p>The original HDBSCAN algorithm uses one <code>minPts</code> value
+that sets both the density smoothing and the minimum cluster size. The
+user can specify a different cluster size via
+<code>min_cluster_size</code> or call <code><a href="../reference/extractFOSC.html">extractFOSC()</a></code> with
+the new <code>minPts</code>, e.g.,
+<code>extractFOSC(cl, minPts = 20)</code>. This keeps the density
+estimates using the original <code>minPts</code> and the hierarchy of
+<code>cl</code>, but recomputes stability and cluster extraction using
+the new <code>minPts</code> value for the minimum cluster size.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="creating-a-hdbscan-hierarchy">Creating a HDBSCAN* hierarchy<a class="anchor" aria-label="anchor" href="#creating-a-hdbscan-hierarchy"></a>
 </h2>
 <p>The <code>hdbscan</code> object contains a hierarchical
 representation of all DBSCAN* clusterings for the given
@@ -146,7 +210,7 @@ plot method for <code>hclust</code> objects from the stats package:</p>
 <p><img src="hdbscan_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
-<h2 id="dbscan-vs--cutting-the-hdbscan-hierarchy">DBSCAN* vs. Cutting the HDBSCAN* Hierarchy<a class="anchor" aria-label="anchor" href="#dbscan-vs--cutting-the-hdbscan-hierarchy"></a>
+<h2 id="cutting-the-hdbscan-hierarchy">Cutting the HDBSCAN* hierarchy<a class="anchor" aria-label="anchor" href="#cutting-the-hdbscan-hierarchy"></a>
 </h2>
 <p>A global cut of the HDBSCAN* hierarchy at height <span class="math inline">\(\varepsilon\)</span> is equivalent to running
 DBSCAN* (DBSCAN [1] without border points) with <span class="math inline">\(\varepsilon\)</span> and the same <span class="math inline">\(minPts\)</span>. We can verify this empirically.
@@ -178,7 +242,7 @@ clusterings are then compared across all cut heights.</p>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="simplified-cluster-tree">Simplified Cluster Tree<a class="anchor" aria-label="anchor" href="#simplified-cluster-tree"></a>
+<h2 id="simplified-cluster-tree">Simplified cluster tree<a class="anchor" aria-label="anchor" href="#simplified-cluster-tree"></a>
 </h2>
 <p>The full HDBSCAN* hierarchy becomes unwieldy for larger datasets
 because every observation is a leaf. The <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method for
@@ -204,7 +268,7 @@ stability [2]) can be outlined:</p>
 <p><img src="hdbscan_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
-<h2 id="cluster-stability-scores">Cluster Stability Scores<a class="anchor" aria-label="anchor" href="#cluster-stability-scores"></a>
+<h2 id="cluster-stability-scores">Cluster stability scores<a class="anchor" aria-label="anchor" href="#cluster-stability-scores"></a>
 </h2>
 <p>The stability scores are indexed by the cluster labels of the
 condensed tree. These labels differ from the cluster ids in the
@@ -231,7 +295,7 @@ example, by mapping it to the transparency of the points.</p>
 <p><img src="hdbscan_files/figure-html/membership-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
-<h2 id="global-local-outlier-score-from-hierarchies">Global-Local Outlier Score from Hierarchies<a class="anchor" aria-label="anchor" href="#global-local-outlier-score-from-hierarchies"></a>
+<h2 id="global-local-outlier-score-from-hierarchies">Global-local outlier score from hierarchies<a class="anchor" aria-label="anchor" href="#global-local-outlier-score-from-hierarchies"></a>
 </h2>
 <p>The Global-Local Outlier Score from Hierarchies (GLOSH) [4] assigns
 an outlier score to each point based on both local <em>and</em> global
@@ -253,7 +317,7 @@ in the definition of an outlier.</p>
 <p><img src="hdbscan_files/figure-html/glosh-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
-<h2 id="a-larger-example">A Larger Example<a class="anchor" aria-label="anchor" href="#a-larger-example"></a>
+<h2 id="a-larger-example">A larger example<a class="anchor" aria-label="anchor" href="#a-larger-example"></a>
 </h2>
 <p>A larger dataset illustrates the advantages of HDBSCAN more clearly.
 The <code>DS3</code> dataset was published as a benchmark for the

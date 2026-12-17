@@ -10,7 +10,38 @@ revealing clustering structure over a range of density levels.
 This vignette shows how to create and interpret an OPTICS ordering and
 how to extract flat or hierarchical clusters from it.
 
-## Create an OPTICS ordering
+## The OPTICS algorithm
+
+This implementation of OPTICS implements the original algorithm as
+described by Ankerst et al. (1999). OPTICS is an ordering algorithm with
+methods to extract a clustering from the ordering. While using similar
+concepts as DBSCAN, `minPts` in OPTICS has a different effect than in
+DBSCAN. Since it is also used to calculate the reachability distance,
+larger values will make the reachability distance plot smoother. The
+parameter `eps` is optional. It represents an upper limit for the
+neighborhood size that can be used to reduce computational complexity
+for large data sets. The default `eps = Inf` does not limit the
+neighborhood size and gives the complete reachability structure.
+
+OPTICS calculates reachability distances on the fly and does not need a
+distance matrix. The matrix of all pairwise reachability distances
+`rd(p, o) = max(coredist(p), d(p, o))` can be calculated with
+[`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+(see also
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)),
+e.g., to inspect or teach the algorithm on small data sets.
+
+OPTICS linearly orders the data points such that points which are
+spatially closest become neighbors in the ordering. The closest analog
+to this ordering is the dendrogram in single-link hierarchical
+clustering. The algorithm also calculates the reachability distance for
+each point. [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+produces a reachability plot which shows each point’s reachability
+distance between two consecutive points where the points are sorted by
+OPTICS. Valleys represent clusters (the deeper the valley, the more
+dense the cluster) and high points indicate points between clusters.
+
+## Create and interpret the OPTICS ordering
 
 We generate four compact groups for a small reproducible example.
 
@@ -63,7 +94,7 @@ head(opt$reachdist[opt$order], 10)
 The first reachability distance is undefined because the first point has
 no predecessor. It is stored as `Inf`.
 
-## Read the reachability plot
+### Reachability plot
 
 Plotting an OPTICS object produces a reachability plot. Each vertical
 bar is one observation, arranged in OPTICS order rather than input
@@ -81,9 +112,11 @@ and deeper valleys represent denser structure. The plot is therefore
 best read as a density landscape, not as a scatter plot or a sequence in
 the original data.
 
-The ordering can also be displayed in the original coordinate space.
-This is mainly useful for understanding the algorithm; the reachability
-plot is usually clearer for real data.
+### The order in the original data space
+
+The ordering can also be displayed in the original space space. This is
+mainly typically useful for a smaller number of points and to understand
+what the OPTICS ordering represents.
 
 ``` r
 
@@ -94,7 +127,9 @@ points(x[opt$order[1], , drop = FALSE], pch = 19, col = 2)
 
 ![](optics_files/figure-html/order-1.png)
 
-## The used MST
+The first point is marked red.
+
+### The minimum spanning tree
 
 The optics order is the order in which points are added to the minimum
 spanning tree (MST) using reachability distance. The following code
@@ -113,7 +148,49 @@ text(x[o$order[1:5], ], labels = 1:5, pos = 3, col = "red")
 
 ![](optics_files/figure-html/mst-1.png)
 
-## Choose `minPts`
+### Connection with single-link hierarchical clustering and dendrograms
+
+An OPTICS reachability structure can be represented as a single-link
+dendrogram. This is often convenient for smaller data sets or for code
+that works with standard R dendrogram objects.
+
+``` r
+
+dend <- as.dendrogram(opt)
+plot(dend, leaflab = "none", ylab = "Reachability distance", main = "Dendrogram")
+```
+
+![](optics_files/figure-html/dendrogram-1.png)
+
+The MST can also be converted into a single-linkage hierarchy with
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md).
+The leaf order of this hierarchy is the OPTICS order. This means that
+the dendrogram can be shown upside down below the reachability plot.
+Each bar in the reachability plot is directly above its leaf, and the
+merge heights of the dendrogram show how the valleys of the reachability
+plot are joined.
+
+``` r
+
+layout(matrix(1:2, 2))
+
+# reachability plot
+par(mar = c(0.5, 4, 3, 1))
+plot(opt, xlim = c(0.5, length(opt$order) + 0.5), 
+     xaxs = "i", xaxt = "n", xlab = "")
+
+# upside-down dendrogram with the same x-range
+par(mar = c(3, 4, 0.5, 1))
+plot(as.dendrogram(opt), leaflab = "none",
+     xlim = c(0.5, length(opt$order) + 0.5), 
+     xaxs = "i",
+     ylim = rev(range(opt$reachdist[is.finite(opt$reachdist)])), yaxs = "i",
+     ylab = "Merge height", edgePar = list(lwd = 0.5))
+```
+
+![](optics_files/figure-html/reachability-dendrogram-1.png)
+
+## Parameter choice
 
 `minPts` controls the scale at which density is evaluated. It includes
 the point itself, so `minPts = 10` uses the distance to the ninth other
@@ -121,8 +198,6 @@ nearest neighbor for the core-distance calculation. Larger values
 average over larger neighborhoods and generally produce a smoother
 reachability plot; smaller values reveal finer structure but are more
 sensitive to local variation.
-
-## Considerations for `eps`
 
 OPTICS does not restrict `eps`, the maximum neighborhood radius explored
 by the algorithm. This is implemented by the default `eps = Inf` and
@@ -174,7 +249,9 @@ warnings. Multiple dashed bars in the reachability plot indicate
 undefined distances and usually mean that `eps` is too small. The first
 dashed bar is expected.
 
-## Extract a DBSCAN-like clustering
+## Clustering extraction
+
+### DBSCAN-like clustering
 
 [`extractDBSCAN()`](https://michael.hahsler.net/dbscan/reference/optics.md)
 cuts the reachability plot at a global threshold `eps_cl`. This does not
@@ -239,7 +316,7 @@ below the peaks that separate them. If a single global cut cannot
 represent groups of differing density, use the Xi extraction described
 next.
 
-## Extract clusters with the Xi method
+### Xi cluster extraction method
 
 [`extractXi()`](https://michael.hahsler.net/dbscan/reference/optics.md)
 identifies relative steep-down and steep-up regions in the reachability
@@ -327,24 +404,6 @@ The predecessor correction is enabled by default and removes a known
 artifact of the original Xi extraction procedure. It should normally
 remain enabled.
 
-## Convert the ordering to a dendrogram
-
-An OPTICS reachability structure can be represented as a dendrogram.
-This is often convenient for smaller data sets or for code that works
-with standard R dendrogram objects.
-
-``` r
-
-dend <- as.dendrogram(opt)
-plot(dend, leaflab = "none", ylab = "Reachability distance")
-```
-
-![](optics_files/figure-html/dendrogram-1.png)
-
-Conversion requires a complete reachability structure. If OPTICS was run
-with an `eps` that is too small, rerun it with a larger value or the
-default before converting.
-
 ## Predict labels for new observations
 
 Prediction is available only after
@@ -369,7 +428,7 @@ A new observation receives the label of its nearest non-noise training
 point within `eps_cl`; otherwise it is labeled `0`. Apply the same
 transformations used for the training data to new observations.
 
-## Use another distance measure
+## Using non-Euclidean distances
 
 To use a distance other than Euclidean distance, calculate a `dist`
 object and pass it to

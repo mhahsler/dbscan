@@ -184,6 +184,38 @@ numeric features. For a non-Euclidean distance, calculate a
 this does not use the fast k-d tree search.</p>
 </div>
 <div class="section level2">
+<h2 id="the-dbscan-algorithm">The DBSCAN algorithm<a class="anchor" aria-label="anchor" href="#the-dbscan-algorithm"></a>
+</h2>
+<p>This implementation of DBSCAN follows the original algorithm as
+described by Ester et al. (1996). DBSCAN performs the following
+steps:</p>
+<ol style="list-style-type: decimal">
+<li>Estimate the density around each data point by counting the number
+of points in a user-specified <code>eps</code> neighborhood and apply a
+user-specified <code>minPts</code> threshold to identify
+<ul>
+<li>core points (points with at least <code>minPts</code> points in
+their neighborhood, including the point itself),</li>
+<li>border points (non-core points with a core point in their
+neighborhood), and</li>
+<li>noise points (all other points).</li>
+</ul>
+</li>
+<li>Core points form the backbone of clusters by joining them into a
+cluster if they are density-reachable from each other (i.e., there is a
+chain of core points where one falls inside the <code>eps</code>
+neighborhood of the next).</li>
+<li>Border points are assigned to clusters.</li>
+</ol>
+<p>The algorithm needs the parameters <code>eps</code> (the radius of
+the epsilon neighborhood) and <code>minPts</code> (the density
+threshold).</p>
+<p>Border points are arbitrarily assigned to clusters in the original
+algorithm. DBSCAN* (see Campello et al., 2013) treats all border points
+as noise points. This is implemented with
+<code>borderPoints = FALSE</code>.</p>
+</div>
+<div class="section level2">
 <h2 id="choose-minpts-and-eps">Choose <code>minPts</code> and <code>eps</code><a class="anchor" aria-label="anchor" href="#choose-minpts-and-eps"></a>
 </h2>
 <p>There is no single best parameter setting for every data set. A
@@ -346,6 +378,19 @@ and</li>
 </ul>
 <p>For a citable description of the algorithms and implementation, use
 <code>citation("dbscan")</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<p>Campello, R. J. G. B., Moulavi, D., and Sander, J. (2013).
+Density-based clustering based on hierarchical density estimates.
+<em>Pacific-Asia Conference on Knowledge Discovery and Data Mining</em>,
+160–172. Springer.</p>
+<p>Ester, M., Kriegel, H.-P., Sander, J., and Xu, X. (1996). A
+density-based algorithm for discovering clusters in large spatial
+databases with noise. <em>Proceedings of the 2nd International
+Conference on Knowledge Discovery and Data Mining (KDD-96)</em>,
+226–231.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -348,6 +348,25 @@ plot(x, col = "grey", pch = 19, asp = 1)
 polygon(x[res$order, ])
 
 
+### The MST as a single-linkage hierarchy has the OPTICS order as its leaf
+### order. It can be shown upside down below the reachability plot.
+hc <- mst_hclust(reachdist(x, minPts = 10))
+n <- nrow(x)
+
+layout(matrix(1:2, 2))
+par(mar = c(0.5, 4, 3, 1))
+plot(res, xlim = c(0.5, n + 0.5), xaxs = "i", xaxt = "n", xlab = "")
+par(mar = c(3, 4, 0.5, 1))
+plot(as.dendrogram(hc), leaflab = "none",
+     xlim = c(0.5, n + 0.5), xaxs = "i",
+     ylim = c(max(hc$height), 0), yaxs = "i", ylab = "Merge height",
+     edgePar = list(lwd = 0.5))
+
+
+# reset the plot layout
+layout(1)
+par(mar = c(5, 4, 4, 2) + 0.1)
+
 ### extract a DBSCAN clustering by cutting the reachability plot at eps_cl
 res <- extractDBSCAN(res, eps_cl = .065)
 res

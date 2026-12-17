@@ -60,12 +60,23 @@ non-finite values need to be handled before calculating scores.
 
 The following helper displays a score by mapping larger values to larger
 circles. It also labels the observations with the eight largest scores.
+The circle size grows from the median score (smallest circle) to the
+score of the eighth largest observation (largest circle). Using these
+anchors instead of the minimum and maximum keeps a few extreme values,
+which are common for scores like LOF, from making all other circles look
+alike. Squaring the scaled value emphasizes the largest scores.
 
 ``` r
 
 plot_scores <- function(x, score, n = 8, ...) {
-  size <- 0.5 + 2.5 * (score - min(score)) / diff(range(score))
   top <- order(score, decreasing = TRUE)[seq_len(n)]
+
+  # scale between the median and the n-th largest score
+  lo <- median(score)
+  hi <- score[top[n]]
+  scaled <- if (hi > lo) pmin(pmax((score - lo) / (hi - lo), 0), 1) else 0 * score
+  size <- 0.4 + 2.6 * scaled^2
+
   plot(x, pch = 19, col = "grey65",
        xlab = "x1", ylab = "x2", ...)
   points(x, pch = 1, col = "red3", cex = size, lwd = 1.5)
@@ -74,19 +85,37 @@ plot_scores <- function(x, score, n = 8, ...) {
 }
 ```
 
-## Low point density
+## Methods
+
+### Low point density
 
 [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
 counts observations inside a fixed-radius neighborhood. The count
 includes the query point itself, so its minimum is one. Small counts
 indicate isolated observations.
 
+We need to define the radius `eps`. A small radius marks more points as
+isolated, while a large radius can hide small-scale anomalies. Plotting
+the sorted distances to the nearest neighbors provide a useful
+diagnostic for the range of plausible radii.
+
 ``` r
 
-frequency <- pointdensity(x, eps = 0.45, type = "frequency")
+kNNdistplot(x, minPts = 5)
+abline(h = 0.6, col = "red3", lty = 2)
+```
+
+![](outlier_files/figure-html/density-scale-1.png) Outliers are to the
+right side of the plot with large NN distances. `eps` should be chosen
+right above the knee where the NN distances start to explode. We then
+use the found `eps` value for `point_density()`.
+
+``` r
+
+frequency <- pointdensity(x, eps = 0.7, type = "frequency")
 summary(frequency)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>    1.00   17.00   29.00   42.22   72.25  109.00
+#>    1.00   38.00   61.00   75.49  126.00  142.00
 
 # Reverse the sign so that larger values consistently mean more unusual.
 density_score <- -frequency
@@ -95,38 +124,18 @@ plot_scores(x, density_score, main = "Low fixed-radius density", asp = 1)
 
 ![](outlier_files/figure-html/point-density-1.png)
 
-The radius `eps` defines the scale of the analysis. A small radius marks
-more points as isolated, while a large radius can hide small-scale
-anomalies. The sorted distances to the nearest neighbors provide a
-useful diagnostic for the range of plausible radii.
-
-``` r
-
-d9 <- sort(kNNdist(x, k = 9))
-plot(
-  d9,
-  type = "l",
-  xlab = "Observations sorted by 9-NN distance",
-  ylab = "9-NN distance",
-  main = "Neighborhood distances"
-)
-abline(h = 0.45, col = "red3", lty = 2)
-```
-
-![](outlier_files/figure-html/density-scale-1.png)
-
-A single fixed radius describes a *global* density level. Consequently,
-valid observations from a sparse group can receive lower counts than
-observations from a dense group. This is where a local score such as LOF
-can be preferable.
-
 The `type` argument can also return a uniform-kernel density estimate
 with `type = "density"` or a Gaussian-kernel estimate with
 `type = "gaussian"`. For ranking observations, the frequency and
 uniform-density results give the same ordering when calculated with the
 same `eps`.
 
-## Local Outlier Factor (LOF)
+Using a single fixed radius implies a *global* density level.
+Consequently, valid observations from a sparse group can receive lower
+counts than observations from a dense group. This is where a local score
+such as LOF can be preferable.
+
+### Local Outlier Factor (LOF)
 
 LOF compares the local reachability density of an observation with those
 of its nearest neighbors. Values near 1 mean that an observation has
@@ -135,11 +144,11 @@ indicate a lower local density and stronger evidence of an outlier.
 
 ``` r
 
-lof_score <- lof(x, minPts = 10)
+lof_score <- lof(x, minPts = 5)
 summary(lof_score)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.9491  0.9970  1.0465  1.2540  1.1756 10.4059
-plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 10)", asp = 1)
+#>   0.897   0.999   1.062   1.263   1.195  12.124
+plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 5)", asp = 1)
 ```
 
 ![](outlier_files/figure-html/lof-1.png)
@@ -147,81 +156,38 @@ plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 10)", asp = 1)
 `minPts` includes the observation itself and controls the neighborhood
 size. Smaller values emphasize very local deviations and may produce
 variable scores. Larger values smooth over a wider neighborhood and may
-miss anomalies inside small groups. It is good practice to compare the
-highest-ranked observations over several substantively reasonable
-values.
-
-``` r
-
-minpts <- c(5, 10, 20, 40)
-lof_scores <- sapply(minpts, function(m) lof(x, minPts = m))
-colnames(lof_scores) <- paste0("minPts_", minpts)
-
-# How many of the top 12 from minPts = 10 remain in each top-12 list?
-reference <- order(lof_scores[, "minPts_10"], decreasing = TRUE)[1:12]
-data.frame(
-  minPts = minpts,
-  overlap = apply(lof_scores, 2, function(s)
-    length(intersect(reference, order(s, decreasing = TRUE)[1:12])))
-)
-#>           minPts overlap
-#> minPts_5       5       9
-#> minPts_10     10      12
-#> minPts_20     20      12
-#> minPts_40     40      12
-```
+miss anomalies inside small groups.
 
 There is no universal LOF cutoff. A threshold such as 1.5 or 2 is
 sometimes used as a screening rule, but its meaning changes with the
-data and `minPts`. Ranking scores, inspecting their distribution, and
-validating decisions is safer than treating a conventional value as a
-calibrated probability.
-
-## GLOSH and HDBSCAN
-
-GLOSH (Global-Local Outlier Score from Hierarchies) uses a hierarchy of
-density levels rather than one fixed neighborhood comparison. Scores
-close to 1 indicate stronger outlier evidence, while scores close to 0
-indicate points that persist in a dense part of the hierarchy.
+data and `minPts`.
 
 ``` r
 
-glosh_score <- glosh(x, k = 10)
+which(lof_score> 2)
+#>  [1] 125 282 293 301 302 303 304 305 306 307 308
+```
+
+We see that more than the eight outliers reach a LOF score larger than
+2.
+
+### Global-Local Outlier Score from Hierarchies (GLOSH)
+
+GLOSH uses a hierarchy of density levels (related to HDBSCAN) rather
+than one fixed neighborhood comparison. Scores close to 1 indicate
+stronger outlier evidence, while scores close to 0 indicate points that
+persist in a dense part of the hierarchy.
+
+``` r
+
+glosh_score <- glosh(x, k = 5)
 summary(glosh_score)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.0000  0.2612  0.4083  0.4184  0.5847  0.9726
-plot_scores(x, glosh_score, main = "GLOSH (k = 10)")
+#>  0.0000  0.2340  0.5598  0.4848  0.6887  0.9833
+plot_scores(x, glosh_score, main = "GLOSH (k = 5)")
 ```
 
 ![](outlier_files/figure-html/glosh-1.png)
-
-HDBSCAN calculates the same scores as part of fitting the clustering.
-Reuse these values when both a clustering and outlier scores are needed.
-
-``` r
-
-hdb <- hdbscan(x, minPts = 10)
-all.equal(hdb$outlier_scores, glosh_score)
-#> [1] TRUE
-
-head(data.frame(
-  cluster = hdb$cluster,
-  membership = hdb$membership_prob,
-  outlier_score = hdb$outlier_scores
-))
-#>   cluster membership outlier_score
-#> 1       1  0.8430107    0.39693485
-#> 2       1  0.8624192    0.31186018
-#> 3       1  0.7490174    0.62278335
-#> 4       1  0.7883606    0.55265994
-#> 5       1  0.7634386    0.59978763
-#> 6       1  0.8786444    0.03121142
-```
-
-Membership probability and outlier score answer different questions. The
-former describes the strength of membership in the selected flat HDBSCAN
-clusters; the latter is calculated from the density hierarchy. They need
-not be exact complements.
 
 [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md) can
 also score an existing `hclust` object. This permits other hierarchies
@@ -231,11 +197,14 @@ to construct that hierarchy.
 ``` r
 
 hc <- hclust(dist(x), method = "single")
-glosh_from_hierarchy <- glosh(hc, k = 10)
+glosh_from_hierarchy <- glosh(hc, k = 5)
 summary(glosh_from_hierarchy)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.0000  0.6668  0.8763  0.7522  0.9273  0.9989
+#>  0.0000  0.3522  0.8119  0.6403  0.9273  0.9989
+plot_scores(x, glosh_from_hierarchy, main = "GLOSH (single-link HC, k = 5)")
 ```
+
+![](outlier_files/figure-html/glosh-hclust-1.png)
 
 ## Turning scores into candidates
 
@@ -255,19 +224,19 @@ candidates <- data.frame(
 )
 candidates
 #>   pointdensity LOF GLOSH
-#> 1          151 301   303
-#> 2          215 305   301
-#> 3          255 302   305
-#> 4          282 303   308
-#> 5          301 306   302
-#> 6          302 308   306
-#> 7          303 304   307
-#> 8          304 307   304
+#> 1          301 301   303
+#> 2          302 305   301
+#> 3          303 308   305
+#> 4          304 302   308
+#> 5          305 306   302
+#> 6          306 303   306
+#> 7          307 307   307
+#> 8          308 304   304
 
 # Evaluation is possible because this simulated example has labels.
 sapply(candidates, function(i) sum(known_outlier[i]))
 #> pointdensity          LOF        GLOSH 
-#>            4            8            8
+#>            8            8            8
 ```
 
 For real data, useful alternatives include reviewing a manageable upper
@@ -276,21 +245,22 @@ cutoff based on the cost of investigation and false alarms. Quantiles
 specify how many observations to flag, but do not establish that those
 observations truly are outliers.
 
-## DBSCAN noise is not an outlier score
+## Noise points in DBSCAN
 
-DBSCAN assigns cluster label `0` to observations that are not
-density-reachable from a core point. These *noise points* are sometimes
-useful outlier candidates, but the label is a consequence of the chosen
-`eps` and `minPts` and provides no ranking.
+DBSCAN assigns cluster label `0` to observations that are not reachable
+by a core points with at least `minPts` many points in its `eps`
+neighborhood. These *noise points* are often useful outlier candidates,
+but the label is a consequence of the chosen `eps` and `minPts` and
+provides no ranking.
 
 ``` r
 
-db <- dbscan(x, eps = 0.45, minPts = 10)
+db <- dbscan(x, eps = 0.7, minPts = 5, borderPoints = TRUE)
 table(noise = db$cluster == 0, known_outlier)
 #>        known_outlier
 #> noise   FALSE TRUE
-#>   FALSE   289    0
-#>   TRUE     11    8
+#>   FALSE   300    0
+#>   TRUE      0    8
 
 plot(
   x,
@@ -298,11 +268,20 @@ plot(
   pch = ifelse(db$cluster == 0, 4, 19),
   asp = 1,
   xlab = "x1", ylab = "x2",
-  main = "DBSCAN clusters and noise"
+  main = "DBSCAN noise points"
 )
 ```
 
 ![](outlier_files/figure-html/dbscan-noise-1.png)
+
+``` r
+
+
+which(db$cluster == 0)
+#> [1] 301 302 303 304 305 306 307 308
+```
+
+The noise points are marked by an x.
 
 A noise point may simply belong to a legitimate sparse group, and an
 unusual point near a cluster can be assigned as a border point. Use

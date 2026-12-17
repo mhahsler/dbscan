@@ -4,11 +4,9 @@ The dbscan package \[6\] provides a fast implementation of Hierarchical
 DBSCAN (HDBSCAN) and related algorithms for R. Nearest-neighbor searches
 use k-d trees, and for data matrices the minimum spanning tree (MST) is
 computed with Prim’s algorithm without materializing the full distance
-matrix. This vignette introduces the corresponding interface. For an
-introduction to the concepts of the algorithm, see the [HDBSCAN
-documentation](https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html)
-of the Python library hdbscan. We use the same sample dataset as that
-documentation:
+matrix. This vignette introduces the corresponding interface.
+
+We use a simple sample dataset:
 
 ``` r
 
@@ -51,7 +49,76 @@ indices.
 The clustering recovers the intuitive, arbitrarily shaped groups in the
 data.
 
-## The HDBSCAN\* Hierarchy
+## The HDBSCAN algorithm
+
+HDBSCAN (Campello et al., 2013 \[3\]) computes the hierarchical cluster
+tree representing density estimates along with the stability-based flat
+cluster extraction. HDBSCAN essentially computes the hierarchy of all
+DBSCAN\* clusterings, and then uses a stability-based extraction method
+to find optimal cuts in the hierarchy, thus producing a flat solution.
+It uses Prim’s algorithm and is memory efficient by avoiding to create a
+complete distance matrix.
+
+The algorithm uses as the main parameter `minPts` which is used in
+several of the HDBSCAN steps:
+
+1.  Compute mutual reachability distances from core distances. For core
+    distances, `minPts` is a smoothing parameter for the density
+    estimates; larger values for `minPts` give larger and smoother
+    density estimates.
+2.  Construct a minimum spanning tree from the mutual reachability
+    distances.
+3.  Prune the tree using stability. Here `minPts` controls the minimum
+    cluster size because splits are only allowed when both branches have
+    at least `minPts` points.
+4.  Extract the clusters from the pruned tree.
+
+The individual steps are described in the following.
+
+### Core and mutual reachability distances
+
+HDBSCAN\* replaces the distance between two points with their mutual
+reachability distance, which increases distances in low density areas
+and separates clusters better. The core distance and mutual reachability
+distance can be calculated with
+[`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+and
+[`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md).
+To use non-Euclidean distances, call
+[`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md)
+with a precomputed distance matrix.
+
+### Minimum spanning tree construction
+
+[`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+constructs a MST from the mutual reachability distance matrix. Since
+distance matrices are of size \\O(n^2)\\ and thus can become very large,
+[`mst_mrdist()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md)
+is also provided, which directly constructs the MST from matrix data
+without creating the full distance matrix. This reduces memory
+complexity to \\O(d n)\\ and speeds up the calculation, but only works
+with Euclidean distances.
+
+### Tree pruning and cluster selection
+
+The MST is pruned using stability and clusters are extracted in the
+unsupervised version implemented in
+[`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md).
+Stability is the excess-of-mass measure defined for HDBSCAN\*. In the
+cluster tree, a child cluster replaces its parent only if the children’s
+combined stability is larger than the parent’s, so long-lived, high-mass
+clusters are favored.
+
+The original HDBSCAN algorithm uses one `minPts` value that sets both
+the density smoothing and the minimum cluster size. The user can specify
+a different cluster size via `min_cluster_size` or call
+[`extractFOSC()`](https://michael.hahsler.net/dbscan/reference/extractFOSC.md)
+with the new `minPts`, e.g., `extractFOSC(cl, minPts = 20)`. This keeps
+the density estimates using the original `minPts` and the hierarchy of
+`cl`, but recomputes stability and cluster extraction using the new
+`minPts` value for the minimum cluster size.
+
+## Creating a HDBSCAN\* hierarchy
 
 The `hdbscan` object contains a hierarchical representation of all
 DBSCAN\* clusterings for the given `minPts`. The hierarchy is stored in
@@ -85,7 +152,7 @@ plot(cl$hc, main="HDBSCAN* Hierarchy")
 
 ![](hdbscan_files/figure-html/unnamed-chunk-4-1.png)
 
-## DBSCAN\* vs. Cutting the HDBSCAN\* Hierarchy
+## Cutting the HDBSCAN\* hierarchy
 
 A global cut of the HDBSCAN\* hierarchy at height \\\varepsilon\\ is
 equivalent to running DBSCAN\* (DBSCAN \[1\] without border points) with
@@ -120,7 +187,7 @@ print(all(check == TRUE))
 #> [1] TRUE
 ```
 
-## Simplified Cluster Tree
+## Simplified cluster tree
 
 The full HDBSCAN\* hierarchy becomes unwieldy for larger datasets
 because every observation is a leaf. The
@@ -164,7 +231,7 @@ plot(cl, gradient = c("purple", "blue", "green", "yellow"), show_flat = TRUE)
 
 ![](hdbscan_files/figure-html/unnamed-chunk-9-1.png)
 
-## Cluster Stability Scores
+## Cluster stability scores
 
 The stability scores are indexed by the cluster labels of the condensed
 tree. These labels differ from the cluster ids in the `cluster`
@@ -202,7 +269,7 @@ example, by mapping it to the transparency of the points.
 
 ![](hdbscan_files/figure-html/membership-1.png)
 
-## Global-Local Outlier Score from Hierarchies
+## Global-local outlier score from hierarchies
 
 The Global-Local Outlier Score from Hierarchies (GLOSH) \[4\] assigns an
 outlier score to each point based on both local *and* global properties
@@ -227,7 +294,7 @@ definition of an outlier.
 
 ![](hdbscan_files/figure-html/glosh-1.png)
 
-## A Larger Example
+## A larger example
 
 A larger dataset illustrates the advantages of HDBSCAN more clearly. The
 `DS3` dataset was published as a benchmark for the Chameleon clustering

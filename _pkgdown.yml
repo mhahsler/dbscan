@@ -3,6 +3,12 @@ template:
   bootstrap: 5
   math-rendering: mathjax
 
+articles:
+- title: Clustering
+  contents: [dbscan, hdbscan, optics, nnclustering]
+- title: Other topics
+  contents: [outlier, knn, tidyverse, python]
+
 reference:
 - title: Clustering Algorithms
   desc: Cluster data with DBSCAN, OPTICS, HDBSCAN, shared nearest neighbor, and Jarvis-Patrick algorithms.

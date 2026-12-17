@@ -1,11 +1,13 @@
 ---
-title: "Ordering Points With OPTICS"
+title: "OPTICS: Ordering Points With OPTICS"
 author: "Michael Hahsler, Matthew Piekenbrock"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: dbscan.bib
+link-citations: yes
 vignette: >
-  %\VignetteIndexEntry{Ordering Points With OPTICS}
+  %\VignetteIndexEntry{OPTICS: Ordering Points With OPTICS}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -32,8 +34,8 @@ extract flat or hierarchical clusters from it.
 
 ## The OPTICS algorithm
 
-This implementation of OPTICS implements the original algorithm as described
-by Ankerst et al. (1999). OPTICS is an ordering algorithm with methods to
+This implementation of OPTICS in the **dbscan** package [@hahsler2019dbscan] implements the original algorithm as described
+by @ankerst1999optics. OPTICS is an ordering algorithm with methods to
 extract a clustering from the ordering. While using similar concepts as
 DBSCAN, `minPts` in OPTICS has a different effect than in DBSCAN. Since it is
 also used to calculate the reachability distance, larger values will make the
@@ -287,7 +289,8 @@ of differing density, use the Xi extraction described next.
 reachability plot. The `xi` value is the minimum relative change in
 reachability used to recognize a boundary. This can find nested clusters and
 clusters at different density levels without selecting one global distance
-threshold.
+threshold. For a discussion of how clusters are extracted from OPTICS plots,
+see also @DBLP:conf/lwa/SchubertG18.
 
 ```{r extract-xi}
 opt_xi <- extractXi(opt, xi = 0.05)
@@ -361,15 +364,3 @@ because distances from new observations to the training data are not stored in
 the `dist` object.
 
 ## References
-
-Ankerst, M., Breunig, M. M., Kriegel, H.-P., and Sander, J. (1999).
-OPTICS: Ordering Points To Identify the Clustering Structure. *Proceedings of
-the 1999 ACM SIGMOD International Conference on Management of Data*, 49--60.
-[doi:10.1145/304181.304187](https://doi.org/10.1145/304181.304187).
-
-Schubert, E. and Gertz, M. (2018). Improving the Cluster Structure Extracted
-from OPTICS Plots. *Lernen, Wissen, Daten, Analysen (LWDA 2018)*, 318--329.
-
-Hahsler, M., Piekenbrock, M., and Doran, D. (2019). dbscan: Fast Density-Based
-Clustering with R. *Journal of Statistical Software*, 91(1), 1--30.
-[doi:10.18637/jss.v091.i01](https://doi.org/10.18637/jss.v091.i01).

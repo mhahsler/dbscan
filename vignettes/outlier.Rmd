@@ -4,8 +4,10 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
+bibliography: dbscan.bib
+link-citations: yes
 vignette: >
-  %\VignetteIndexEntry{Outlier Detection with dbscan}
+  %\VignetteIndexEntry{Outlier Detection with Package dbscan}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -21,7 +23,7 @@ library(dbscan)
 ```
 
 
-The **dbscan** package provides several related approaches to unsupervised
+The **dbscan** package [@hahsler2019dbscan] provides several related approaches to unsupervised
 outlier detection:
 
 * `pointdensity()` finds observations in low-density regions;
@@ -142,7 +144,7 @@ from a dense group. This is where a local score such as LOF can be preferable.
 
 ### Local Outlier Factor (LOF)
 
-LOF compares the local reachability density of an observation with those of
+LOF [@breunig2000lof] compares the local reachability density of an observation with those of
 its nearest neighbors. Values near 1 mean that an observation has density
 similar to its neighbors. Values substantially larger than 1 indicate a lower
 local density and stronger evidence of an outlier.
@@ -168,7 +170,7 @@ We see that more than the eight outliers reach a LOF score larger than 2.
 
 ### Global-Local Outlier Score from Hierarchies (GLOSH)
 
-GLOSH uses a hierarchy of density
+GLOSH [@campello2015hierarchical] uses a hierarchy of density
 levels (related to HDBSCAN) rather than one fixed neighborhood comparison. Scores close to 1
 indicate stronger outlier evidence, while scores close to 0 indicate points
 that persist in a dense part of the hierarchy.
@@ -264,13 +266,3 @@ the complete preprocessing and scoring procedure should be validated together
 to avoid interpreting artifacts as anomalies.
 
 ## References
-
-Breunig, M. M., Kriegel, H.-P., Ng, R. T., and Sander, J. (2000). LOF:
-Identifying density-based local outliers. *Proceedings of the 2000 ACM SIGMOD
-International Conference on Management of Data*, 93--104.
-doi: [10.1145/335191.335388](https://doi.org/10.1145/335191.335388).
-
-Campello, R. J. G. B., Moulavi, D., Zimek, A., and Sander, J. (2015).
-Hierarchical density estimates for data clustering, visualization, and outlier
-detection. *ACM Transactions on Knowledge Discovery from Data*, 10(1), 1--51.
-doi: [10.1145/2733381](https://doi.org/10.1145/2733381).

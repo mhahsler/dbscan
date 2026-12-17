@@ -2,6 +2,8 @@
 title: "Using dbscan with tidyverse"
 author: "Michael Hahsler"
 output: rmarkdown::html_vignette
+bibliography: dbscan.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Using dbscan with tidyverse}
   %\VignetteEngine{knitr::rmarkdown}
@@ -12,7 +14,7 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-The **dbscan** package provides `tidy()`, `augment()`, and `glance()` methods
+The **dbscan** package [@hahsler2019dbscan] provides `tidy()`, `augment()`, and `glance()` methods
 for its clustering algorithms, making them easy to use with tidyverse,
 ggplot2, and [tidymodels](https://www.tidymodels.org/learn/statistics/k-means/).
 
@@ -51,3 +53,4 @@ augment(db, x) %>%
 `scale_shape_manual()` sets the point symbols to filled circles for regular 
 points and x for noise points.
 
+## References

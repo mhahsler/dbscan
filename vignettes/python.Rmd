@@ -2,6 +2,8 @@
 title: "Using dbscan from Python"
 author: "Michael Hahsler"
 output: rmarkdown::html_vignette
+bibliography: dbscan.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Using dbscan from Python}
   %\VignetteEngine{knitr::rmarkdown}
@@ -24,7 +26,7 @@ if (run_python) {
 }
 ```
 
-R, the R package **dbscan**, and the Python package **rpy2** need to be
+R, the R package **dbscan** [@hahsler2019dbscan], and the Python package **rpy2** need to be
 installed. The following example reads the iris data and calls the R
 implementation of DBSCAN from Python.
 
@@ -70,3 +72,5 @@ labels
 ```
 
 Cluster label `0` identifies noise; positive integers identify clusters.
+
+## References

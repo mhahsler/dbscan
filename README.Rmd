@@ -28,7 +28,7 @@ __Clustering__
   on shared near neighbors [@jarvis1973].
 - __OPTICS/OPTICSXi:__ Ordering points to identify the clustering structure 
   and cluster extraction methods [@ankerst1999optics].
-- __SNN Clustering__: Shared nearest neighbor clustering [@erdoz2003].
+- __SNN Clustering__: Shared nearest neighbor clustering [@ertoz2003finding].
 
 
 __Outlier Detection__

@@ -2,6 +2,8 @@
 
 ## dbscan 1.3.1 (2026-12-17)
 
+CRAN release: 2026-12-18
+
 ### New features
 
 - Added

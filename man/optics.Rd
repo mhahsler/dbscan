@@ -232,7 +232,7 @@ plot(res, xlim = c(0.5, n + 0.5), xaxs = "i", xaxt = "n", xlab = "")
 par(mar = c(3, 4, 0.5, 1))
 plot(as.dendrogram(hc), leaflab = "none",
      xlim = c(0.5, n + 0.5), xaxs = "i",
-     ylim = c(max(hc$height), 0), yaxs = "i", ylab = "Merge height",
+     ylim = rev(range(hc$height)), yaxs = "i", ylab = "Merge height",
      edgePar = list(lwd = 0.5))
 
 # reset the plot layout

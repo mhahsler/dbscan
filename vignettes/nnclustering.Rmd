@@ -61,10 +61,10 @@ irregularly-shaped groups together with noise and a sinusoidal structure that
 intersects the groups.
 
 ```{r data}
-data("DS3")
-x <- as.matrix(DS3)
+data("Dataset_1")
+x <- Dataset_1[, c("x", "y")]
 
-plot(x, pch = 19, cex = 0.25, asp = 1, main = "DS3 data")
+clplot(x, cl = Dataset_1$class)
 ```
 
 For numeric matrices and data frames, both functions use Euclidean distance
@@ -81,10 +81,10 @@ conditions hold:
 2. Their neighborhoods share at least `kt` neighbors.
 
 Connected observations form clusters. Here we use neighborhoods of 20 points
-and require 12 shared neighbors.
+and require 15 shared neighbors.
 
 ```{r jp-fit}
-jp <- jpclust(x, k = 20, kt = 12)
+jp <- jpclust(x, k = 20, kt = 15)
 c(clusters = ncluster(jp), noise = nnoise(jp))
 ```
 
@@ -116,7 +116,7 @@ shared-neighbor graph and can split clusters or create more small components.
 Decreasing `kt` adds edges and can merge clusters through chaining.
 
 ```{r jp-sensitivity}
-jp_settings <- c(10, 12, 14)
+jp_settings <- c(10, 15, 18)
 jp_fits <- lapply(
   jp_settings,
   function(threshold) jpclust(x, k = 20, kt = threshold)
@@ -141,17 +141,18 @@ meaningful components without fragmenting the data into many tiny clusters.
 `sNNclust()` adds a density model to the shared-neighbor graph:
 
 1. Build `k`-nearest-neighbor lists and their shared-neighbor similarities.
-2. Retain mutual-neighbor relationships with similarity at least `eps`.
+2. Retain mutual-neighbor relationships when they share at least `eps` 
+   neighbors.
 3. Treat an observation as a core point if its SNN neighborhood contains at
    least `minPts` points.
 4. Join density-connected core points and optionally assign border points.
 
-For the example, two neighbors must share at least 7 of their 20 neighbors,
-and an observation needs a sufficiently dense SNN neighborhood of at least 16
+For the example, two neighbors must share at least 10 of their 20 neighbors,
+and an observation needs a sufficiently dense SNN neighborhood of at least 15
 points to become a core point.
 
 ```{r snn-fit}
-snn <- sNNclust(x, k = 20, eps = 7, minPts = 16)
+snn <- sNNclust(x, k = 20, eps = 10, minPts = 15)
 snn
 ```
 
@@ -176,31 +177,6 @@ The parameters control different parts of the algorithm:
   to a core cluster. Set it to `FALSE` for a core-points-only result analogous
   to DBSCAN*.
 
-Parameter effects interact, so inspect several nearby settings rather than
-selecting each value independently.
-
-```{r snn-sensitivity}
-snn_settings <- data.frame(
-  eps = c(5, 7, 9),
-  minPts = c(16, 16, 16)
-)
-
-snn_fits <- lapply(
-  seq_len(nrow(snn_settings)),
-  function(i) sNNclust(
-    x,
-    k = 20,
-    eps = snn_settings$eps[i],
-    minPts = snn_settings$minPts[i]
-  )
-)
-
-transform(
-  snn_settings,
-  clusters = vapply(snn_fits, ncluster, integer(1)),
-  noise = vapply(snn_fits, nnoise, integer(1))
-)
-```
 
 Cluster counts alone do not identify the best solution. Examine whether the
 important groups persist, whether points labeled as noise are plausible, and
@@ -215,13 +191,7 @@ Compute at least the largest `k` that any later fit will need.
 ```{r reuse-knn}
 nn <- kNN(x, k = 30)
 
-jp_from_nn <- jpclust(nn, k = 20, kt = 12)
-snn_from_nn <- sNNclust(nn, k = 20, eps = 7, minPts = 16)
-
-c(
-  jp_same = identical(jp$cluster, jp_from_nn$cluster),
-  snn_same = identical(snn$cluster, snn_from_nn$cluster)
-)
+jpclust(nn, k = 20, kt = 15)
 ```
 
 When the full stored neighborhood should be used, `k` may be omitted from
@@ -253,10 +223,9 @@ distance measures, at the cost of storing all pairwise distances and giving
 up the fast k-d tree search.
 
 ```{r other-distance, eval=FALSE}
-d <- dist(my_data, method = "manhattan")
+d <- dist(x, method = "manhattan")
 
-jp_manhattan <- jpclust(d, k = 20, kt = 12)
-snn_manhattan <- sNNclust(d, k = 20, eps = 7, minPts = 16)
+jpclust(d, k = 20, kt = 15)
 ```
 
 The distance matrix must be finite. Choose a distance measure, transformations,

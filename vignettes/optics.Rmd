@@ -65,14 +65,14 @@ indicate points between clusters.
 We generate four compact groups for a small reproducible example.
 
 ```{r data, fig.height=6}
-set.seed(2)
-n <- 400
+set.seed(1234)
+n <- 150
 x <- cbind(
-  x = runif(4, 0, 1) + rnorm(n, sd = 0.1),
-  y = runif(4, 0, 1) + rnorm(n, sd = 0.1)
+  x = runif(3, 0, 1) + rnorm(n, sd = 0.1),
+  y = runif(3, 0, 1) + rnorm(n, sd = 0.1)
 )
 
-plot(x, asp = 1, col = 1:4, main = "Example data")
+clplot(x, cl = 1:3, main = "Example data")
 ```
 
 `optics()` accepts a numeric matrix or data frame. For numeric data it uses
@@ -151,39 +151,21 @@ This is often convenient for smaller data sets or for code that works with stand
 dendrogram objects.
 
 ```{r dendrogram}
+plot(opt, xlim = c(0.5, length(opt$order) + 0.5), 
+     xaxs = "i", xaxt = "n", xlab = "")
+
 dend <- as.dendrogram(opt)
-plot(dend, leaflab = "none", ylab = "Reachability distance", main = "Dendrogram")
+plot(dend, leaflab = "none", ylab = "Merge height", main = "Dendrogram")
 ```
 
 
 The MST can also be converted into a single-linkage hierarchy with
 `mst_hclust()`. The leaf order of this hierarchy is the OPTICS order. This
-means that the dendrogram can be shown upside down below the reachability plot.
-Each bar in the reachability plot is directly above its leaf, and the merge
+means that each bar in the reachability plot is represented by a leaf in 
+the dendrogram, and the merge
 heights of the dendrogram show how the valleys of the reachability plot are
 joined.
 
-```{r reachability-dendrogram, fig.width=7, fig.height=6}
-layout(matrix(1:2, 2))
-
-# reachability plot
-par(mar = c(0.5, 4, 3, 1))
-plot(opt, xlim = c(0.5, length(opt$order) + 0.5), 
-     xaxs = "i", xaxt = "n", xlab = "")
-
-# upside-down dendrogram with the same x-range
-par(mar = c(3, 4, 0.5, 1))
-plot(as.dendrogram(opt), leaflab = "none",
-     xlim = c(0.5, length(opt$order) + 0.5), 
-     xaxs = "i",
-     ylim = rev(range(opt$reachdist[is.finite(opt$reachdist)])), yaxs = "i",
-     ylab = "Merge height", edgePar = list(lwd = 0.5))
-```
-
-```{r reset-layout, include=FALSE}
-layout(1)
-par(mar = c(5, 4, 4, 2) + 0.1)
-```
 
 ## Parameter choice
 

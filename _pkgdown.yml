@@ -21,6 +21,7 @@ reference:
   contents:
   - optics
   - reachability
+  - coredist
 - subtitle: HDBSCAN
   desc: Hierarchical DBSCAN, its minimum spanning tree hierarchy, and the extraction of clusters from hierarchies.
   contents:
@@ -28,19 +29,13 @@ reference:
   - extractFOSC
   - mst_hclust
   - mst_order
-- subtitle: Core and Reachability Distances
-  desc: Core, reachability, and mutual reachability distances used by OPTICS and HDBSCAN.
-  contents:
   - coredist
-- subtitle: Leader Clustering
-  desc: Fast single-pass clustering with leaders and a fixed radius.
-  contents:
-  - leader
-- subtitle: Shared Nearest Neighbor Clustering
-  desc: Clustering based on shared nearest neighbor graphs.
+- subtitle: Other Clustering Methods 
+  desc: Clustering based on shared nearest neighbors.
   contents:
   - sNNclust
   - jpclust
+  - leader
 - title: Nearest Neighbor Search
   desc: Find k-nearest, fixed-radius, and shared nearest neighbors and work with nearest-neighbor graphs.
   contents:
@@ -52,18 +47,18 @@ reference:
 - title: Outlier Detection
   desc: Calculate local and hierarchical outlier scores and estimate local point density.
   contents:
+  - pointdensity
   - lof
   - glosh
-  - pointdensity
   - has_concept("Outlier Detection Functions")
 - title: Cluster Validation
   desc: Summarize, evaluate, and visualize clusterings, including reachability plots and cluster hierarchies.
   contents:
-  - ncluster
   - dbcv
-  - has_concept("Evaluation Functions")
   - hullplot
   - dendrogram
+  - ncluster
+  - has_concept("Evaluation Functions")
 - title: Tidyverse Tidiers
   desc: Turn clustering objects into tidy tibbles and augment the original data.
   contents:

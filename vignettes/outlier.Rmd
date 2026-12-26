@@ -48,8 +48,8 @@ illustrated; outlier labels are normally not available.
 set.seed(4)
 
 regular <- rbind(
-  cbind(rnorm(150, -1, 0.30), rnorm(150, 0, 0.30)),
-  cbind(rnorm(150,  2, 0.65), rnorm(150, 0, 0.65))
+  cbind(rnorm(100, -1, 0.30), rnorm(150, 0, 0.30)),
+  cbind(rnorm(100,  2, 0.65), rnorm(150, 0, 0.65))
 )
 outliers <- rbind(
   c(-3.0,  2.4), c( 0.0,  2.9), c(4.5,  2.7), c(5.0,  0.0),
@@ -57,15 +57,9 @@ outliers <- rbind(
 )
 x <- rbind(regular, outliers)
 known_outlier <- seq_len(nrow(x)) > nrow(regular)
+cl <- c(rep(1:2, each = nrow(regular)/2), rep(0L, nrow(outliers)))
 
-plot(
-  x,
-  pch = ifelse(known_outlier, 4, 19),
-  col = ifelse(known_outlier, "red3", "grey35"),
-  asp = 1,
-  xlab = "x1", ylab = "x2",
-  main = "Example data"
-)
+clplot(x, cl = cl, main = "Example data")
 ```
 
 All methods in this vignette are distance based. Variables should therefore be
@@ -232,14 +226,7 @@ provides no ranking.
 db <- dbscan(x, eps = 0.7, minPts = 5, borderPoints = TRUE)
 table(noise = db$cluster == 0, known_outlier)
 
-plot(
-  x,
-  col = db$cluster + 1L,
-  pch = ifelse(db$cluster == 0, 4, 19),
-  asp = 1,
-  xlab = "x1", ylab = "x2",
-  main = "DBSCAN noise points"
-)
+clplot(x, db, main = "DBSCAN noise points")
 
 which(db$cluster == 0)
 ```

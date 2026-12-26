@@ -1,8 +1,8 @@
 Package: dbscan
 Title: Density-Based Spatial Clustering of Applications with Noise
     (DBSCAN) and Related Algorithms
-Version: 1.3.1
-Date: 2026-12-17
+Version: 1.3.2
+Date: 2026-12-26
 Authors@R: c(
     person("Michael", "Hahsler", email = "mhahsler@lyle.smu.edu", 
            role = c("aut", "cre", "cph"),
@@ -54,7 +54,7 @@ Copyright: ANN library is copyright by University of Maryland, Sunil Arya
     Matthew Piekenbrock.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Collate: 
     'AAA_dbscan-package.R'
     'AAA_definitions.R'

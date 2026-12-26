@@ -73,7 +73,7 @@ db
 
 Visualize the resulting clustering (noise points are shown in black).
 ```{r dbscan}
-pairs(x, col = db$cluster + 1L)
+clplot(x, cl = db$cluster, main = "DBSCAN clusters for Iris")
 ```
 
 

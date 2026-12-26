@@ -49,14 +49,14 @@ We generate four compact groups for a small reproducible example.
 
 ``` r
 
-set.seed(2)
-n <- 400
+set.seed(1234)
+n <- 150
 x <- cbind(
-  x = runif(4, 0, 1) + rnorm(n, sd = 0.1),
-  y = runif(4, 0, 1) + rnorm(n, sd = 0.1)
+  x = runif(3, 0, 1) + rnorm(n, sd = 0.1),
+  y = runif(3, 0, 1) + rnorm(n, sd = 0.1)
 )
 
-plot(x, asp = 1, col = 1:4, main = "Example data")
+clplot(x, cl = 1:3, main = "Example data")
 ```
 
 ![](optics_files/figure-html/data-1.png)
@@ -69,7 +69,7 @@ Euclidean distance and a fast k-d tree search.
 
 opt <- optics(x, minPts = 10)
 opt
-#> OPTICS ordering/clustering for 400 objects.
+#> OPTICS ordering/clustering for 150 objects.
 #> Parameters: minPts = 10, eps = Inf, eps_cl = NA, xi = NA
 #> Available fields: order, reachdist, coredist, predecessor, minPts, eps,
 #>                   eps_cl, xi
@@ -87,10 +87,10 @@ reachability distances in OPTICS order are obtained with:
 ``` r
 
 head(opt$order, 10)
-#>  [1]   1  13  17  21  89 149 165 193 209  57
+#>  [1]  1  4 16 37 40 73 79 85 88 82
 head(opt$reachdist[opt$order], 10)
-#>  [1]        Inf 0.06559013 0.06559013 0.06559013 0.06559013 0.06559013
-#>  [7] 0.06559013 0.06559013 0.06559013 0.05673844
+#>  [1]        Inf 0.07368572 0.05144993 0.04771405 0.04771405 0.04771405
+#>  [7] 0.04771405 0.04771405 0.04771405 0.04032118
 ```
 
 The first reachability distance is undefined because the first point has
@@ -158,39 +158,27 @@ that works with standard R dendrogram objects.
 
 ``` r
 
-dend <- as.dendrogram(opt)
-plot(dend, leaflab = "none", ylab = "Reachability distance", main = "Dendrogram")
+plot(opt, xlim = c(0.5, length(opt$order) + 0.5), 
+     xaxs = "i", xaxt = "n", xlab = "")
 ```
 
 ![](optics_files/figure-html/dendrogram-1.png)
 
+``` r
+
+
+dend <- as.dendrogram(opt)
+plot(dend, leaflab = "none", ylab = "Merge height", main = "Dendrogram")
+```
+
+![](optics_files/figure-html/dendrogram-2.png)
+
 The MST can also be converted into a single-linkage hierarchy with
 [`mst_hclust()`](https://michael.hahsler.net/dbscan/reference/mst_hclust.md).
 The leaf order of this hierarchy is the OPTICS order. This means that
-the dendrogram can be shown upside down below the reachability plot.
-Each bar in the reachability plot is directly above its leaf, and the
-merge heights of the dendrogram show how the valleys of the reachability
-plot are joined.
-
-``` r
-
-layout(matrix(1:2, 2))
-
-# reachability plot
-par(mar = c(0.5, 4, 3, 1))
-plot(opt, xlim = c(0.5, length(opt$order) + 0.5), 
-     xaxs = "i", xaxt = "n", xlab = "")
-
-# upside-down dendrogram with the same x-range
-par(mar = c(3, 4, 0.5, 1))
-plot(as.dendrogram(opt), leaflab = "none",
-     xlim = c(0.5, length(opt$order) + 0.5), 
-     xaxs = "i",
-     ylim = rev(range(opt$reachdist[is.finite(opt$reachdist)])), yaxs = "i",
-     ylab = "Merge height", edgePar = list(lwd = 0.5))
-```
-
-![](optics_files/figure-html/reachability-dendrogram-1.png)
+each bar in the reachability plot is represented by a leaf in the
+dendrogram, and the merge heights of the dendrogram show how the valleys
+of the reachability plot are joined.
 
 ## Parameter choice
 
@@ -266,12 +254,12 @@ unassigned.
 
 opt_db <- extractDBSCAN(opt, eps_cl = 0.065)
 opt_db
-#> OPTICS ordering/clustering for 400 objects.
+#> OPTICS ordering/clustering for 150 objects.
 #> Parameters: minPts = 10, eps = Inf, eps_cl = 0.065, xi = NA
-#> The clustering contains 4 cluster(s) and 95 noise points.
+#> The clustering contains 3 cluster(s) and 93 noise points.
 #> 
-#>  0  1  2  3  4 
-#> 95 78 83 73 71 
+#>  0  1  2  3 
+#> 93 29 18 10 
 #> 
 #> Available fields: order, reachdist, coredist, predecessor, minPts, eps,
 #>                   eps_cl, xi, cluster
@@ -288,8 +276,8 @@ palette. Cluster assignments are stored in original data order.
 
 table(opt_db$cluster)
 #> 
-#>  0  1  2  3  4 
-#> 95 78 83 73 71
+#>  0  1  2  3 
+#> 93 29 18 10
 
 hullplot(
   x,
@@ -310,7 +298,7 @@ c(
   noise = sum(opt_db_wide$cluster == 0)
 )
 #> clusters    noise 
-#>        3       60
+#>        3       75
 ```
 
 Choose `eps_cl <= opt$eps`. A useful threshold crosses stable valleys
@@ -333,29 +321,20 @@ plots, see also Schubert and Gertz
 
 opt_xi <- extractXi(opt, xi = 0.05)
 opt_xi
-#> OPTICS ordering/clustering for 400 objects.
+#> OPTICS ordering/clustering for 150 objects.
 #> Parameters: minPts = 10, eps = Inf, eps_cl = NA, xi = 0.05
-#> The clustering contains 15 cluster(s) and 0 noise points.
+#> The clustering contains 6 cluster(s) and 0 noise points.
 #> 
 #> Available fields: order, reachdist, coredist, predecessor, minPts, eps,
 #>                   eps_cl, xi, clusters_xi, cluster
 opt_xi$clusters_xi
-#>    start end cluster_id
-#> 1      1 193          1
-#> 2      1 300          2
-#> 3      1 400          3
-#> 4     10  49          4
-#> 5     12  23          5
-#> 6     31  47          6
-#> 7     93 175          7
-#> 8     99 109          8
-#> 9    195 288          9
-#> 10   196 247         10
-#> 11   219 231         11
-#> 12   302 400         12
-#> 13   304 375         13
-#> 14   305 315         14
-#> 15   319 346         15
+#>   start end cluster_id
+#> 1     1  49          1
+#> 2     1 150          2
+#> 3     3  13          3
+#> 4    50  96          4
+#> 5    50 150          5
+#> 6   100 147          6
 plot(opt_xi)
 ```
 
@@ -370,8 +349,6 @@ plotting.
 ``` r
 
 hullplot(x, opt_xi, main = "Optics Xi Clusters")
-#> Warning in hullplot(x, opt_xi, main = "Optics Xi Clusters"): Not enough colors.
-#> Some colors will be reused.
 ```
 
 ![](optics_files/figure-html/plot-xi-1.png)
@@ -384,9 +361,9 @@ solution is needed.
 
 opt_xi_min <- extractXi(opt, xi = 0.05, minimum = TRUE)
 opt_xi_min
-#> OPTICS ordering/clustering for 400 objects.
+#> OPTICS ordering/clustering for 150 objects.
 #> Parameters: minPts = 10, eps = Inf, eps_cl = NA, xi = 0.05
-#> The clustering contains 6 cluster(s) and 308 noise points.
+#> The clustering contains 3 cluster(s) and 44 noise points.
 #> 
 #> Available fields: order, reachdist, coredist, predecessor, minPts, eps,
 #>                   eps_cl, xi, clusters_xi, cluster
@@ -398,8 +375,6 @@ plot(opt_xi_min)
 ``` r
 
 hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)")
-#> Warning in hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)"): Not
-#> enough colors. Some colors will be reused.
 ```
 
 ![](optics_files/figure-html/minimum-xi_points-1.png)
@@ -425,7 +400,7 @@ new_points <- rbind(
 )
 
 predict(opt_db, newdata = new_points, data = x)
-#> [1] 1 4 0
+#> [1] 0 0 0
 ```
 
 A new observation receives the label of its nearest non-noise training

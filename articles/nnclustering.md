@@ -45,10 +45,10 @@ that intersects the groups.
 
 ``` r
 
-data("DS3")
-x <- as.matrix(DS3)
+data("Dataset_1")
+x <- Dataset_1[, c("x", "y")]
 
-plot(x, pch = 19, cex = 0.25, asp = 1, main = "DS3 data")
+clplot(x, cl = Dataset_1$class)
 ```
 
 ![](nnclustering_files/figure-html/data-1.png)
@@ -67,14 +67,14 @@ following conditions hold:
 2.  Their neighborhoods share at least `kt` neighbors.
 
 Connected observations form clusters. Here we use neighborhoods of 20
-points and require 12 shared neighbors.
+points and require 15 shared neighbors.
 
 ``` r
 
-jp <- jpclust(x, k = 20, kt = 12)
+jp <- jpclust(x, k = 20, kt = 15)
 c(clusters = ncluster(jp), noise = nnoise(jp))
 #> clusters    noise 
-#>       43        0
+#>       46        0
 ```
 
 Cluster assignments are stored in `jp$cluster` in the same order as the
@@ -90,9 +90,9 @@ jp$param
 #> [1] 20
 #> 
 #> $kt
-#> [1] 12
+#> [1] 15
 head(jp$cluster)
-#> [1] 1 1 1 1 2 1
+#> [1] 1 1 1 1 1 1
 ```
 
 The convenience function
@@ -122,7 +122,7 @@ chaining.
 
 ``` r
 
-jp_settings <- c(10, 12, 14)
+jp_settings <- c(10, 15, 18)
 jp_fits <- lapply(
   jp_settings,
   function(threshold) jpclust(x, k = 20, kt = threshold)
@@ -138,9 +138,9 @@ data.frame(
   )
 )
 #>   kt clusters singleton_clusters
-#> 1 10       24                 18
-#> 2 12       43                 33
-#> 3 14      189                118
+#> 1 10       25                 17
+#> 2 15       46                 32
+#> 3 18      111                 52
 ```
 
 The required range is `1 <= kt <= k`. A useful setting should preserve
@@ -154,26 +154,27 @@ adds a density model to the shared-neighbor graph:
 
 1.  Build `k`-nearest-neighbor lists and their shared-neighbor
     similarities.
-2.  Retain mutual-neighbor relationships with similarity at least `eps`.
+2.  Retain mutual-neighbor relationships when they share at least `eps`
+    neighbors.
 3.  Treat an observation as a core point if its SNN neighborhood
     contains at least `minPts` points.
 4.  Join density-connected core points and optionally assign border
     points.
 
-For the example, two neighbors must share at least 7 of their 20
+For the example, two neighbors must share at least 10 of their 20
 neighbors, and an observation needs a sufficiently dense SNN
-neighborhood of at least 16 points to become a core point.
+neighborhood of at least 15 points to become a core point.
 
 ``` r
 
-snn <- sNNclust(x, k = 20, eps = 7, minPts = 16)
+snn <- sNNclust(x, k = 20, eps = 10, minPts = 15)
 snn
-#> SharedNN clustering for 8000 objects.
-#> Parameters: k = 20, eps = 7, minPts = 16, borderPoints = 1
-#> The clustering contains 10 cluster(s) and 187 noise points.
+#> SharedNN clustering for 925 objects.
+#> Parameters: k = 20, eps = 10, minPts = 15, borderPoints = 1
+#> The clustering contains 5 cluster(s) and 69 noise points.
 #> 
-#>    0    1    2    3    4    5    6    7    8    9   10 
-#>  187 1812  740  998 1770  667 1666   76   49   20   15 
+#>   0   1   2   3   4   5 
+#>  69 203 206 210 213  24 
 #> 
 #> Available fields: cluster, type, param, metric
 ```
@@ -184,8 +185,6 @@ As with DBSCAN, positive integers are arbitrary cluster identifiers and
 ``` r
 
 clplot(x, snn, cex = 0.25, main = "Shared nearest neighbor clustering")
-#> Warning in hullplot(x, cl = cl, col = col, pch = pch, cex = cex, main = main, :
-#> Not enough colors. Some colors will be reused.
 ```
 
 ![](nnclustering_files/figure-html/snn-plot-1.png)
@@ -204,37 +203,6 @@ The parameters control different parts of the algorithm:
   adjacent to a core cluster. Set it to `FALSE` for a core-points-only
   result analogous to DBSCAN\*.
 
-Parameter effects interact, so inspect several nearby settings rather
-than selecting each value independently.
-
-``` r
-
-snn_settings <- data.frame(
-  eps = c(5, 7, 9),
-  minPts = c(16, 16, 16)
-)
-
-snn_fits <- lapply(
-  seq_len(nrow(snn_settings)),
-  function(i) sNNclust(
-    x,
-    k = 20,
-    eps = snn_settings$eps[i],
-    minPts = snn_settings$minPts[i]
-  )
-)
-
-transform(
-  snn_settings,
-  clusters = vapply(snn_fits, ncluster, integer(1)),
-  noise = vapply(snn_fits, nnoise, integer(1))
-)
-#>   eps minPts clusters noise
-#> 1   5     16       10   166
-#> 2   7     16       10   187
-#> 3   9     16       15   213
-```
-
 Cluster counts alone do not identify the best solution. Examine whether
 the important groups persist, whether points labeled as noise are
 plausible, and whether conclusions are stable under small parameter
@@ -251,15 +219,19 @@ need.
 
 nn <- kNN(x, k = 30)
 
-jp_from_nn <- jpclust(nn, k = 20, kt = 12)
-snn_from_nn <- sNNclust(nn, k = 20, eps = 7, minPts = 16)
-
-c(
-  jp_same = identical(jp$cluster, jp_from_nn$cluster),
-  snn_same = identical(snn$cluster, snn_from_nn$cluster)
-)
-#>  jp_same snn_same 
-#>     TRUE     TRUE
+jpclust(nn, k = 20, kt = 15)
+#> Jarvis-Patrick clustering for 925 objects.
+#> Parameters: k = 20, kt = 15
+#> The clustering contains 46 cluster(s) and 0 noise points.
+#> 
+#>   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20 
+#> 205 209 213 213  21   1   1   1   1  11   1   1   1   3   2   4   1   1   1   1 
+#>  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38  39  40 
+#>   1   1   2   2   4   1   1   1   1   1   1   1   1   2   1   2   1   1   1   1 
+#>  41  42  43  44  45  46 
+#>   1   1   1   1   1   1 
+#> 
+#> Available fields: cluster, type, metric, param
 ```
 
 When the full stored neighborhood should be used, `k` may be omitted
@@ -280,14 +252,14 @@ neighbors.
 
 shared_nn <- sNN(nn, k = 20, jp = TRUE, sort = FALSE)
 shared_nn
-#> shared-nearest neighbors for 8000 objects (k=20, kt=NULL).
+#> shared-nearest neighbors for 925 objects (k=20, kt=NULL).
 #> Available fields: dist, id, k, sort, metric, shared, sort_shared
 table(shared_nn$shared)
 #> 
-#>     0     2     3     4     5     6     7     8     9    10    11    12    13 
-#> 24250    20    56   204   592  1412  3094  5748  8748 11670 13902 15042 14862 
-#>    14    15    16    17    18    19    20 
-#> 13934 12872 11042  9236  7134  4646  1536
+#>    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15 
+#> 2654    2   10   16   10   12    8   32   60  218  598 1150 1460 1706 1702 1440 
+#>   16   17   18   19   20 
+#> 1642 1766 1736 1612  666
 ```
 
 Using `jp = TRUE` reproduces the mutual-neighbor similarity used
@@ -309,10 +281,9 @@ and giving up the fast k-d tree search.
 
 ``` r
 
-d <- dist(my_data, method = "manhattan")
+d <- dist(x, method = "manhattan")
 
-jp_manhattan <- jpclust(d, k = 20, kt = 12)
-snn_manhattan <- sNNclust(d, k = 20, eps = 7, minPts = 16)
+jpclust(d, k = 20, kt = 15)
 ```
 
 The distance matrix must be finite. Choose a distance measure,

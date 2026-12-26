@@ -42,7 +42,7 @@ indices.
 
 ``` r
 
- plot(moons, col=cl$cluster+1, pch=20, asp = 1)
+clplot(moons, cl = cl, pch=20, cex = 1)
 ```
 
 ![](hdbscan_files/figure-html/clust-1.png)
@@ -155,41 +155,8 @@ plot(cl$hc, main="HDBSCAN* Hierarchy")
 
 ![](hdbscan_files/figure-html/unnamed-chunk-4-1.png)
 
-## Cutting the HDBSCAN\* hierarchy
-
-A global cut of the HDBSCAN\* hierarchy at height \\\varepsilon\\ is
-equivalent to running DBSCAN\* (DBSCAN ([Ester et al.
-1996](#ref-ester1996density)) without border points) with
-\\\varepsilon\\ and the same \\minPts\\. We can verify this empirically.
-[`stats::cutree()`](https://rdrr.io/r/stats/cutree.html) does not label
-singletons as noise, so the function below assigns noise (cluster id 0)
-to all points whose core distance exceeds \\\varepsilon\\. The
-clusterings are then compared across all cut heights.
-
-``` r
-
-cl <- hdbscan(moons, minPts = 5)
-check <- rep(FALSE, nrow(moons)-1)
-core_dist <- kNNdist(moons, k=5-1)
-
-## cutree doesn't distinguish noise as 0, so we make a new method to do it manually 
-cut_tree <- function(hcl, eps, core_dist){
-  cuts <- unname(cutree(hcl, h=eps))
-  cuts[which(core_dist > eps)] <- 0 # Use core distance to distinguish noise
-  cuts
-}
-
-eps_values <- sort(cl$hc$height, decreasing = TRUE)+.Machine$double.eps ## Machine eps for consistency between cuts
-for (i in 1:length(eps_values)) { 
-  cut_cl <- cut_tree(cl$hc, eps_values[i], core_dist)
-  dbscan_cl <- dbscan(moons, eps = eps_values[i], minPts = 5, borderPoints = FALSE) # DBSCAN* doesn't include border points
-  
-  ## Use run length encoding as an ID-independent way to check ordering
-  check[i] <- (all.equal(rle(cut_cl)$lengths, rle(dbscan_cl$cluster)$lengths) == "TRUE")
-}
-print(all(check == TRUE))
-#> [1] TRUE
-```
+Note that a global cut of the HDBSCAN\* hierarchy at height
+\\\varepsilon\\ is equivalent to running
 
 ## Simplified cluster tree
 
@@ -207,36 +174,27 @@ default visualization:
  plot(cl)
 ```
 
+![](hdbscan_files/figure-html/unnamed-chunk-5-1.png)
+
+The color gradient can be changed and the branch width can be scaled.
+
+``` r
+
+ plot(cl, scale = 1.5, gradient = c("yellow", "orange", "red", "blue"))
+```
+
 ![](hdbscan_files/figure-html/unnamed-chunk-6-1.png)
 
-The color gradient can be changed,
-
-``` r
-
- plot(cl, gradient = c("yellow", "orange", "red", "blue"))
-```
-
-![](hdbscan_files/figure-html/unnamed-chunk-7-1.png)
-
-the widths scaled to the output device,
-
-``` r
-
-plot(cl, gradient = c("purple", "blue", "green", "yellow"), scale=1.5)
-```
-
-![](hdbscan_files/figure-html/unnamed-chunk-8-1.png)
-
-and the clusters selected for the flat solution (those with maximal
+The clusters selected for the flat solution (those with maximal
 stability ([R. J. G. B. Campello et al.
 2013](#ref-campello2013framework))) can be outlined:
 
 ``` r
 
-plot(cl, gradient = c("purple", "blue", "green", "yellow"), show_flat = TRUE)
+plot(cl, show_flat = TRUE)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-9-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-7-1.png)
 
 ## Cluster stability scores
 
@@ -268,10 +226,9 @@ example, by mapping it to the transparency of the points.
 
 ``` r
 
-  plot(moons, col=cl$cluster+1, pch=21, asp = 1)
-  colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$membership_prob[i]), 
+  colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$membership_prob[i] + .2), 
                    palette()[cl$cluster+1], seq_along(cl$cluster))
-  points(moons, col=colors, pch=20)
+  plot(moons, col=colors, pch=20, asp = 1, cex = 1.5)
 ```
 
 ![](hdbscan_files/figure-html/membership-1.png)
@@ -293,10 +250,11 @@ definition of an outlier.
 
 ``` r
 
-  top_outliers <- order(cl$outlier_scores, decreasing = TRUE)[1:10]
   colors <- mapply(function(col, i) adjustcolor(col, alpha.f = cl$outlier_scores[i]), 
                    palette()[cl$cluster+1], seq_along(cl$cluster))
-  plot(moons, col=colors, pch=20, asp = 1)
+  plot(moons, col=colors, pch=20, asp = 1, cex = 1.5)
+  
+  top_outliers <- order(cl$outlier_scores, decreasing = TRUE)[1:10]
   text(moons[top_outliers, ], labels = top_outliers, pos=3)
 ```
 
@@ -306,17 +264,15 @@ definition of an outlier.
 
 A larger dataset illustrates the advantages of HDBSCAN more clearly. The
 `DS3` dataset was published as a benchmark for the Chameleon clustering
-algorithm ([Karypis et al. 1999](#ref-karypis1999chameleon)). Its shapes
-are easy to identify visually, but many clustering algorithms fail to
-recover them.
+algorithm ([Karypis et al. 1999](#ref-karypis1999chameleon)). Its
+contains 800 points forming several shapes that are easy to identify
+visually, but with noise, many clustering algorithms fail to recover
+them.
 
 ``` r
 
 data("DS3")
-plot(DS3, pch=20, cex=0.25)
 ```
-
-![](hdbscan_files/figure-html/unnamed-chunk-12-1.png)
 
 With `minPts = 25`, HDBSCAN finds the 6 clusters in the data:
 
@@ -340,25 +296,19 @@ opacity.
 
 ``` r
 
-  plot(DS3, col=cl2$cluster+1, 
-       pch=ifelse(cl2$cluster == 0, 8, 1), # Mark noise as star
-       cex=ifelse(cl2$cluster == 0, 0.5, 0.75), # Decrease size of noise
-       xlab=NA, ylab=NA)
-  colors <- sapply(1:length(cl2$cluster), 
-                   function(i) adjustcolor(palette()[(cl2$cluster+1)[i]], alpha.f = cl2$membership_prob[i]))
-  points(DS3, col=colors, pch=20)
+clplot(DS3, cl = cl2)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-14-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-12-1.png)
 
 The simplified cluster tree is particularly useful for larger datasets:
 
 ``` r
 
-  plot(cl2, scale = 3, gradient = c("purple", "orange", "red"), show_flat = TRUE)
+  plot(cl2, scale = 5, show_flat = TRUE)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-15-1.png)
+![](hdbscan_files/figure-html/unnamed-chunk-13-1.png)
 
 ## Performance
 
@@ -395,12 +345,6 @@ Campello, Ricardo JGB, Davoud Moulavi, Arthur Zimek, and Joerg Sander.
 Visualization, and Outlier Detection.” *ACM Transactions on Knowledge
 Discovery from Data (TKDD)* 10 (1): 5.
 <https://doi.org/10.1145/2733381>.
-
-Ester, Martin, Hans-Peter Kriegel, Jörg Sander, Xiaowei Xu, et al. 1996.
-“A Density-Based Algorithm for Discovering Clusters in Large Spatial
-Databases with Noise.” *Proceedings of 2nd International Conference on
-Knowledge Discovery and Data Mining (KDD-96)*, 226–31.
-<https://dl.acm.org/doi/10.5555/3001460.3001507>.
 
 Hahsler, Michael, Matthew Piekenbrock, and Derek Doran. 2019. “dbscan:
 Fast Density-Based Clustering with R.” *Journal of Statistical Software*

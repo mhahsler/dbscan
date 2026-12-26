@@ -1,5 +1,11 @@
 # Changelog
 
+## dbscan 1.3.2 (2026-12-26)
+
+### Fixes
+
+- Use `R_forceSymbols(dll, TRUE)`
+
 ## dbscan 1.3.1 (2026-12-17)
 
 CRAN release: 2026-12-18

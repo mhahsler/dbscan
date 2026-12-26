@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dbscan</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
 Hahsler, Matthew Piekenbrock</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/dbscan_1.3.1/vignettes/optics.Rmd" class="external-link"><code>vignettes/optics.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/optics.Rmd" class="external-link"><code>vignettes/optics.Rmd</code></a></small>
       <div class="d-none name"><code>optics.Rmd</code></div>
     </div>
 
@@ -115,21 +115,21 @@ between clusters.</p>
 </h2>
 <p>We generate four compact groups for a small reproducible example.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">400</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">150</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>,</span>
-<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>,</span>
+<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, asp <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, main <span class="op">=</span> <span class="st">"Example data"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, main <span class="op">=</span> <span class="st">"Example data"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/data-1.png" class="r-plt" alt="" width="576"></p>
 <p><code><a href="../reference/optics.html">optics()</a></code> accepts a numeric matrix or data frame. For
 numeric data it uses Euclidean distance and a fast k-d tree search.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">optics</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">opt</span></span>
-<span><span class="co">#&gt; OPTICS ordering/clustering for 400 objects.</span></span>
+<span><span class="co">#&gt; OPTICS ordering/clustering for 150 objects.</span></span>
 <span><span class="co">#&gt; Parameters: minPts = 10, eps = Inf, eps_cl = NA, xi = NA</span></span>
 <span><span class="co">#&gt; Available fields: order, reachdist, coredist, predecessor, minPts, eps,</span></span>
 <span><span class="co">#&gt;                   eps_cl, xi</span></span></code></pre></div>
@@ -148,10 +148,10 @@ and</li>
 reachability distances in OPTICS order are obtained with:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">order</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1]   1  13  17  21  89 149 165 193 209  57</span></span>
+<span><span class="co">#&gt;  [1]  1  4 16 37 40 73 79 85 88 82</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">reachdist</span><span class="op">[</span><span class="va">opt</span><span class="op">$</span><span class="va">order</span><span class="op">]</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1]        Inf 0.06559013 0.06559013 0.06559013 0.06559013 0.06559013</span></span>
-<span><span class="co">#&gt;  [7] 0.06559013 0.06559013 0.06559013 0.05673844</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1]        Inf 0.07368572 0.05144993 0.04771405 0.04771405 0.04771405</span></span>
+<span><span class="co">#&gt;  [7] 0.04771405 0.04771405 0.04771405 0.04032118</span></span></code></pre></div>
 <p>The first reachability distance is undefined because the first point
 has no predecessor. It is stored as <code>Inf</code>.</p>
 <div class="section level3">
@@ -205,31 +205,19 @@ dendrograms<a class="anchor" aria-label="anchor" href="#connection-with-single-l
 dendrogram. This is often convenient for smaller data sets or for code
 that works with standard R dendrogram objects.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dendrogram.html">as.dendrogram</a></span><span class="op">(</span><span class="va">opt</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">dend</span>, leaflab <span class="op">=</span> <span class="st">"none"</span>, ylab <span class="op">=</span> <span class="st">"Reachability distance"</span>, main <span class="op">=</span> <span class="st">"Dendrogram"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">order</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span>, </span>
+<span>     xaxs <span class="op">=</span> <span class="st">"i"</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/dendrogram-1.png" class="r-plt" alt="" width="576"></p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="va">dend</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dendrogram.html">as.dendrogram</a></span><span class="op">(</span><span class="va">opt</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">dend</span>, leaflab <span class="op">=</span> <span class="st">"none"</span>, ylab <span class="op">=</span> <span class="st">"Merge height"</span>, main <span class="op">=</span> <span class="st">"Dendrogram"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="optics_files/figure-html/dendrogram-2.png" class="r-plt" alt="" width="576"></p>
 <p>The MST can also be converted into a single-linkage hierarchy with
 <code><a href="../reference/mst_hclust.html">mst_hclust()</a></code>. The leaf order of this hierarchy is the
-OPTICS order. This means that the dendrogram can be shown upside down
-below the reachability plot. Each bar in the reachability plot is
-directly above its leaf, and the merge heights of the dendrogram show
-how the valleys of the reachability plot are joined.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># reachability plot</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">4</span>, <span class="fl">3</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">order</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span>, </span>
-<span>     xaxs <span class="op">=</span> <span class="st">"i"</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># upside-down dendrogram with the same x-range</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">0.5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="../reference/dendrogram.html">as.dendrogram</a></span><span class="op">(</span><span class="va">opt</span><span class="op">)</span>, leaflab <span class="op">=</span> <span class="st">"none"</span>,</span>
-<span>     xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">order</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.5</span><span class="op">)</span>, </span>
-<span>     xaxs <span class="op">=</span> <span class="st">"i"</span>,</span>
-<span>     ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">reachdist</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/is.finite.html" class="external-link">is.finite</a></span><span class="op">(</span><span class="va">opt</span><span class="op">$</span><span class="va">reachdist</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, yaxs <span class="op">=</span> <span class="st">"i"</span>,</span>
-<span>     ylab <span class="op">=</span> <span class="st">"Merge height"</span>, edgePar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>lwd <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="optics_files/figure-html/reachability-dendrogram-1.png" class="r-plt" alt="" width="672"></p>
+OPTICS order. This means that each bar in the reachability plot is
+represented by a leaf in the dendrogram, and the merge heights of the
+dendrogram show how the valleys of the reachability plot are joined.</p>
 </div>
 </div>
 <div class="section level2">
@@ -295,12 +283,12 @@ although OPTICS can leave some DBSCAN border points unassigned.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">opt_db</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">extractDBSCAN</a></span><span class="op">(</span><span class="va">opt</span>, eps_cl <span class="op">=</span> <span class="fl">0.065</span><span class="op">)</span></span>
 <span><span class="va">opt_db</span></span>
-<span><span class="co">#&gt; OPTICS ordering/clustering for 400 objects.</span></span>
+<span><span class="co">#&gt; OPTICS ordering/clustering for 150 objects.</span></span>
 <span><span class="co">#&gt; Parameters: minPts = 10, eps = Inf, eps_cl = 0.065, xi = NA</span></span>
-<span><span class="co">#&gt; The clustering contains 4 cluster(s) and 95 noise points.</span></span>
+<span><span class="co">#&gt; The clustering contains 3 cluster(s) and 93 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  0  1  2  3  4 </span></span>
-<span><span class="co">#&gt; 95 78 83 73 71 </span></span>
+<span><span class="co">#&gt;  0  1  2  3 </span></span>
+<span><span class="co">#&gt; 93 29 18 10 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: order, reachdist, coredist, predecessor, minPts, eps,</span></span>
 <span><span class="co">#&gt;                   eps_cl, xi, cluster</span></span>
@@ -313,8 +301,8 @@ data order.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">opt_db</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  0  1  2  3  4 </span></span>
-<span><span class="co">#&gt; 95 78 83 73 71</span></span>
+<span><span class="co">#&gt;  0  1  2  3 </span></span>
+<span><span class="co">#&gt; 93 29 18 10</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
@@ -331,7 +319,7 @@ level:</p>
 <span>  noise <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">opt_db_wide</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; clusters    noise </span></span>
-<span><span class="co">#&gt;        3       60</span></span></code></pre></div>
+<span><span class="co">#&gt;        3       75</span></span></code></pre></div>
 <p>Choose <code>eps_cl &lt;= opt$eps</code>. A useful threshold crosses
 stable valleys below the peaks that separate them. If a single global
 cut cannot represent groups of differing density, use the Xi extraction
@@ -349,29 +337,20 @@ clusters are extracted from OPTICS plots, see also <span class="citation">Schube
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">opt_xi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">extractXi</a></span><span class="op">(</span><span class="va">opt</span>, xi <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
 <span><span class="va">opt_xi</span></span>
-<span><span class="co">#&gt; OPTICS ordering/clustering for 400 objects.</span></span>
+<span><span class="co">#&gt; OPTICS ordering/clustering for 150 objects.</span></span>
 <span><span class="co">#&gt; Parameters: minPts = 10, eps = Inf, eps_cl = NA, xi = 0.05</span></span>
-<span><span class="co">#&gt; The clustering contains 15 cluster(s) and 0 noise points.</span></span>
+<span><span class="co">#&gt; The clustering contains 6 cluster(s) and 0 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: order, reachdist, coredist, predecessor, minPts, eps,</span></span>
 <span><span class="co">#&gt;                   eps_cl, xi, clusters_xi, cluster</span></span>
 <span><span class="va">opt_xi</span><span class="op">$</span><span class="va">clusters_xi</span></span>
-<span><span class="co">#&gt;    start end cluster_id</span></span>
-<span><span class="co">#&gt; 1      1 193          1</span></span>
-<span><span class="co">#&gt; 2      1 300          2</span></span>
-<span><span class="co">#&gt; 3      1 400          3</span></span>
-<span><span class="co">#&gt; 4     10  49          4</span></span>
-<span><span class="co">#&gt; 5     12  23          5</span></span>
-<span><span class="co">#&gt; 6     31  47          6</span></span>
-<span><span class="co">#&gt; 7     93 175          7</span></span>
-<span><span class="co">#&gt; 8     99 109          8</span></span>
-<span><span class="co">#&gt; 9    195 288          9</span></span>
-<span><span class="co">#&gt; 10   196 247         10</span></span>
-<span><span class="co">#&gt; 11   219 231         11</span></span>
-<span><span class="co">#&gt; 12   302 400         12</span></span>
-<span><span class="co">#&gt; 13   304 375         13</span></span>
-<span><span class="co">#&gt; 14   305 315         14</span></span>
-<span><span class="co">#&gt; 15   319 346         15</span></span>
+<span><span class="co">#&gt;   start end cluster_id</span></span>
+<span><span class="co">#&gt; 1     1  49          1</span></span>
+<span><span class="co">#&gt; 2     1 150          2</span></span>
+<span><span class="co">#&gt; 3     3  13          3</span></span>
+<span><span class="co">#&gt; 4    50  96          4</span></span>
+<span><span class="co">#&gt; 5    50 150          5</span></span>
+<span><span class="co">#&gt; 6   100 147          6</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt_xi</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/extract-xi-1.png" class="r-plt" alt="" width="576"></p>
 <p>Each row of <code>clusters_xi</code> gives the start and end
@@ -380,9 +359,7 @@ The colored line segments below the reachability plot show the
 intervals, while <code>cluster</code> contains a convenient non-nested
 labeling in original data order for plotting.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi</span>, main <span class="op">=</span> <span class="st">"Optics Xi Clusters"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in hullplot(x, opt_xi, main = "Optics Xi Clusters"): Not enough colors.</span></span>
-<span><span class="co">#&gt; Some colors will be reused.</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi</span>, main <span class="op">=</span> <span class="st">"Optics Xi Clusters"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/plot-xi-1.png" class="r-plt" alt="" width="576"></p>
 <p>Set <code>minimum = TRUE</code> to retain minimal clusters that do
 not contain other Xi clusters. This is useful when a non-overlapping,
@@ -390,18 +367,16 @@ fine-grained solution is needed.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">opt_xi_min</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">extractXi</a></span><span class="op">(</span><span class="va">opt</span>, xi <span class="op">=</span> <span class="fl">0.05</span>, minimum <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">opt_xi_min</span></span>
-<span><span class="co">#&gt; OPTICS ordering/clustering for 400 objects.</span></span>
+<span><span class="co">#&gt; OPTICS ordering/clustering for 150 objects.</span></span>
 <span><span class="co">#&gt; Parameters: minPts = 10, eps = Inf, eps_cl = NA, xi = 0.05</span></span>
-<span><span class="co">#&gt; The clustering contains 6 cluster(s) and 308 noise points.</span></span>
+<span><span class="co">#&gt; The clustering contains 3 cluster(s) and 44 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: order, reachdist, coredist, predecessor, minPts, eps,</span></span>
 <span><span class="co">#&gt;                   eps_cl, xi, clusters_xi, cluster</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt_xi_min</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/minimum-xi-1.png" class="r-plt" alt="" width="576"></p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi_min</span>, main <span class="op">=</span> <span class="st">"Optics Xi (minimal clusters)"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in hullplot(x, opt_xi_min, main = "Optics Xi (minimal clusters)"): Not</span></span>
-<span><span class="co">#&gt; enough colors. Some colors will be reused.</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">hullplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">opt_xi_min</span>, main <span class="op">=</span> <span class="st">"Optics Xi (minimal clusters)"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="optics_files/figure-html/minimum-xi_points-1.png" class="r-plt" alt="" width="576"></p>
 <p>The predecessor correction is enabled by default and removes a known
 artifact of the original Xi extraction procedure. It should normally
@@ -423,7 +398,7 @@ with the new observations.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">opt_db</span>, newdata <span class="op">=</span> <span class="va">new_points</span>, data <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1 4 0</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0 0 0</span></span></code></pre></div>
 <p>A new observation receives the label of its nearest non-noise
 training point within <code>eps_cl</code>; otherwise it is labeled
 <code>0</code>. Apply the same transformations used for the training

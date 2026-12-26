@@ -34,7 +34,7 @@ includes:
   structure and cluster extraction methods ([Ankerst et al.
   1999](#ref-ankerst1999optics)).
 - **SNN Clustering**: Shared nearest neighbor clustering ([Ertöz et al.
-  2003](#ref-erdoz2003)).
+  2003](#ref-ertoz2003finding)).
 
 **Outlier Detection**
 
@@ -95,6 +95,7 @@ The following R packages use `dbscan`:
 [flowcluster](https://CRAN.R-project.org/package=flowcluster),
 [flownet](https://CRAN.R-project.org/package=flownet),
 [FORTLS](https://CRAN.R-project.org/package=FORTLS),
+[friendlycells](https://CRAN.R-project.org/package=friendlycells),
 [FuelDeep3D](https://CRAN.R-project.org/package=FuelDeep3D),
 [funtimes](https://CRAN.R-project.org/package=funtimes),
 [HaploVar](https://CRAN.R-project.org/package=HaploVar),
@@ -144,6 +145,7 @@ The following R packages use `dbscan`:
 [SMORE](https://CRAN.R-project.org/package=SMORE),
 [smotefamily](https://CRAN.R-project.org/package=smotefamily),
 [snap](https://CRAN.R-project.org/package=snap),
+[spatialcluster](https://CRAN.R-project.org/package=spatialcluster),
 [spCF](https://CRAN.R-project.org/package=spCF),
 [spdep](https://CRAN.R-project.org/package=spdep),
 [specmine](https://CRAN.R-project.org/package=specmine),
@@ -177,7 +179,7 @@ install.packages("dbscan")
 ```
 
 **Current development version:** Install from
-[r-universe.](https://mhahsler.r-universe.dev/dbscan)
+[r-universe](https://mhahsler.r-universe.dev/dbscan) with
 
 ``` r
 
@@ -222,7 +224,7 @@ Visualize the resulting clustering (noise points are shown in black).
 
 ``` r
 
-pairs(x, col = db$cluster + 1L)
+clplot(x, cl = db$cluster, main = "DBSCAN clusters for Iris")
 ```
 
 ![](reference/figures/README-dbscan-1.png)
@@ -325,13 +327,14 @@ To cite package ‘dbscan’ in publications use:
 
 ## References
 
-Ankerst, Mihael, Markus M Breunig, Hans-Peter Kriegel, and Jörg Sander.
+Ankerst, Mihael, Markus M. Breunig, Hans-Peter Kriegel, and Jörg Sander.
 1999. “OPTICS: Ordering Points to Identify the Clustering Structure.”
-*ACM Sigmod Record* 28: 49–60. <https://doi.org/10.1145/304181.304187>.
+*ACM SIGMOD Record* (New York, NY, USA) 28 (2): 49–60.
+<https://doi.org/10.1145/304181.304187>.
 
-Breunig, Markus M, Hans-Peter Kriegel, Raymond T Ng, and Jörg Sander.
-2000. “LOF: Identifying Density-Based Local Outliers.” *ACM Int. Conf.
-On Management of Data* 29: 93–104.
+Breunig, Markus M., Hans-Peter Kriegel, Raymond T. Ng, and Jörg Sander.
+2000. “LOF: Identifying Density-Based Local Outliers.” *ACM SIGMOD
+Record* (New York, NY, USA) 29 (2): 93–104.
 <https://doi.org/10.1145/335191.335388>.
 
 Campello, Ricardo JGB, Davoud Moulavi, and Jörg Sander. 2013.
@@ -347,8 +350,8 @@ Discovery from Data (TKDD)* 10 (1): 5.
 
 Ertöz, Levent, Michael Steinbach, and Vipin Kumar. 2003. “Finding
 Clusters of Different Sizes, Shapes, and Densities in Noisy, High
-Dimensional Data.” In *Proceedings of the 2003 SIAM International
-Conference on Data Mining (SDM)*.
+Dimensional Data.” *Proceedings of the 2003 SIAM International
+Conference on Data Mining (SDM)*, 47–58.
 <https://doi.org/10.1137/1.9781611972733.5>.
 
 Ester, Martin, Hans-Peter Kriegel, Jörg Sander, Xiaowei Xu, et al. 1996.

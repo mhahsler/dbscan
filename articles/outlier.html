@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dbscan</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/dbscan_1.3.1/vignettes/outlier.Rmd" class="external-link"><code>vignettes/outlier.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/outlier.Rmd" class="external-link"><code>vignettes/outlier.Rmd</code></a></small>
       <div class="d-none name"><code>outlier.Rmd</code></div>
     </div>
 
@@ -101,24 +101,22 @@ can be illustrated; outlier labels are normally not available.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">regular</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">150</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0.30</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">150</span>, <span class="fl">0</span>, <span class="fl">0.30</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">150</span>,  <span class="fl">2</span>, <span class="fl">0.65</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">150</span>, <span class="fl">0</span>, <span class="fl">0.65</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0.30</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">150</span>, <span class="fl">0</span>, <span class="fl">0.30</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">100</span>,  <span class="fl">2</span>, <span class="fl">0.65</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">150</span>, <span class="fl">0</span>, <span class="fl">0.65</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in cbind(rnorm(100, -1, 0.3), rnorm(150, 0, 0.3)): number of rows of</span></span>
+<span><span class="co">#&gt; result is not a multiple of vector length (arg 1)</span></span>
+<span><span class="co">#&gt; Warning in cbind(rnorm(100, 2, 0.65), rnorm(150, 0, 0.65)): number of rows of</span></span>
+<span><span class="co">#&gt; result is not a multiple of vector length (arg 1)</span></span>
 <span><span class="va">outliers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.0</span>,  <span class="fl">2.4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span> <span class="fl">0.0</span>,  <span class="fl">2.9</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.5</span>,  <span class="fl">2.7</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5.0</span>,  <span class="fl">0.0</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.1</span>, <span class="op">-</span><span class="fl">2.3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.1</span>, <span class="op">-</span><span class="fl">2.8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.3</span>, <span class="op">-</span><span class="fl">3.1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.6</span>, <span class="op">-</span><span class="fl">2.4</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">regular</span>, <span class="va">outliers</span><span class="op">)</span></span>
 <span><span class="va">known_outlier</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">regular</span><span class="op">)</span></span>
+<span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, each <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">regular</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outliers</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">known_outlier</span>, <span class="fl">4</span>, <span class="fl">19</span><span class="op">)</span>,</span>
-<span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">known_outlier</span>, <span class="st">"red3"</span>, <span class="st">"grey35"</span><span class="op">)</span>,</span>
-<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  xlab <span class="op">=</span> <span class="st">"x1"</span>, ylab <span class="op">=</span> <span class="st">"x2"</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">"Example data"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">cl</span>, main <span class="op">=</span> <span class="st">"Example data"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="outlier_files/figure-html/data-1.png" class="r-plt" alt="" width="480"></p>
 <p>All methods in this vignette are distance based. Variables should
 therefore be on comparable scales. For measurements in different units,
@@ -175,7 +173,7 @@ for <code>point_density()</code>.</p>
 <code class="sourceCode R"><span><span class="va">frequency</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pointdensity.html">pointdensity</a></span><span class="op">(</span><span class="va">x</span>, eps <span class="op">=</span> <span class="fl">0.7</span>, type <span class="op">=</span> <span class="st">"frequency"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">frequency</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;    1.00   38.00   61.00   75.49  126.00  142.00</span></span>
+<span><span class="co">#&gt;    1.00   39.75   64.50   76.21  124.00  145.00</span></span>
 <span></span>
 <span><span class="co"># Reverse the sign so that larger values consistently mean more unusual.</span></span>
 <span><span class="va">density_score</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">frequency</span></span>
@@ -204,7 +202,7 @@ evidence of an outlier.</p>
 <code class="sourceCode R"><span><span class="va">lof_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lof.html">lof</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">lof_score</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;   0.897   0.999   1.062   1.263   1.195  12.124</span></span>
+<span><span class="co">#&gt;  0.8632  0.9981  1.0577  1.2883  1.2120 17.2268</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">lof_score</span>, main <span class="op">=</span> <span class="st">"Local Outlier Factor (minPts = 5)"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="outlier_files/figure-html/lof-1.png" class="r-plt" alt="" width="480"></p>
 <p><code>minPts</code> includes the observation itself and controls the
@@ -216,7 +214,7 @@ sometimes used as a screening rule, but its meaning changes with the
 data and <code>minPts</code>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">lof_score</span><span class="op">&gt;</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] 125 282 293 301 302 303 304 305 306 307 308</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1]  10 105 181 201 232 235 301 302 303 304 305 306 307 308</span></span></code></pre></div>
 <p>We see that more than the eight outliers reach a LOF score larger
 than 2.</p>
 </div>
@@ -232,7 +230,7 @@ in a dense part of the hierarchy.</p>
 <code class="sourceCode R"><span><span class="va">glosh_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/glosh.html">glosh</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">glosh_score</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;  0.0000  0.2340  0.5598  0.4848  0.6887  0.9833</span></span>
+<span><span class="co">#&gt;  0.0000  0.2130  0.5022  0.4525  0.6857  0.9842</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">glosh_score</span>, main <span class="op">=</span> <span class="st">"GLOSH (k = 5)"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="outlier_files/figure-html/glosh-1.png" class="r-plt" alt="" width="480"></p>
 <p><code><a href="../reference/glosh.html">glosh()</a></code> can also score an existing <code>hclust</code>
@@ -244,7 +242,7 @@ hierarchy.</p>
 <span><span class="va">glosh_from_hierarchy</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/glosh.html">glosh</a></span><span class="op">(</span><span class="va">hc</span>, k <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">glosh_from_hierarchy</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;  0.0000  0.3522  0.8119  0.6403  0.9273  0.9989</span></span>
+<span><span class="co">#&gt;  0.0000  0.3732  0.7210  0.6174  0.9516  0.9988</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">glosh_from_hierarchy</span>, main <span class="op">=</span> <span class="st">"GLOSH (single-link HC, k = 5)"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="outlier_files/figure-html/glosh-hclust-1.png" class="r-plt" alt="" width="480"></p>
 </div>
@@ -267,19 +265,19 @@ outliers.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">candidates</span></span>
 <span><span class="co">#&gt;   pointdensity LOF GLOSH</span></span>
-<span><span class="co">#&gt; 1          301 301   303</span></span>
-<span><span class="co">#&gt; 2          302 305   301</span></span>
-<span><span class="co">#&gt; 3          303 308   305</span></span>
-<span><span class="co">#&gt; 4          304 302   308</span></span>
-<span><span class="co">#&gt; 5          305 306   302</span></span>
-<span><span class="co">#&gt; 6          306 303   306</span></span>
-<span><span class="co">#&gt; 7          307 307   307</span></span>
-<span><span class="co">#&gt; 8          308 304   304</span></span>
+<span><span class="co">#&gt; 1          232 301   301</span></span>
+<span><span class="co">#&gt; 2          301 305   305</span></span>
+<span><span class="co">#&gt; 3          302 308   303</span></span>
+<span><span class="co">#&gt; 4          303 303   308</span></span>
+<span><span class="co">#&gt; 5          304 306   302</span></span>
+<span><span class="co">#&gt; 6          305 307   306</span></span>
+<span><span class="co">#&gt; 7          306 302   307</span></span>
+<span><span class="co">#&gt; 8          307 232   304</span></span>
 <span></span>
 <span><span class="co"># Evaluation is possible because this simulated example has labels.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">candidates</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">known_outlier</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; pointdensity          LOF        GLOSH </span></span>
-<span><span class="co">#&gt;            8            8            8</span></span></code></pre></div>
+<span><span class="co">#&gt;            7            7            8</span></span></code></pre></div>
 <p>For real data, useful alternatives include reviewing a manageable
 upper tail, choosing a threshold from labeled validation data, or
 selecting a cutoff based on the cost of investigation and false alarms.
@@ -300,22 +298,15 @@ ranking.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>noise <span class="op">=</span> <span class="va">db</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span>, <span class="va">known_outlier</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        known_outlier</span></span>
 <span><span class="co">#&gt; noise   FALSE TRUE</span></span>
-<span><span class="co">#&gt;   FALSE   300    0</span></span>
-<span><span class="co">#&gt;   TRUE      0    8</span></span>
+<span><span class="co">#&gt;   FALSE   299    0</span></span>
+<span><span class="co">#&gt;   TRUE      1    8</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  col <span class="op">=</span> <span class="va">db</span><span class="op">$</span><span class="va">cluster</span> <span class="op">+</span> <span class="fl">1L</span>,</span>
-<span>  pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">db</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span>, <span class="fl">4</span>, <span class="fl">19</span><span class="op">)</span>,</span>
-<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  xlab <span class="op">=</span> <span class="st">"x1"</span>, ylab <span class="op">=</span> <span class="st">"x2"</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">"DBSCAN noise points"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">db</span>, main <span class="op">=</span> <span class="st">"DBSCAN noise points"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="outlier_files/figure-html/dbscan-noise-1.png" class="r-plt" alt="" width="480"></p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">db</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 301 302 303 304 305 306 307 308</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 232 301 302 303 304 305 306 307 308</span></span></code></pre></div>
 <p>The noise points are marked by an x.</p>
 <p>A noise point may simply belong to a legitimate sparse group, and an
 unusual point near a cluster can be assigned as a border point. Use

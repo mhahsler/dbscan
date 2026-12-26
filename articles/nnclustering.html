@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dbscan</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/dbscan_1.3.1/vignettes/nnclustering.Rmd" class="external-link"><code>vignettes/nnclustering.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/nnclustering.Rmd" class="external-link"><code>vignettes/nnclustering.Rmd</code></a></small>
       <div class="d-none name"><code>nnclustering.Rmd</code></div>
     </div>
 
@@ -142,10 +142,10 @@ meaning from <code>eps</code> in <code><a href="../reference/dbscan.html">dbscan
 contains six irregularly-shaped groups together with noise and a
 sinusoidal structure that intersects the groups.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"DS3"</span><span class="op">)</span></span>
-<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">DS3</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"Dataset_1"</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">Dataset_1</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, cex <span class="op">=</span> <span class="fl">0.25</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="st">"DS3 data"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">Dataset_1</span><span class="op">$</span><span class="va">class</span><span class="op">)</span></span></code></pre></div>
 <p><img src="nnclustering_files/figure-html/data-1.png" class="r-plt" alt="" width="576"></p>
 <p>For numeric matrices and data frames, both functions use Euclidean
 distance and fast k-d tree nearest-neighbor search. Variable scales
@@ -163,12 +163,12 @@ list.</li>
 <li>Their neighborhoods share at least <code>kt</code> neighbors.</li>
 </ol>
 <p>Connected observations form clusters. Here we use neighborhoods of 20
-points and require 12 shared neighbors.</p>
+points and require 15 shared neighbors.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">jp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">jp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>clusters <span class="op">=</span> <span class="fu"><a href="../reference/ncluster.html">ncluster</a></span><span class="op">(</span><span class="va">jp</span><span class="op">)</span>, noise <span class="op">=</span> <span class="fu"><a href="../reference/ncluster.html">nnoise</a></span><span class="op">(</span><span class="va">jp</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; clusters    noise </span></span>
-<span><span class="co">#&gt;       43        0</span></span></code></pre></div>
+<span><span class="co">#&gt;       46        0</span></span></code></pre></div>
 <p>Cluster assignments are stored in <code>jp$cluster</code> in the same
 order as the rows of <code>x</code>. The result also records the
 algorithm name, distance metric, and parameters.</p>
@@ -180,9 +180,9 @@ algorithm name, distance metric, and parameters.</p>
 <span><span class="co">#&gt; [1] 20</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $kt</span></span>
-<span><span class="co">#&gt; [1] 12</span></span>
+<span><span class="co">#&gt; [1] 15</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">jp</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1 1 1 1 2 1</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1 1 1 1 1 1</span></span></code></pre></div>
 <p>The convenience function <code><a href="../reference/hullplot.html">clplot()</a></code> marks observations by
 cluster. It uses the first two columns when the data have more than two
 dimensions.</p>
@@ -202,7 +202,7 @@ edges from the shared-neighbor graph and can split clusters or create
 more small components. Decreasing <code>kt</code> adds edges and can
 merge clusters through chaining.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">jp_settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">12</span>, <span class="fl">14</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">jp_settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">18</span><span class="op">)</span></span>
 <span><span class="va">jp_fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span></span>
 <span>  <span class="va">jp_settings</span>,</span>
 <span>  <span class="kw">function</span><span class="op">(</span><span class="va">threshold</span><span class="op">)</span> <span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="va">threshold</span><span class="op">)</span></span>
@@ -218,9 +218,9 @@ merge clusters through chaining.</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;   kt clusters singleton_clusters</span></span>
-<span><span class="co">#&gt; 1 10       24                 18</span></span>
-<span><span class="co">#&gt; 2 12       43                 33</span></span>
-<span><span class="co">#&gt; 3 14      189                118</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 10       25                 17</span></span>
+<span><span class="co">#&gt; 2 15       46                 32</span></span>
+<span><span class="co">#&gt; 3 18      111                 52</span></span></code></pre></div>
 <p>The required range is <code>1 &lt;= kt &lt;= k</code>. A useful
 setting should preserve stable, meaningful components without
 fragmenting the data into many tiny clusters.</p>
@@ -233,33 +233,31 @@ graph:</p>
 <ol style="list-style-type: decimal">
 <li>Build <code>k</code>-nearest-neighbor lists and their
 shared-neighbor similarities.</li>
-<li>Retain mutual-neighbor relationships with similarity at least
-<code>eps</code>.</li>
+<li>Retain mutual-neighbor relationships when they share at least
+<code>eps</code> neighbors.</li>
 <li>Treat an observation as a core point if its SNN neighborhood
 contains at least <code>minPts</code> points.</li>
 <li>Join density-connected core points and optionally assign border
 points.</li>
 </ol>
-<p>For the example, two neighbors must share at least 7 of their 20
+<p>For the example, two neighbors must share at least 10 of their 20
 neighbors, and an observation needs a sufficiently dense SNN
-neighborhood of at least 16 points to become a core point.</p>
+neighborhood of at least 15 points to become a core point.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">snn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sNNclust.html">sNNclust</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">20</span>, eps <span class="op">=</span> <span class="fl">7</span>, minPts <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">snn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sNNclust.html">sNNclust</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">20</span>, eps <span class="op">=</span> <span class="fl">10</span>, minPts <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="va">snn</span></span>
-<span><span class="co">#&gt; SharedNN clustering for 8000 objects.</span></span>
-<span><span class="co">#&gt; Parameters: k = 20, eps = 7, minPts = 16, borderPoints = 1</span></span>
-<span><span class="co">#&gt; The clustering contains 10 cluster(s) and 187 noise points.</span></span>
+<span><span class="co">#&gt; SharedNN clustering for 925 objects.</span></span>
+<span><span class="co">#&gt; Parameters: k = 20, eps = 10, minPts = 15, borderPoints = 1</span></span>
+<span><span class="co">#&gt; The clustering contains 5 cluster(s) and 69 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;    0    1    2    3    4    5    6    7    8    9   10 </span></span>
-<span><span class="co">#&gt;  187 1812  740  998 1770  667 1666   76   49   20   15 </span></span>
+<span><span class="co">#&gt;   0   1   2   3   4   5 </span></span>
+<span><span class="co">#&gt;  69 203 206 210 213  24 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: cluster, type, param, metric</span></span></code></pre></div>
 <p>As with DBSCAN, positive integers are arbitrary cluster identifiers
 and <code>0</code> denotes noise.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">snn</span>, cex <span class="op">=</span> <span class="fl">0.25</span>, main <span class="op">=</span> <span class="st">"Shared nearest neighbor clustering"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in hullplot(x, cl = cl, col = col, pch = pch, cex = cex, main = main, :</span></span>
-<span><span class="co">#&gt; Not enough colors. Some colors will be reused.</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">snn</span>, cex <span class="op">=</span> <span class="fl">0.25</span>, main <span class="op">=</span> <span class="st">"Shared nearest neighbor clustering"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="nnclustering_files/figure-html/snn-plot-1.png" class="r-plt" alt="" width="576"></p>
 <p>The parameters control different parts of the algorithm:</p>
 <ul>
@@ -280,33 +278,6 @@ attain and generally produces more noise.</li>
 observations adjacent to a core cluster. Set it to <code>FALSE</code>
 for a core-points-only result analogous to DBSCAN*.</li>
 </ul>
-<p>Parameter effects interact, so inspect several nearby settings rather
-than selecting each value independently.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">snn_settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  eps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">9</span><span class="op">)</span>,</span>
-<span>  minPts <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">16</span>, <span class="fl">16</span>, <span class="fl">16</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">snn_fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">snn_settings</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu"><a href="../reference/sNNclust.html">sNNclust</a></span><span class="op">(</span></span>
-<span>    <span class="va">x</span>,</span>
-<span>    k <span class="op">=</span> <span class="fl">20</span>,</span>
-<span>    eps <span class="op">=</span> <span class="va">snn_settings</span><span class="op">$</span><span class="va">eps</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>,</span>
-<span>    minPts <span class="op">=</span> <span class="va">snn_settings</span><span class="op">$</span><span class="va">minPts</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span></span>
-<span>  <span class="va">snn_settings</span>,</span>
-<span>  clusters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">snn_fits</span>, <span class="va">ncluster</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  noise <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">snn_fits</span>, <span class="va">nnoise</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt;   eps minPts clusters noise</span></span>
-<span><span class="co">#&gt; 1   5     16       10   166</span></span>
-<span><span class="co">#&gt; 2   7     16       10   187</span></span>
-<span><span class="co">#&gt; 3   9     16       15   213</span></span></code></pre></div>
 <p>Cluster counts alone do not identify the best solution. Examine
 whether the important groups persist, whether points labeled as noise
 are plausible, and whether conclusions are stable under small parameter
@@ -319,18 +290,22 @@ changes.</p>
 especially helpful when comparing algorithms or parameter settings on a
 large data set. Compute at least the largest <code>k</code> that any
 later fit will need.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kNN.html">kNN</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">jp_from_nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">nn</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
-<span><span class="va">snn_from_nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sNNclust.html">sNNclust</a></span><span class="op">(</span><span class="va">nn</span>, k <span class="op">=</span> <span class="fl">20</span>, eps <span class="op">=</span> <span class="fl">7</span>, minPts <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>  jp_same <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">jp</span><span class="op">$</span><span class="va">cluster</span>, <span class="va">jp_from_nn</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span>,</span>
-<span>  snn_same <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">snn</span><span class="op">$</span><span class="va">cluster</span>, <span class="va">snn_from_nn</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt;  jp_same snn_same </span></span>
-<span><span class="co">#&gt;     TRUE     TRUE</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">nn</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Jarvis-Patrick clustering for 925 objects.</span></span>
+<span><span class="co">#&gt; Parameters: k = 20, kt = 15</span></span>
+<span><span class="co">#&gt; The clustering contains 46 cluster(s) and 0 noise points.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20 </span></span>
+<span><span class="co">#&gt; 205 209 213 213  21   1   1   1   1  11   1   1   1   3   2   4   1   1   1   1 </span></span>
+<span><span class="co">#&gt;  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38  39  40 </span></span>
+<span><span class="co">#&gt;   1   1   2   2   4   1   1   1   1   1   1   1   1   2   1   2   1   1   1   1 </span></span>
+<span><span class="co">#&gt;  41  42  43  44  45  46 </span></span>
+<span><span class="co">#&gt;   1   1   1   1   1   1 </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Available fields: cluster, type, metric, param</span></span></code></pre></div>
 <p>When the full stored neighborhood should be used, <code>k</code> may
 be omitted from <code><a href="../reference/jpclust.html">jpclust()</a></code> because it can be recovered from
 the <code>kNN</code> object. Keep <code>k</code> explicit when using
@@ -343,17 +318,17 @@ only the first part of a larger precomputed neighborhood.</p>
 shared-neighbor calculation. Its <code>shared</code> matrix gives the
 similarity between each observation and each of its <code>k</code>
 nearest neighbors.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shared_nn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sNN.html">sNN</a></span><span class="op">(</span><span class="va">nn</span>, k <span class="op">=</span> <span class="fl">20</span>, jp <span class="op">=</span> <span class="cn">TRUE</span>, sort <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">shared_nn</span></span>
-<span><span class="co">#&gt; shared-nearest neighbors for 8000 objects (k=20, kt=NULL).</span></span>
+<span><span class="co">#&gt; shared-nearest neighbors for 925 objects (k=20, kt=NULL).</span></span>
 <span><span class="co">#&gt; Available fields: dist, id, k, sort, metric, shared, sort_shared</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">shared_nn</span><span class="op">$</span><span class="va">shared</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;     0     2     3     4     5     6     7     8     9    10    11    12    13 </span></span>
-<span><span class="co">#&gt; 24250    20    56   204   592  1412  3094  5748  8748 11670 13902 15042 14862 </span></span>
-<span><span class="co">#&gt;    14    15    16    17    18    19    20 </span></span>
-<span><span class="co">#&gt; 13934 12872 11042  9236  7134  4646  1536</span></span></code></pre></div>
+<span><span class="co">#&gt;    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15 </span></span>
+<span><span class="co">#&gt; 2654    2   10   16   10   12    8   32   60  218  598 1150 1460 1706 1702 1440 </span></span>
+<span><span class="co">#&gt;   16   17   18   19   20 </span></span>
+<span><span class="co">#&gt; 1642 1766 1736 1612  666</span></span></code></pre></div>
 <p>Using <code>jp = TRUE</code> reproduces the mutual-neighbor
 similarity used internally by <code><a href="../reference/sNNclust.html">sNNclust()</a></code>. Use this
 distribution as a diagnostic when selecting a shared-neighbor threshold.
@@ -367,11 +342,10 @@ sets; see <code><a href="../reference/sNN.html">?sNN</a></code>.</p>
 <p>Both clustering functions also accept a <code>dist</code> object.
 This permits other distance measures, at the cost of storing all
 pairwise distances and giving up the fast k-d tree search.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">my_data</span>, method <span class="op">=</span> <span class="st">"manhattan"</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="va">x</span>, method <span class="op">=</span> <span class="st">"manhattan"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">jp_manhattan</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">d</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
-<span><span class="va">snn_manhattan</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sNNclust.html">sNNclust</a></span><span class="op">(</span><span class="va">d</span>, k <span class="op">=</span> <span class="fl">20</span>, eps <span class="op">=</span> <span class="fl">7</span>, minPts <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/jpclust.html">jpclust</a></span><span class="op">(</span><span class="va">d</span>, k <span class="op">=</span> <span class="fl">20</span>, kt <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
 <p>The distance matrix must be finite. Choose a distance measure,
 transformations, and scaling based on the meaning of the variables
 rather than solely on the resulting number of clusters.</p>

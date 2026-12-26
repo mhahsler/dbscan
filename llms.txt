@@ -34,7 +34,7 @@ includes:
   structure and cluster extraction methods ([Ankerst et al.
   1999](#ref-ankerst1999optics)).
 - **SNN Clustering**: Shared nearest neighbor clustering ([Ertöz et al.
-  2003](#ref-erdoz2003)).
+  2003](#ref-ertoz2003finding)).
 
 **Outlier Detection**
 
@@ -95,6 +95,7 @@ The following R packages use `dbscan`:
 [flowcluster](https://CRAN.R-project.org/package=flowcluster),
 [flownet](https://CRAN.R-project.org/package=flownet),
 [FORTLS](https://CRAN.R-project.org/package=FORTLS),
+[friendlycells](https://CRAN.R-project.org/package=friendlycells),
 [FuelDeep3D](https://CRAN.R-project.org/package=FuelDeep3D),
 [funtimes](https://CRAN.R-project.org/package=funtimes),
 [HaploVar](https://CRAN.R-project.org/package=HaploVar),
@@ -144,6 +145,7 @@ The following R packages use `dbscan`:
 [SMORE](https://CRAN.R-project.org/package=SMORE),
 [smotefamily](https://CRAN.R-project.org/package=smotefamily),
 [snap](https://CRAN.R-project.org/package=snap),
+[spatialcluster](https://CRAN.R-project.org/package=spatialcluster),
 [spCF](https://CRAN.R-project.org/package=spCF),
 [spdep](https://CRAN.R-project.org/package=spdep),
 [specmine](https://CRAN.R-project.org/package=specmine),
@@ -177,7 +179,7 @@ install.packages("dbscan")
 ```
 
 **Current development version:** Install from
-[r-universe.](https://mhahsler.r-universe.dev/dbscan)
+[r-universe](https://mhahsler.r-universe.dev/dbscan) with
 
 ``` r
 
@@ -222,7 +224,7 @@ Visualize the resulting clustering (noise points are shown in black).
 
 ``` r
 
-pairs(x, col = db$cluster + 1L)
+clplot(x, cl = db$cluster, main = "DBSCAN clusters for Iris")
 ```
 
 ![](reference/figures/README-dbscan-1.png)
@@ -325,13 +327,14 @@ To cite package ‘dbscan’ in publications use:
 
 ## References
 
-Ankerst, Mihael, Markus M Breunig, Hans-Peter Kriegel, and Jörg Sander.
+Ankerst, Mihael, Markus M. Breunig, Hans-Peter Kriegel, and Jörg Sander.
 1999. “OPTICS: Ordering Points to Identify the Clustering Structure.”
-*ACM Sigmod Record* 28: 49–60. <https://doi.org/10.1145/304181.304187>.
+*ACM SIGMOD Record* (New York, NY, USA) 28 (2): 49–60.
+<https://doi.org/10.1145/304181.304187>.
 
-Breunig, Markus M, Hans-Peter Kriegel, Raymond T Ng, and Jörg Sander.
-2000. “LOF: Identifying Density-Based Local Outliers.” *ACM Int. Conf.
-On Management of Data* 29: 93–104.
+Breunig, Markus M., Hans-Peter Kriegel, Raymond T. Ng, and Jörg Sander.
+2000. “LOF: Identifying Density-Based Local Outliers.” *ACM SIGMOD
+Record* (New York, NY, USA) 29 (2): 93–104.
 <https://doi.org/10.1145/335191.335388>.
 
 Campello, Ricardo JGB, Davoud Moulavi, and Jörg Sander. 2013.
@@ -347,8 +350,8 @@ Discovery from Data (TKDD)* 10 (1): 5.
 
 Ertöz, Levent, Michael Steinbach, and Vipin Kumar. 2003. “Finding
 Clusters of Different Sizes, Shapes, and Densities in Noisy, High
-Dimensional Data.” In *Proceedings of the 2003 SIAM International
-Conference on Data Mining (SDM)*.
+Dimensional Data.” *Proceedings of the 2003 SIAM International
+Conference on Data Mining (SDM)*, 47–58.
 <https://doi.org/10.1137/1.9781611972733.5>.
 
 Ester, Martin, Hans-Peter Kriegel, Jörg Sander, Xiaowei Xu, et al. 1996.
@@ -404,6 +407,10 @@ Ordering points to identify the clustering structure.
   [`as.reachability()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   [`print(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   : Reachability Plots and Distances in OPTICS Order
+- [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  : Core, Reachability, and Mutual Reachability Distances
 
 ### HDBSCAN
 
@@ -423,33 +430,22 @@ extraction of clusters from hierarchies.
   : Minimum Spanning Tree Hierarchies
 - [`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
   : Order in Which Prim's Algorithm Adds Objects to the MST
-
-### Core and Reachability Distances
-
-Core, reachability, and mutual reachability distances used by OPTICS and
-HDBSCAN.
-
 - [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   : Core, Reachability, and Mutual Reachability Distances
 
-### Leader Clustering
+### Other Clustering Methods
 
-Fast single-pass clustering with leaders and a fixed radius.
-
-- [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md)
-  [`predict(`*`<leader>`*`)`](https://michael.hahsler.net/dbscan/reference/leader.md)
-  : Leader Clustering
-
-### Shared Nearest Neighbor Clustering
-
-Clustering based on shared nearest neighbor graphs.
+Clustering based on shared nearest neighbors.
 
 - [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
   : Shared Nearest Neighbor Clustering
 - [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md)
   : Jarvis-Patrick Clustering
+- [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md)
+  [`predict(`*`<leader>`*`)`](https://michael.hahsler.net/dbscan/reference/leader.md)
+  : Leader Clustering
 
 ## Nearest Neighbor Search
 
@@ -485,12 +481,12 @@ nearest-neighbor graphs.
 Calculate local and hierarchical outlier scores and estimate local point
 density.
 
+- [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
+  : Calculate Local Density at Each Data Point
 - [`lof()`](https://michael.hahsler.net/dbscan/reference/lof.md) : Local
   Outlier Factor Score
 - [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md) :
   Global-Local Outlier Score from Hierarchies
-- [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
-  : Calculate Local Density at Each Data Point
 - [`kNNdist()`](https://michael.hahsler.net/dbscan/reference/kNNdist.md)
   [`kNNdistplot()`](https://michael.hahsler.net/dbscan/reference/kNNdist.md)
   : Calculate and Plot k-Nearest Neighbor Distances
@@ -500,9 +496,6 @@ density.
 Summarize, evaluate, and visualize clusterings, including reachability
 plots and cluster hierarchies.
 
-- [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
-  [`nnoise()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
-  : Number of Clusters, Noise Points, and Observations
 - [`dbcv()`](https://michael.hahsler.net/dbscan/reference/dbcv.md) :
   Density-Based Clustering Validation Index (DBCV)
 - [`hullplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
@@ -510,6 +503,9 @@ plots and cluster hierarchies.
   : Plot Clusters
 - [`as.dendrogram()`](https://michael.hahsler.net/dbscan/reference/dendrogram.md)
   : Coercions to Dendrogram
+- [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
+  [`nnoise()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
+  : Number of Clusters, Noise Points, and Observations
 
 ## Tidyverse Tidiers
 

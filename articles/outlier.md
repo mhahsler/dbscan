@@ -30,24 +30,22 @@ can be illustrated; outlier labels are normally not available.
 set.seed(4)
 
 regular <- rbind(
-  cbind(rnorm(150, -1, 0.30), rnorm(150, 0, 0.30)),
-  cbind(rnorm(150,  2, 0.65), rnorm(150, 0, 0.65))
+  cbind(rnorm(100, -1, 0.30), rnorm(150, 0, 0.30)),
+  cbind(rnorm(100,  2, 0.65), rnorm(150, 0, 0.65))
 )
+#> Warning in cbind(rnorm(100, -1, 0.3), rnorm(150, 0, 0.3)): number of rows of
+#> result is not a multiple of vector length (arg 1)
+#> Warning in cbind(rnorm(100, 2, 0.65), rnorm(150, 0, 0.65)): number of rows of
+#> result is not a multiple of vector length (arg 1)
 outliers <- rbind(
   c(-3.0,  2.4), c( 0.0,  2.9), c(4.5,  2.7), c(5.0,  0.0),
   c(-3.1, -2.3), c(-0.1, -2.8), c(2.3, -3.1), c(4.6, -2.4)
 )
 x <- rbind(regular, outliers)
 known_outlier <- seq_len(nrow(x)) > nrow(regular)
+cl <- c(rep(1:2, each = nrow(regular)/2), rep(0L, nrow(outliers)))
 
-plot(
-  x,
-  pch = ifelse(known_outlier, 4, 19),
-  col = ifelse(known_outlier, "red3", "grey35"),
-  asp = 1,
-  xlab = "x1", ylab = "x2",
-  main = "Example data"
-)
+clplot(x, cl = cl, main = "Example data")
 ```
 
 ![](outlier_files/figure-html/data-1.png)
@@ -115,7 +113,7 @@ use the found `eps` value for `point_density()`.
 frequency <- pointdensity(x, eps = 0.7, type = "frequency")
 summary(frequency)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>    1.00   38.00   61.00   75.49  126.00  142.00
+#>    1.00   39.75   64.50   76.21  124.00  145.00
 
 # Reverse the sign so that larger values consistently mean more unusual.
 density_score <- -frequency
@@ -148,7 +146,7 @@ density and stronger evidence of an outlier.
 lof_score <- lof(x, minPts = 5)
 summary(lof_score)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>   0.897   0.999   1.062   1.263   1.195  12.124
+#>  0.8632  0.9981  1.0577  1.2883  1.2120 17.2268
 plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 5)", asp = 1)
 ```
 
@@ -166,7 +164,7 @@ data and `minPts`.
 ``` r
 
 which(lof_score> 2)
-#>  [1] 125 282 293 301 302 303 304 305 306 307 308
+#>  [1]  10 105 181 201 232 235 301 302 303 304 305 306 307 308
 ```
 
 We see that more than the eight outliers reach a LOF score larger than
@@ -185,7 +183,7 @@ dense part of the hierarchy.
 glosh_score <- glosh(x, k = 5)
 summary(glosh_score)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.0000  0.2340  0.5598  0.4848  0.6887  0.9833
+#>  0.0000  0.2130  0.5022  0.4525  0.6857  0.9842
 plot_scores(x, glosh_score, main = "GLOSH (k = 5)")
 ```
 
@@ -202,7 +200,7 @@ hc <- hclust(dist(x), method = "single")
 glosh_from_hierarchy <- glosh(hc, k = 5)
 summary(glosh_from_hierarchy)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#>  0.0000  0.3522  0.8119  0.6403  0.9273  0.9989
+#>  0.0000  0.3732  0.7210  0.6174  0.9516  0.9988
 plot_scores(x, glosh_from_hierarchy, main = "GLOSH (single-link HC, k = 5)")
 ```
 
@@ -226,19 +224,19 @@ candidates <- data.frame(
 )
 candidates
 #>   pointdensity LOF GLOSH
-#> 1          301 301   303
-#> 2          302 305   301
-#> 3          303 308   305
-#> 4          304 302   308
-#> 5          305 306   302
-#> 6          306 303   306
-#> 7          307 307   307
-#> 8          308 304   304
+#> 1          232 301   301
+#> 2          301 305   305
+#> 3          302 308   303
+#> 4          303 303   308
+#> 5          304 306   302
+#> 6          305 307   306
+#> 7          306 302   307
+#> 8          307 232   304
 
 # Evaluation is possible because this simulated example has labels.
 sapply(candidates, function(i) sum(known_outlier[i]))
 #> pointdensity          LOF        GLOSH 
-#>            8            8            8
+#>            7            7            8
 ```
 
 For real data, useful alternatives include reviewing a manageable upper
@@ -261,17 +259,10 @@ db <- dbscan(x, eps = 0.7, minPts = 5, borderPoints = TRUE)
 table(noise = db$cluster == 0, known_outlier)
 #>        known_outlier
 #> noise   FALSE TRUE
-#>   FALSE   300    0
-#>   TRUE      0    8
+#>   FALSE   299    0
+#>   TRUE      1    8
 
-plot(
-  x,
-  col = db$cluster + 1L,
-  pch = ifelse(db$cluster == 0, 4, 19),
-  asp = 1,
-  xlab = "x1", ylab = "x2",
-  main = "DBSCAN noise points"
-)
+clplot(x, db, main = "DBSCAN noise points")
 ```
 
 ![](outlier_files/figure-html/dbscan-noise-1.png)
@@ -280,7 +271,7 @@ plot(
 
 
 which(db$cluster == 0)
-#> [1] 301 302 303 304 305 306 307 308
+#> [1] 232 301 302 303 304 305 306 307 308
 ```
 
 The noise points are marked by an x.

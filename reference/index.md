@@ -31,6 +31,10 @@ Ordering points to identify the clustering structure.
   [`as.reachability()`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   [`print(`*`<reachability>`*`)`](https://michael.hahsler.net/dbscan/reference/reachability.md)
   : Reachability Plots and Distances in OPTICS Order
+- [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
+  : Core, Reachability, and Mutual Reachability Distances
 
 ### HDBSCAN
 
@@ -50,33 +54,22 @@ extraction of clusters from hierarchies.
   : Minimum Spanning Tree Hierarchies
 - [`mst_order()`](https://michael.hahsler.net/dbscan/reference/mst_order.md)
   : Order in Which Prim's Algorithm Adds Objects to the MST
-
-### Core and Reachability Distances
-
-Core, reachability, and mutual reachability distances used by OPTICS and
-HDBSCAN.
-
 - [`coredist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   [`mrdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   [`reachdist()`](https://michael.hahsler.net/dbscan/reference/coredist.md)
   : Core, Reachability, and Mutual Reachability Distances
 
-### Leader Clustering
+### Other Clustering Methods
 
-Fast single-pass clustering with leaders and a fixed radius.
-
-- [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md)
-  [`predict(`*`<leader>`*`)`](https://michael.hahsler.net/dbscan/reference/leader.md)
-  : Leader Clustering
-
-### Shared Nearest Neighbor Clustering
-
-Clustering based on shared nearest neighbor graphs.
+Clustering based on shared nearest neighbors.
 
 - [`sNNclust()`](https://michael.hahsler.net/dbscan/reference/sNNclust.md)
   : Shared Nearest Neighbor Clustering
 - [`jpclust()`](https://michael.hahsler.net/dbscan/reference/jpclust.md)
   : Jarvis-Patrick Clustering
+- [`leader()`](https://michael.hahsler.net/dbscan/reference/leader.md)
+  [`predict(`*`<leader>`*`)`](https://michael.hahsler.net/dbscan/reference/leader.md)
+  : Leader Clustering
 
 ## Nearest Neighbor Search
 
@@ -112,12 +105,12 @@ nearest-neighbor graphs.
 Calculate local and hierarchical outlier scores and estimate local point
 density.
 
+- [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
+  : Calculate Local Density at Each Data Point
 - [`lof()`](https://michael.hahsler.net/dbscan/reference/lof.md) : Local
   Outlier Factor Score
 - [`glosh()`](https://michael.hahsler.net/dbscan/reference/glosh.md) :
   Global-Local Outlier Score from Hierarchies
-- [`pointdensity()`](https://michael.hahsler.net/dbscan/reference/pointdensity.md)
-  : Calculate Local Density at Each Data Point
 - [`kNNdist()`](https://michael.hahsler.net/dbscan/reference/kNNdist.md)
   [`kNNdistplot()`](https://michael.hahsler.net/dbscan/reference/kNNdist.md)
   : Calculate and Plot k-Nearest Neighbor Distances
@@ -127,9 +120,6 @@ density.
 Summarize, evaluate, and visualize clusterings, including reachability
 plots and cluster hierarchies.
 
-- [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
-  [`nnoise()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
-  : Number of Clusters, Noise Points, and Observations
 - [`dbcv()`](https://michael.hahsler.net/dbscan/reference/dbcv.md) :
   Density-Based Clustering Validation Index (DBCV)
 - [`hullplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
@@ -137,6 +127,9 @@ plots and cluster hierarchies.
   : Plot Clusters
 - [`as.dendrogram()`](https://michael.hahsler.net/dbscan/reference/dendrogram.md)
   : Coercions to Dendrogram
+- [`ncluster()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
+  [`nnoise()`](https://michael.hahsler.net/dbscan/reference/ncluster.md)
+  : Number of Clusters, Noise Points, and Observations
 
 ## Tidyverse Tidiers
 

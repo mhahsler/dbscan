@@ -9,6 +9,11 @@ pkg <- 'dbscan'
 
 source("https://raw.githubusercontent.com/mhahsler/pkg_helpers/main/pkg_helpers.R")
 pkg_title(pkg, anaconda = "r-dbscan", stackoverflow = "dbscan%2br")
+
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
 ```
 
 ## Introduction
@@ -57,49 +62,51 @@ pkg_install(pkg)
 
 ## Usage
 
-Load the package and use the numeric variables in the iris dataset
-```{r}
+Load the package and use the scaled numeric variables in the iris dataset
+```{r data}
 library("dbscan")
 
 data("iris")
-x <- as.matrix(iris[, 1:4])
+x <- scale(iris[, 1:4])
 ```
 
-DBSCAN
-```{r}
-db <- dbscan(x, eps = .42, minPts = 5)
+### DBSCAN
+
+```{r dbscan}
+db <- dbscan(x, eps = 1.0, minPts = 5)
 db
 ```
 
 Visualize the resulting clustering (noise points are shown in black).
-```{r dbscan}
+```{r dbscan_plot, fig.width = 5}
 clplot(x, cl = db$cluster, main = "DBSCAN clusters for Iris")
 ```
 
 
-OPTICS
-```{r}
+### OPTICS
+
+```{r optics}
 opt <- optics(x, minPts = 5)
 opt
 ```
 
 Extract DBSCAN-like clustering from OPTICS 
 and create a reachability plot (extracted DBSCAN clusters at eps_cl=.4 are colored)
-```{r OPTICS_extractDBSCAN, fig.height=3}
+```{r OPTICS_extractDBSCAN, fig.height = 3}
 opt <- extractDBSCAN(opt, eps_cl = .4)
 plot(opt, type = "h")
 ```
 
-HDBSCAN
+### HDBSCAN
 
-```{r}
+```{r hdbscan}
 hdb <- hdbscan(x, minPts = 5)
 hdb
 ```
 
 Visualize the hierarchical clustering as a simplified tree. HDBSCAN finds 2 stable clusters.
 
-```{r hdbscan, fig.height=4}
+```{r plot_hdbscan}
 plot(hdb, show_flat = TRUE)
 ```
 

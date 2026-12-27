@@ -11,7 +11,12 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 5,
+  fig.height = 4
+)
 ```
 
 The **dbscan** package [@hahsler2019dbscan] provides `tidy()`, `augment()`, and `glance()` methods
@@ -24,8 +29,8 @@ Load the packages and prepare the numeric variables from the iris data:
 library(dbscan)
 library(tidyverse)
 
-x <- iris[, 1:4]
-db <- x %>% dbscan(eps = .42, minPts = 5)
+x <- iris[, 1:4] %>% scale()
+db <- x %>% dbscan(eps = 1.0, minPts = 5)
 ```
 
 Get cluster statistics as a tibble:

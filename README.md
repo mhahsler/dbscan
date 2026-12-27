@@ -191,31 +191,31 @@ install.packages("dbscan",
 
 ## Usage
 
-Load the package and use the numeric variables in the iris dataset
+Load the package and use the scaled numeric variables in the iris
+dataset
 
 ``` r
 library("dbscan")
 
 data("iris")
-x <- as.matrix(iris[, 1:4])
+x <- scale(iris[, 1:4])
 ```
 
-DBSCAN
+### DBSCAN
 
 ``` r
-db <- dbscan(x, eps = 0.42, minPts = 5)
+db <- dbscan(x, eps = 1, minPts = 5)
 db
+#> DBSCAN clustering for 150 objects.
+#> Parameters: eps = 1, minPts = 5
+#> Using euclidean distances and borderpoints = TRUE
+#> The clustering contains 2 cluster(s) and 3 noise points.
+#> 
+#>  0  1  2 
+#>  3 49 98 
+#> 
+#> Available fields: cluster, eps, minPts, metric, borderPoints
 ```
-
-    ## DBSCAN clustering for 150 objects.
-    ## Parameters: eps = 0.42, minPts = 5
-    ## Using euclidean distances and borderpoints = TRUE
-    ## The clustering contains 3 cluster(s) and 29 noise points.
-    ## 
-    ##  0  1  2  3 
-    ## 29 48 37 36 
-    ## 
-    ## Available fields: cluster, eps, minPts, metric, borderPoints
 
 Visualize the resulting clustering (noise points are shown in black).
 
@@ -223,19 +223,18 @@ Visualize the resulting clustering (noise points are shown in black).
 clplot(x, cl = db$cluster, main = "DBSCAN clusters for Iris")
 ```
 
-![](man/figures/README-dbscan-1.png)<!-- -->
+![](man/figures/README-dbscan_plot-1.png)<!-- -->
 
-OPTICS
+### OPTICS
 
 ``` r
 opt <- optics(x, minPts = 5)
 opt
+#> OPTICS ordering/clustering for 150 objects.
+#> Parameters: minPts = 5, eps = Inf, eps_cl = NA, xi = NA
+#> Available fields: order, reachdist, coredist, predecessor, minPts, eps,
+#>                   eps_cl, xi
 ```
-
-    ## OPTICS ordering/clustering for 150 objects.
-    ## Parameters: minPts = 5, eps = Inf, eps_cl = NA, xi = NA
-    ## Available fields: order, reachdist, coredist, predecessor, minPts, eps,
-    ##                   eps_cl, xi
 
 Extract DBSCAN-like clustering from OPTICS and create a reachability
 plot (extracted DBSCAN clusters at eps_cl=.4 are colored)
@@ -247,22 +246,21 @@ plot(opt, type = "h")
 
 ![](man/figures/README-OPTICS_extractDBSCAN-1.png)<!-- -->
 
-HDBSCAN
+### HDBSCAN
 
 ``` r
 hdb <- hdbscan(x, minPts = 5)
 hdb
+#> HDBSCAN clustering for 150 objects.
+#> Parameters: minPts = 5
+#> The clustering contains 2 cluster(s) and 2 noise points.
+#> 
+#>  0  1  2 
+#>  2 50 98 
+#> 
+#> Available fields: cluster, minPts, coredist, cluster_scores,
+#>                   membership_prob, outlier_scores, hc
 ```
-
-    ## HDBSCAN clustering for 150 objects.
-    ## Parameters: minPts = 5
-    ## The clustering contains 2 cluster(s) and 0 noise points.
-    ## 
-    ##   1   2 
-    ##  50 100 
-    ## 
-    ## Available fields: cluster, minPts, coredist, cluster_scores,
-    ##                   membership_prob, outlier_scores, hc
 
 Visualize the hierarchical clustering as a simplified tree. HDBSCAN
 finds 2 stable clusters.
@@ -271,7 +269,7 @@ finds 2 stable clusters.
 plot(hdb, show_flat = TRUE)
 ```
 
-![](man/figures/README-hdbscan-1.png)<!-- -->
+![](man/figures/README-plot_hdbscan-1.png)<!-- -->
 
 ## Additional guides
 

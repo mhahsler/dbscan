@@ -16,7 +16,7 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.width = 6,
+  fig.width = 4,
   fig.height = 4
 )
 library(dbscan)
@@ -44,7 +44,7 @@ We create two groups with different densities and add eight unusual points.
 The labels are retained only so that the behavior of the methods can be
 illustrated; outlier labels are normally not available.
 
-```{r data, fig.height = 6, fig.width=5}
+```{r data}
 set.seed(4)
 
 regular <- rbind(
@@ -118,7 +118,7 @@ explode. We then use the found `eps` value for `point_density()`.
 
 
 
-```{r point-density, fig.height = 6, fig.width=5}
+```{r point-density}
 frequency <- pointdensity(x, eps = 0.7, type = "frequency")
 summary(frequency)
 
@@ -143,7 +143,7 @@ its nearest neighbors. Values near 1 mean that an observation has density
 similar to its neighbors. Values substantially larger than 1 indicate a lower
 local density and stronger evidence of an outlier.
 
-```{r lof, fig.height = 6, fig.width=5}
+```{r lof}
 lof_score <- lof(x, minPts = 5)
 summary(lof_score)
 plot_scores(x, lof_score, main = "Local Outlier Factor (minPts = 5)", asp = 1)
@@ -169,7 +169,7 @@ levels (related to HDBSCAN) rather than one fixed neighborhood comparison. Score
 indicate stronger outlier evidence, while scores close to 0 indicate points
 that persist in a dense part of the hierarchy.
 
-```{r glosh, fig.height = 6, fig.width=5}
+```{r glosh}
 glosh_score <- glosh(x, k = 5)
 summary(glosh_score)
 plot_scores(x, glosh_score, main = "GLOSH (k = 5)")
@@ -179,7 +179,7 @@ plot_scores(x, glosh_score, main = "GLOSH (k = 5)")
 hierarchies to be explored, although the resulting scores depend on the
 linkage used to construct that hierarchy.
 
-```{r glosh-hclust, fig.height = 6, fig.width=5}
+```{r glosh-hclust}
 hc <- hclust(dist(x), method = "single")
 glosh_from_hierarchy <- glosh(hc, k = 5)
 summary(glosh_from_hierarchy)
@@ -222,7 +222,7 @@ These *noise points* are often useful outlier
 candidates, but the label is a consequence of the chosen `eps` and `minPts` and
 provides no ranking.
 
-```{r dbscan-noise, fig.height = 6, fig.width=5}
+```{r dbscan-noise}
 db <- dbscan(x, eps = 0.7, minPts = 5, borderPoints = TRUE)
 table(noise = db$cluster == 0, known_outlier)
 

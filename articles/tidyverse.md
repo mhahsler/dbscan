@@ -17,8 +17,8 @@ Load the packages and prepare the numeric variables from the iris data:
 library(dbscan)
 library(tidyverse)
 
-x <- iris[, 1:4]
-db <- x %>% dbscan(eps = .42, minPts = 5)
+x <- iris[, 1:4] %>% scale()
+db <- x %>% dbscan(eps = 1.0, minPts = 5)
 ```
 
 Get cluster statistics as a tibble:
@@ -26,13 +26,12 @@ Get cluster statistics as a tibble:
 ``` r
 
 tidy(db)
-#> # A tibble: 4 × 3
+#> # A tibble: 3 × 3
 #>   cluster  size noise
 #>   <fct>   <int> <lgl>
-#> 1 0          29 TRUE 
-#> 2 1          48 FALSE
-#> 3 2          37 FALSE
-#> 4 3          36 FALSE
+#> 1 0           3 TRUE 
+#> 2 1          49 FALSE
+#> 3 2          98 FALSE
 ```
 
 The tidier
@@ -46,16 +45,16 @@ augment(db, x)
 #> # A tibble: 150 × 6
 #>    Sepal.Length Sepal.Width Petal.Length Petal.Width .cluster noise
 #>           <dbl>       <dbl>        <dbl>       <dbl> <fct>    <lgl>
-#>  1          5.1         3.5          1.4         0.2 1        FALSE
-#>  2          4.9         3            1.4         0.2 1        FALSE
-#>  3          4.7         3.2          1.3         0.2 1        FALSE
-#>  4          4.6         3.1          1.5         0.2 1        FALSE
-#>  5          5           3.6          1.4         0.2 1        FALSE
-#>  6          5.4         3.9          1.7         0.4 1        FALSE
-#>  7          4.6         3.4          1.4         0.3 1        FALSE
-#>  8          5           3.4          1.5         0.2 1        FALSE
-#>  9          4.4         2.9          1.4         0.2 1        FALSE
-#> 10          4.9         3.1          1.5         0.1 1        FALSE
+#>  1       -0.898      1.02          -1.34       -1.31 1        FALSE
+#>  2       -1.14      -0.132         -1.34       -1.31 1        FALSE
+#>  3       -1.38       0.327         -1.39       -1.31 1        FALSE
+#>  4       -1.50       0.0979        -1.28       -1.31 1        FALSE
+#>  5       -1.02       1.25          -1.34       -1.31 1        FALSE
+#>  6       -0.535      1.93          -1.17       -1.05 1        FALSE
+#>  7       -1.50       0.786         -1.34       -1.18 1        FALSE
+#>  8       -1.02       0.786         -1.28       -1.31 1        FALSE
+#>  9       -1.74      -0.361         -1.34       -1.31 1        FALSE
+#> 10       -1.14       0.0979        -1.28       -1.44 1        FALSE
 #> # ℹ 140 more rows
 ```
 

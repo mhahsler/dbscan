@@ -91,15 +91,23 @@ be a better choice.</p>
 <div class="section level2">
 <h2 id="a-first-clustering">A first clustering<a class="anchor" aria-label="anchor" href="#a-first-clustering"></a>
 </h2>
-<p>We use the two-dimensional <code>moons</code> data included in the
-package. Each row is an observation and each column is a numeric
-feature.</p>
+<p>We use the four-dimensional <code>iris</code> data. Each row is an
+observation and each column is a numeric feature.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"moons"</span><span class="op">)</span></span>
-<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">moons</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="st">"Moons data"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/data-1.png" class="r-plt" alt="" width="576"></p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"iris"</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span>,<span class="op">-</span><span class="fl">5</span><span class="op">]</span></span>
+<span><span class="va">species</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">iris</span><span class="op">[</span>,<span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<p>DBSCAN uses Euclidean distance, so the scale of the variables
+matters. A variable measured in large units can otherwise dominate the
+distance calculation. Standardizing is often appropriate when features
+use different units.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/hullplot.html">clplot()</a></code> automatically projects the data onto two
+dimensions using principal components analysis (PCA).</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">species</span>, main <span class="op">=</span> <span class="st">"Iris data"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="dbscan_files/figure-html/data_plot-1.png" class="r-plt" alt="" width="384"></p>
 <p>DBSCAN needs two parameters:</p>
 <ul>
 <li>
@@ -108,70 +116,28 @@ feature.</p>
 <code>minPts</code> is the minimum number of points, including the
 point itself, needed to form a dense region.</li>
 </ul>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dbscan.html">dbscan</a></span><span class="op">(</span><span class="va">x</span>, eps <span class="op">=</span> <span class="fl">0.45</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dbscan.html">dbscan</a></span><span class="op">(</span><span class="va">x</span>, eps <span class="op">=</span> <span class="fl">0.8</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">cl</span></span>
-<span><span class="co">#&gt; DBSCAN clustering for 100 objects.</span></span>
-<span><span class="co">#&gt; Parameters: eps = 0.45, minPts = 5</span></span>
+<span><span class="co">#&gt; DBSCAN clustering for 150 objects.</span></span>
+<span><span class="co">#&gt; Parameters: eps = 0.8, minPts = 5</span></span>
 <span><span class="co">#&gt; Using euclidean distances and borderpoints = TRUE</span></span>
-<span><span class="co">#&gt; The clustering contains 3 cluster(s) and 0 noise points.</span></span>
+<span><span class="co">#&gt; The clustering contains 2 cluster(s) and 4 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  1  2  3 </span></span>
-<span><span class="co">#&gt; 50 25 25 </span></span>
+<span><span class="co">#&gt;  0  1  2 </span></span>
+<span><span class="co">#&gt;  4 49 97 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: cluster, eps, minPts, metric, borderPoints</span></span></code></pre></div>
 <p>The cluster assignment for each observation is stored in
 <code>cl$cluster</code>. Positive integers are cluster labels and
 <code>0</code> denotes noise. Cluster numbers are identifiers only;
 their numeric order has no meaning.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  1  2  3 </span></span>
-<span><span class="co">#&gt; 50 25 25</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1 1 1 1 1 1</span></span></code></pre></div>
-<p>The labels can be added to the original data or used directly for
-plotting.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">clustered</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">moons</span>, cluster <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">clustered</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             X          Y cluster</span></span>
-<span><span class="co">#&gt; 1 -0.41520756  1.0357347       1</span></span>
-<span><span class="co">#&gt; 2  0.05878098  0.3043343       1</span></span>
-<span><span class="co">#&gt; 3  1.10937860 -0.5097378       1</span></span>
-<span><span class="co">#&gt; 4  1.54094828 -0.4275496       1</span></span>
-<span><span class="co">#&gt; 5  0.92909498 -0.5323878       1</span></span>
-<span><span class="co">#&gt; 6 -0.86932470  0.5471548       1</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  col <span class="op">=</span> <span class="va">cl</span><span class="op">$</span><span class="va">cluster</span> <span class="op">+</span> <span class="fl">1L</span>,</span>
-<span>  pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span>, <span class="fl">4</span>, <span class="fl">19</span><span class="op">)</span>,</span>
-<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  xlab <span class="op">=</span> <span class="st">"X"</span>,</span>
-<span>  ylab <span class="op">=</span> <span class="st">"Y"</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">"DBSCAN clustering"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/plot-dbscan-1.png" class="r-plt" alt="" width="576"></p>
-<p>With the default R palette, noise is black because its cluster label
-is zero.</p>
-</div>
-<div class="section level2">
-<h2 id="prepare-your-own-data">Prepare your own data<a class="anchor" aria-label="anchor" href="#prepare-your-own-data"></a>
-</h2>
-<p>For the fast default search, supply a numeric matrix or data frame
-without missing or infinite values. DBSCAN uses Euclidean distance, so
-the scale of the variables matters. A variable measured in large units
-can otherwise dominate the distance calculation. Standardizing is often
-appropriate when features use different units:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1 1 1 1 1 1</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">my_data</span><span class="op">)</span></span></code></pre></div>
-<p>Whether scaling is appropriate depends on the meaning of the
-variables. Do not include identifiers, labels, or unordered factors as
-numeric features. For a non-Euclidean distance, calculate a
-<code>dist</code> object first and pass it to <code><a href="../reference/dbscan.html">dbscan()</a></code>;
-this does not use the fast k-d tree search.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">cl</span>, main <span class="op">=</span> <span class="st">"DBSCAN clustering"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="dbscan_files/figure-html/plot-dbscan-1.png" class="r-plt" alt="" width="384"></p>
 </div>
 <div class="section level2">
 <h2 id="the-dbscan-algorithm">The DBSCAN algorithm<a class="anchor" aria-label="anchor" href="#the-dbscan-algorithm"></a>
@@ -227,13 +193,13 @@ begin to increase rapidly.</li>
 because a DBSCAN neighborhood also counts the point itself.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kNNdist.html">kNNdistplot</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0.45</span>, col <span class="op">=</span> <span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/knn-distance-1.png" class="r-plt" alt="" width="576"></p>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0.8</span>, col <span class="op">=</span> <span class="fl">2</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<p><img src="dbscan_files/figure-html/knn-distance-1.png" class="r-plt" alt="" width="384"></p>
 <p>The bend is a guide rather than an automatic rule. Refit the model
 with a few nearby values and check whether the important structure is
 stable:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.40</span>, <span class="fl">0.45</span>, <span class="fl">0.50</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">settings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">1.0</span><span class="op">)</span></span>
 <span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span></span>
 <span>  <span class="va">settings</span>,</span>
 <span>  <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="fu"><a href="../reference/dbscan.html">dbscan</a></span><span class="op">(</span><span class="va">x</span>, eps <span class="op">=</span> <span class="va">e</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
@@ -244,10 +210,10 @@ stable:</p>
 <span>  clusters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">fits</span>, <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  noise <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">fits</span>, <span class="kw">function</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;    eps clusters noise</span></span>
-<span><span class="co">#&gt; 1 0.40        4     0</span></span>
-<span><span class="co">#&gt; 2 0.45        3     0</span></span>
-<span><span class="co">#&gt; 3 0.50        3     0</span></span></code></pre></div>
+<span><span class="co">#&gt;   eps clusters noise</span></span>
+<span><span class="co">#&gt; 1 0.6        2    26</span></span>
+<span><span class="co">#&gt; 2 0.8        2     4</span></span>
+<span><span class="co">#&gt; 3 1.0        2     3</span></span></code></pre></div>
 <p>Increasing <code>eps</code> tends to merge clusters and label fewer
 points as noise. Increasing <code>minPts</code> makes the density
 requirement stricter. Domain knowledge and the intended use of the
@@ -262,16 +228,15 @@ non-noise training point within <code>eps</code>. If no such point
 exists, it is assigned to noise.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">new_points</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.0</span>, <span class="fl">0.0</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.0</span>, <span class="fl">2.0</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.0</span>, <span class="fl">4.0</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.1</span>, <span class="op">-</span><span class="fl">1.5</span>, <span class="op">-</span><span class="fl">1.5</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="op">-</span><span class="fl">0.0</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">10.0</span>, <span class="op">-</span><span class="fl">10.0</span>, <span class="op">-</span><span class="fl">10.0</span>, <span class="op">-</span><span class="fl">10.0</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">cl</span>, newdata <span class="op">=</span> <span class="va">new_points</span>, data <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1 2 0</span></span></code></pre></div>
-<p>When training data were transformed, apply the same transformation to
-new observations before prediction. Also keep the original training
-matrix: it is required by <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>.</p>
+<p>Note that the data was transformed, so the new points are in the
+transformed space.</p>
 </div>
 <div class="section level2">
 <h2 id="when-dbscan-is-not-the-best-starting-point">When DBSCAN is not the best starting point<a class="anchor" aria-label="anchor" href="#when-dbscan-is-not-the-best-starting-point"></a>
@@ -309,43 +274,32 @@ extracts stable clusters from a density hierarchy:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hdb</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hdbscan.html">hdbscan</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">hdb</span></span>
-<span><span class="co">#&gt; HDBSCAN clustering for 100 objects.</span></span>
+<span><span class="co">#&gt; HDBSCAN clustering for 150 objects.</span></span>
 <span><span class="co">#&gt; Parameters: minPts = 5</span></span>
-<span><span class="co">#&gt; The clustering contains 3 cluster(s) and 0 noise points.</span></span>
+<span><span class="co">#&gt; The clustering contains 2 cluster(s) and 2 noise points.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  1  2  3 </span></span>
-<span><span class="co">#&gt; 50 25 25 </span></span>
+<span><span class="co">#&gt;  0  1  2 </span></span>
+<span><span class="co">#&gt;  2 50 98 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Available fields: cluster, minPts, coredist, cluster_scores,</span></span>
 <span><span class="co">#&gt;                   membership_prob, outlier_scores, hc</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  col <span class="op">=</span> <span class="va">hdb</span><span class="op">$</span><span class="va">cluster</span> <span class="op">+</span> <span class="fl">1L</span>,</span>
-<span>  pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">hdb</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span>, <span class="fl">4</span>, <span class="fl">19</span><span class="op">)</span>,</span>
-<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  main <span class="op">=</span> <span class="st">"HDBSCAN clustering"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/hdbscan-1.png" class="r-plt" alt="" width="576"></p>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">hdb</span>, show_flat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">hdb</span>, main <span class="op">=</span> <span class="st">"HDBSCAN clustering"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="dbscan_files/figure-html/hdbscan-1.png" class="r-plt" alt="" width="49%"><img src="dbscan_files/figure-html/hdbscan-2.png" class="r-plt" alt="" width="49%"></p>
 <p>The HDBSCAN result also contains membership strengths, outlier
-scores, and a cluster hierarchy. See
-<code><a href="../articles/hdbscan.html">vignette("hdbscan", package = "dbscan")</a></code> for a more detailed
-introduction.</p>
+scores, and a cluster hierarchy.</p>
 <p>OPTICS creates an ordering whose reachability plot exposes clustering
 structure. Valleys in the plot correspond to dense groups. A DBSCAN-like
 clustering can then be extracted at different thresholds without
 rerunning OPTICS.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">optics</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt</span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/optics-1.png" class="r-plt" alt="" width="576"></p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">opt</span><span class="op">)</span></span>
+<span></span>
 <span><span class="va">opt_cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">extractDBSCAN</a></span><span class="op">(</span><span class="va">opt</span>, eps_cl <span class="op">=</span> <span class="fl">0.45</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">opt_cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  1  2  3 </span></span>
-<span><span class="co">#&gt; 50 25 25</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">opt_cl</span><span class="op">)</span></span></code></pre></div>
+<p><img src="dbscan_files/figure-html/optics-1.png" class="r-plt" alt="" width="49%"><img src="dbscan_files/figure-html/optics-2.png" class="r-plt" alt="" width="49%"></p>
 </div>
 <div class="section level2">
 <h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>

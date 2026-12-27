@@ -143,7 +143,7 @@ output.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"p"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, asp <span class="op">=</span> <span class="fl">1</span>, main <span class="op">=</span> <span class="st">"Moons data"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/data-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/data-1.png" class="r-plt" alt="" width="384"></p>
 <p>For a numeric matrix or data frame, the functions use Euclidean
 distance. Variable scales therefore determine which observations are
 considered close. Standardize variables when their units are not
@@ -220,7 +220,7 @@ of integer vectors.</p>
 two data columns are used as coordinates.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">knn5</span>, <span class="va">x</span>, asp <span class="op">=</span> <span class="fl">1</span>, cex <span class="op">=</span> <span class="fl">.5</span>, main <span class="op">=</span> <span class="st">"5-nearest-neighbor graph"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/plot-knn-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/plot-knn-1.png" class="r-plt" alt="" width="384"></p>
 <div class="section level3">
 <h3 id="reuse-and-reduce-a-search">Reuse and reduce a search<a class="anchor" aria-label="anchor" href="#reuse-and-reduce-a-search"></a>
 </h3>
@@ -277,7 +277,7 @@ area is shown as a circle.</p>
 <span>        inches <span class="op">=</span> <span class="cn">FALSE</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/symbols.html" class="external-link">symbols</a></span><span class="op">(</span><span class="va">query</span><span class="op">[</span><span class="fl">2</span>,<span class="fl">1</span><span class="op">]</span>, <span class="va">query</span><span class="op">[</span><span class="fl">1</span>,<span class="fl">2</span><span class="op">]</span>, circles <span class="op">=</span> <span class="va">query_knn</span><span class="op">$</span><span class="va">dist</span><span class="op">[</span><span class="fl">2</span>,<span class="fl">4</span><span class="op">]</span>, </span>
 <span>        inches <span class="op">=</span> <span class="cn">FALSE</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/plot-query-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/plot-query-1.png" class="r-plt" alt="" width="384"></p>
 <p>Self-matches are not automatically removed in query mode. Thus, if a
 query row is identical to a reference row, that reference observation
 can be returned at distance zero.</p>
@@ -333,7 +333,7 @@ the radius.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fr</span>, <span class="va">x</span>, pch <span class="op">=</span> <span class="fl">19</span>, asp <span class="op">=</span> <span class="fl">1</span>, cex <span class="op">=</span> <span class="fl">.5</span>,</span>
 <span>     main <span class="op">=</span> <span class="st">"Fixed-radius graph (eps = 0.25)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/plot-frnn-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/plot-frnn-1.png" class="r-plt" alt="" width="384"></p>
 <div class="section level3">
 <h3 id="reduce-a-stored-radius">Reduce a stored radius<a class="anchor" aria-label="anchor" href="#reduce-a-stored-radius"></a>
 </h3>
@@ -463,20 +463,20 @@ increase have nearby neighbors, while points in the upper tail are
 relatively isolated.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kNNdist.html">kNNdistplot</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/knndistplot-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/knndistplot-1.png" class="r-plt" alt="" width="384"></p>
 <p>Several neighborhood sizes can be compared in one plot.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kNNdist.html">kNNdistplot</a></span><span class="op">(</span><span class="va">x</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topleft"</span>, legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"k = 1"</span>, <span class="st">"k = 5"</span>, <span class="st">"k = 10"</span><span class="op">)</span>,</span>
 <span>       col <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, lty <span class="op">=</span> <span class="fl">1</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/knndistplot-multiple-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/knndistplot-multiple-1.png" class="r-plt" alt="" width="384"></p>
 <p>For selecting <code>eps</code> for DBSCAN, <code>minPts</code> can be
 supplied instead. DBSCAN counts the point itself, while
 <code><a href="../reference/kNNdist.html">kNNdist()</a></code> excludes it, so
 <code>kNNdistplot(x, minPts = 6)</code> uses <code>k = 5</code>.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kNNdist.html">kNNdistplot</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/knndistplot-minpts-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/knndistplot-minpts-1.png" class="r-plt" alt="" width="384"></p>
 <p>The knee is a diagnostic, not an automatic parameter estimate. It may
 be unclear for data containing groups with different densities.</p>
 </div>
@@ -509,7 +509,7 @@ is needed.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, col <span class="op">=</span> <span class="va">fr_comp</span>, pch <span class="op">=</span> <span class="fl">19</span>, asp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>     main <span class="op">=</span> <span class="st">"Components of the fixed-radius graph"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="knn_files/figure-html/components-frnn-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="knn_files/figure-html/components-frnn-1.png" class="r-plt" alt="" width="384"></p>
 <p>Thresholded <code>sNN</code> graphs can be handled in the same
 way.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">

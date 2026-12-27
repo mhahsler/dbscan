@@ -117,7 +117,7 @@ can be illustrated; outlier labels are normally not available.</p>
 <span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, each <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">regular</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">outliers</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">cl</span>, main <span class="op">=</span> <span class="st">"Example data"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/data-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="outlier_files/figure-html/data-1.png" class="r-plt" alt="" width="384"></p>
 <p>All methods in this vignette are distance based. Variables should
 therefore be on comparable scales. For measurements in different units,
 a common starting point is <code>scale(x)</code>, provided that giving
@@ -164,7 +164,7 @@ provide a useful diagnostic for the range of plausible radii.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kNNdist.html">kNNdistplot</a></span><span class="op">(</span><span class="va">x</span>, minPts <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0.6</span>, col <span class="op">=</span> <span class="st">"red3"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/density-scale-1.png" class="r-plt" alt="" width="576">
+<p><img src="outlier_files/figure-html/density-scale-1.png" class="r-plt" alt="" width="384">
 Outliers are to the right side of the plot with large NN distances.
 <code>eps</code> should be chosen right above the knee where the NN
 distances start to explode. We then use the found <code>eps</code> value
@@ -178,7 +178,7 @@ for <code>point_density()</code>.</p>
 <span><span class="co"># Reverse the sign so that larger values consistently mean more unusual.</span></span>
 <span><span class="va">density_score</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">frequency</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">density_score</span>, main <span class="op">=</span> <span class="st">"Low fixed-radius density"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/point-density-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="outlier_files/figure-html/point-density-1.png" class="r-plt" alt="" width="384"></p>
 <p>The <code>type</code> argument can also return a uniform-kernel
 density estimate with <code>type = "density"</code> or a Gaussian-kernel
 estimate with <code>type = "gaussian"</code>. For ranking observations,
@@ -204,7 +204,7 @@ evidence of an outlier.</p>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;  0.8632  0.9981  1.0577  1.2883  1.2120 17.2268</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">lof_score</span>, main <span class="op">=</span> <span class="st">"Local Outlier Factor (minPts = 5)"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/lof-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="outlier_files/figure-html/lof-1.png" class="r-plt" alt="" width="384"></p>
 <p><code>minPts</code> includes the observation itself and controls the
 neighborhood size. Smaller values emphasize very local deviations and
 may produce variable scores. Larger values smooth over a wider
@@ -232,7 +232,7 @@ in a dense part of the hierarchy.</p>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;  0.0000  0.2130  0.5022  0.4525  0.6857  0.9842</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">glosh_score</span>, main <span class="op">=</span> <span class="st">"GLOSH (k = 5)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/glosh-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="outlier_files/figure-html/glosh-1.png" class="r-plt" alt="" width="384"></p>
 <p><code><a href="../reference/glosh.html">glosh()</a></code> can also score an existing <code>hclust</code>
 object. This permits other hierarchies to be explored, although the
 resulting scores depend on the linkage used to construct that
@@ -244,7 +244,7 @@ hierarchy.</p>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;  0.0000  0.3732  0.7210  0.6174  0.9516  0.9988</span></span>
 <span><span class="fu">plot_scores</span><span class="op">(</span><span class="va">x</span>, <span class="va">glosh_from_hierarchy</span>, main <span class="op">=</span> <span class="st">"GLOSH (single-link HC, k = 5)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/glosh-hclust-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="outlier_files/figure-html/glosh-hclust-1.png" class="r-plt" alt="" width="384"></p>
 </div>
 </div>
 <div class="section level2">
@@ -302,7 +302,7 @@ ranking.</p>
 <span><span class="co">#&gt;   TRUE      1    8</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">db</span>, main <span class="op">=</span> <span class="st">"DBSCAN noise points"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="outlier_files/figure-html/dbscan-noise-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="outlier_files/figure-html/dbscan-noise-1.png" class="r-plt" alt="" width="384"></p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">db</span><span class="op">$</span><span class="va">cluster</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span>

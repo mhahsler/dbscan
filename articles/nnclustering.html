@@ -146,7 +146,7 @@ sinusoidal structure that intersects the groups.</p>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">Dataset_1</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">Dataset_1</span><span class="op">$</span><span class="va">class</span><span class="op">)</span></span></code></pre></div>
-<p><img src="nnclustering_files/figure-html/data-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="nnclustering_files/figure-html/data-1.png" class="r-plt" alt="" width="384"></p>
 <p>For numeric matrices and data frames, both functions use Euclidean
 distance and fast k-d tree nearest-neighbor search. Variable scales
 therefore matter. Standardize variables when their units are not
@@ -190,7 +190,7 @@ dimensions.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">jp</span>, cex <span class="op">=</span> <span class="fl">0.25</span>, main <span class="op">=</span> <span class="st">"Jarvis-Patrick clustering"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning in hullplot(x, cl = cl, col = col, pch = pch, cex = cex, main = main, :</span></span>
 <span><span class="co">#&gt; Not enough colors. Some colors will be reused.</span></span></code></pre></div>
-<p><img src="nnclustering_files/figure-html/jp-plot-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="nnclustering_files/figure-html/jp-plot-1.png" class="r-plt" alt="" width="384"></p>
 <p>Jarvis–Patrick clustering has no explicit concept of noise.
 Observations not connected to a larger group become singleton or other
 small clusters rather than receiving label <code>0</code>. Conversely, a
@@ -258,7 +258,7 @@ neighborhood of at least 15 points to become a core point.</p>
 and <code>0</code> denotes noise.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">snn</span>, cex <span class="op">=</span> <span class="fl">0.25</span>, main <span class="op">=</span> <span class="st">"Shared nearest neighbor clustering"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="nnclustering_files/figure-html/snn-plot-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="nnclustering_files/figure-html/snn-plot-1.png" class="r-plt" alt="" width="384"></p>
 <p>The parameters control different parts of the algorithm:</p>
 <ul>
 <li>

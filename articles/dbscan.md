@@ -25,18 +25,36 @@ library(dbscan)
 
 ## A first clustering
 
-We use the two-dimensional `moons` data included in the package. Each
-row is an observation and each column is a numeric feature.
+We use the four-dimensional `iris` data. Each row is an observation and
+each column is a numeric feature.
 
 ``` r
 
-data("moons")
-x <- as.matrix(moons)
-
-plot(x, pch = 19, asp = 1, main = "Moons data")
+data("iris")
+x <- iris[,-5]
+species <- as.integer(iris[,5])
 ```
 
-![](dbscan_files/figure-html/data-1.png)
+DBSCAN uses Euclidean distance, so the scale of the variables matters. A
+variable measured in large units can otherwise dominate the distance
+calculation. Standardizing is often appropriate when features use
+different units.
+
+``` r
+
+x <- scale(x)
+```
+
+[`clplot()`](https://michael.hahsler.net/dbscan/reference/hullplot.md)
+automatically projects the data onto two dimensions using principal
+components analysis (PCA).
+
+``` r
+
+clplot(x, cl = species, main = "Iris data")
+```
+
+![](dbscan_files/figure-html/data_plot-1.png)
 
 DBSCAN needs two parameters:
 
@@ -46,15 +64,15 @@ DBSCAN needs two parameters:
 
 ``` r
 
-cl <- dbscan(x, eps = 0.45, minPts = 5)
+cl <- dbscan(x, eps = 0.8, minPts = 5)
 cl
-#> DBSCAN clustering for 100 objects.
-#> Parameters: eps = 0.45, minPts = 5
+#> DBSCAN clustering for 150 objects.
+#> Parameters: eps = 0.8, minPts = 5
 #> Using euclidean distances and borderpoints = TRUE
-#> The clustering contains 3 cluster(s) and 0 noise points.
+#> The clustering contains 2 cluster(s) and 4 noise points.
 #> 
-#>  1  2  3 
-#> 50 25 25 
+#>  0  1  2 
+#>  4 49 97 
 #> 
 #> Available fields: cluster, eps, minPts, metric, borderPoints
 ```
@@ -65,67 +83,16 @@ numbers are identifiers only; their numeric order has no meaning.
 
 ``` r
 
-table(cl$cluster)
-#> 
-#>  1  2  3 
-#> 50 25 25
 head(cl$cluster)
 #> [1] 1 1 1 1 1 1
 ```
 
-The labels can be added to the original data or used directly for
-plotting.
-
 ``` r
 
-clustered <- transform(moons, cluster = factor(cl$cluster))
-head(clustered)
-#>             X          Y cluster
-#> 1 -0.41520756  1.0357347       1
-#> 2  0.05878098  0.3043343       1
-#> 3  1.10937860 -0.5097378       1
-#> 4  1.54094828 -0.4275496       1
-#> 5  0.92909498 -0.5323878       1
-#> 6 -0.86932470  0.5471548       1
-```
-
-``` r
-
-plot(
-  x,
-  col = cl$cluster + 1L,
-  pch = ifelse(cl$cluster == 0, 4, 19),
-  asp = 1,
-  xlab = "X",
-  ylab = "Y",
-  main = "DBSCAN clustering"
-)
+clplot(x, cl = cl, main = "DBSCAN clustering")
 ```
 
 ![](dbscan_files/figure-html/plot-dbscan-1.png)
-
-With the default R palette, noise is black because its cluster label is
-zero.
-
-## Prepare your own data
-
-For the fast default search, supply a numeric matrix or data frame
-without missing or infinite values. DBSCAN uses Euclidean distance, so
-the scale of the variables matters. A variable measured in large units
-can otherwise dominate the distance calculation. Standardizing is often
-appropriate when features use different units:
-
-``` r
-
-x <- scale(my_data)
-```
-
-Whether scaling is appropriate depends on the meaning of the variables.
-Do not include identifiers, labels, or unordered factors as numeric
-features. For a non-Euclidean distance, calculate a `dist` object first
-and pass it to
-[`dbscan()`](https://michael.hahsler.net/dbscan/reference/dbscan.md);
-this does not use the fast k-d tree search.
 
 ## The DBSCAN algorithm
 
@@ -177,7 +144,7 @@ itself.
 ``` r
 
 kNNdistplot(x, minPts = 5)
-abline(h = 0.45, col = 2, lty = 2)
+abline(h = 0.8, col = 2, lty = 2)
 ```
 
 ![](dbscan_files/figure-html/knn-distance-1.png)
@@ -187,7 +154,7 @@ a few nearby values and check whether the important structure is stable:
 
 ``` r
 
-settings <- c(0.40, 0.45, 0.50)
+settings <- c(0.6, 0.8, 1.0)
 fits <- lapply(
   settings,
   function(e) dbscan(x, eps = e, minPts = 5)
@@ -198,10 +165,10 @@ data.frame(
   clusters = vapply(fits, function(fit) max(fit$cluster), integer(1)),
   noise = vapply(fits, function(fit) sum(fit$cluster == 0), integer(1))
 )
-#>    eps clusters noise
-#> 1 0.40        4     0
-#> 2 0.45        3     0
-#> 3 0.50        3     0
+#>   eps clusters noise
+#> 1 0.6        2    26
+#> 2 0.8        2     4
+#> 3 1.0        2     3
 ```
 
 Increasing `eps` tends to merge clusters and label fewer points as
@@ -219,19 +186,17 @@ assigned to noise.
 ``` r
 
 new_points <- rbind(
-  c(0.0, 0.0),
-  c(1.0, 2.0),
-  c(4.0, 4.0)
+  c(-1.0, 0.1, -1.5, -1.5),
+  c(-1.0, -1.0, 0.0, -0.0),
+  c(-10.0, -10.0, -10.0, -10.0)
 )
 
 predict(cl, newdata = new_points, data = x)
 #> [1] 1 2 0
 ```
 
-When training data were transformed, apply the same transformation to
-new observations before prediction. Also keep the original training
-matrix: it is required by
-[`predict()`](https://rdrr.io/r/stats/predict.html).
+Note that the data was transformed, so the new points are in the
+transformed space.
 
 ## When DBSCAN is not the best starting point
 
@@ -250,31 +215,24 @@ clusters from a density hierarchy:
 
 hdb <- hdbscan(x, minPts = 5)
 hdb
-#> HDBSCAN clustering for 100 objects.
+#> HDBSCAN clustering for 150 objects.
 #> Parameters: minPts = 5
-#> The clustering contains 3 cluster(s) and 0 noise points.
+#> The clustering contains 2 cluster(s) and 2 noise points.
 #> 
-#>  1  2  3 
-#> 50 25 25 
+#>  0  1  2 
+#>  2 50 98 
 #> 
 #> Available fields: cluster, minPts, coredist, cluster_scores,
 #>                   membership_prob, outlier_scores, hc
 
-plot(
-  x,
-  col = hdb$cluster + 1L,
-  pch = ifelse(hdb$cluster == 0, 4, 19),
-  asp = 1,
-  main = "HDBSCAN clustering"
-)
+plot(hdb, show_flat = TRUE)
+clplot(x, cl = hdb, main = "HDBSCAN clustering")
 ```
 
-![](dbscan_files/figure-html/hdbscan-1.png)
+![](dbscan_files/figure-html/hdbscan-1.png)![](dbscan_files/figure-html/hdbscan-2.png)
 
 The HDBSCAN result also contains membership strengths, outlier scores,
-and a cluster hierarchy. See
-[`vignette("hdbscan", package = "dbscan")`](https://michael.hahsler.net/dbscan/articles/hdbscan.md)
-for a more detailed introduction.
+and a cluster hierarchy.
 
 OPTICS creates an ordering whose reachability plot exposes clustering
 structure. Valleys in the plot correspond to dense groups. A DBSCAN-like
@@ -285,19 +243,12 @@ rerunning OPTICS.
 
 opt <- optics(x, minPts = 5)
 plot(opt)
-```
-
-![](dbscan_files/figure-html/optics-1.png)
-
-``` r
-
 
 opt_cl <- extractDBSCAN(opt, eps_cl = 0.45)
-table(opt_cl$cluster)
-#> 
-#>  1  2  3 
-#> 50 25 25
+clplot(x, cl = opt_cl)
 ```
+
+![](dbscan_files/figure-html/optics-1.png)![](dbscan_files/figure-html/optics-2.png)
 
 ## Next steps
 

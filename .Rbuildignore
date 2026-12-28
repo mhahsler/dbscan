@@ -20,6 +20,7 @@ _config.yml
 ^\.jekyll-cache$
 ^python$
 ^tools$
+^vignettes/articles$
 ^tmp$
 ^man-roxygen$
 WORK

@@ -7,7 +7,7 @@ articles:
 - title: Clustering
   contents: [dbscan, hdbscan, optics, nnclustering]
 - title: Other topics
-  contents: [outlier, knn, tidyverse, python]
+  contents: [outlier, knn, tidyverse, articles/python]
 
 reference:
 - title: Clustering Algorithms

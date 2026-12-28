@@ -12,7 +12,8 @@ This vignette shows how to use **dbscan** [@hahsler2019dbscan] from Python.
 ## Setup
  
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+# pkgdown's default ragg device crashes R once rpy2 has embedded R in Python.
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dev = "png")
 
 run_python <- TRUE
 if (run_python) {

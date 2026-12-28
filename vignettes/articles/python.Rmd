@@ -52,15 +52,19 @@ if not packages.isinstalled(packname):
 
 ## Running a small example
 
-You can run this code from a Jupyter Notebook or as a Python script.
+You can run this code from a Jupyter Notebook, e.g., 
+via [Google Colab](https://colab.research.google.com/), or 
+as a Python script.
 
+**rpy2** provides automatic conversion between Python and R objects.
 
-```{python, eval=run_python}
+```{python, eval=run_python, warning=FALSE}
 import pandas as pd
 import numpy as np
 import rpy2.robjects as ro
 from rpy2.robjects import packages
 from rpy2.robjects import pandas2ri
+from rpy2.robjects import numpy2ri
 
 # Load dbscan package
 dbscan = packages.importr("dbscan")
@@ -73,20 +77,20 @@ iris = pd.read_csv(
 )
 iris_numeric = iris[["SepalLength", "SepalWidth", "PetalLength", "PetalWidth"]]
 
-# Convert the pandas data frame using local conversion rules.
-conversion_rules = ro.default_converter + pandas2ri.converter
+# Use automatic Python <-> R conversion
+conversion_rules = ro.default_converter + pandas2ri.converter + numpy2ri.converter
 with conversion_rules.context():
-    iris_r = ro.conversion.get_conversion().py2rpy(iris_numeric)
+    db = dbscan.dbscan(iris_numeric, eps=0.5, minPts=5)
 
-db = dbscan.dbscan(iris_r, eps=0.5, minPts=5)
-
-print(db)
+print(dict(zip(db.names(), db)))
 ```
 
-Extract the cluster assignment vector as a NumPy array:
+The resulting bdscan object can be converted into a Python `dict`.
+
+The cluster assignment vector can also be directly extracted:
 
 ```{python, eval=run_python}
-labels = np.asarray(db.rx2("cluster"), dtype=int)
+labels = db.getbyname("cluster")
 labels
 ```
 

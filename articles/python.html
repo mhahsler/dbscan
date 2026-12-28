@@ -98,7 +98,7 @@ install it from Python using:</p>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>packname <span class="op">=</span> <span class="st">'dbscan'</span></span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>utils <span class="op">=</span> packages.importr(<span class="st">'utils'</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>utils.chooseCRANmirror(ind<span class="op">=</span><span class="dv">1</span>) <span class="co"># Select the first mirror</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; &lt;rpy2.rinterface_lib.sexp.NULLType object at 0x7efddc375350&gt; [0]</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; &lt;rpy2.rinterface_lib.sexp.NULLType object at 0x7f94560b6810&gt; [0]</span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> packages.isinstalled(packname):</span>
 <span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>  <span class="bu">print</span>(<span class="st">"Installing: "</span>, packname)</span>
@@ -108,35 +108,47 @@ install it from Python using:</p>
 <div class="section level2">
 <h2 id="running-a-small-example">Running a small example<a class="anchor" aria-label="anchor" href="#running-a-small-example"></a>
 </h2>
-<p>You can run this code from a Jupyter Notebook or as a Python
-script.</p>
+<p>You can run this code from a Jupyter Notebook, e.g., via <a href="https://colab.research.google.com/" class="external-link">Google Colab</a>, or as a
+Python script.</p>
+<p><strong>rpy2</strong> provides automatic conversion between Python
+and R objects.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="im">import</span> rpy2.robjects <span class="im">as</span> ro</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> packages</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> pandas2ri</span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co"># Load dbscan package</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>dbscan <span class="op">=</span> packages.importr(<span class="st">"dbscan"</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co"># Prepare data.</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>iris <span class="op">=</span> pd.read_csv(</span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>    <span class="st">"https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>    header<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>    names<span class="op">=</span>[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>, <span class="st">"Species"</span>],</span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>)</span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>iris_numeric <span class="op">=</span> iris[[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>]]</span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co"># Convert the pandas data frame using local conversion rules.</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>conversion_rules <span class="op">=</span> ro.default_converter <span class="op">+</span> pandas2ri.converter</span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="cf">with</span> conversion_rules.context():</span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>    iris_r <span class="op">=</span> ro.conversion.get_conversion().py2rpy(iris_numeric)</span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>db <span class="op">=</span> dbscan.dbscan(iris_r, eps<span class="op">=</span><span class="fl">0.5</span>, minPts<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="bu">print</span>(db)</span></code></pre></div>
-<p>Extract the cluster assignment vector as a NumPy array:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>labels <span class="op">=</span> np.asarray(db.rx2(<span class="st">"cluster"</span>), dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> numpy2ri</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co"># Load dbscan package</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>dbscan <span class="op">=</span> packages.importr(<span class="st">"dbscan"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co"># Prepare data.</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>iris <span class="op">=</span> pd.read_csv(</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>    <span class="st">"https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>    header<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>    names<span class="op">=</span>[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>, <span class="st">"Species"</span>],</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>)</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>iris_numeric <span class="op">=</span> iris[[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>]]</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co"># Use automatic Python &lt;-&gt; R conversion</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>conversion_rules <span class="op">=</span> ro.default_converter <span class="op">+</span> pandas2ri.converter <span class="op">+</span> numpy2ri.converter</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="cf">with</span> conversion_rules.context():</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>    db <span class="op">=</span> dbscan.dbscan(iris_numeric, eps<span class="op">=</span><span class="fl">0.5</span>, minPts<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">dict</span>(<span class="bu">zip</span>(db.names(), db)))</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; {np.str_('cluster'): array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt;        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1,</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt;        1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2,</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32), np.str_('eps'): array([0.5]), np.str_('minPts'): array([5], dtype=int32), np.str_('metric'): array(['euclidean'], dtype='&lt;U9'), np.str_('borderPoints'): &lt;rpy2.robjects.vectors.BoolVector object at 0x7f9452e26d10&gt; [10]</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt; R classes: ('logical',)</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt; [       1]}</span></span></code></pre></div>
+<p>The resulting bdscan object can be converted into a Python
+<code>dict</code>.</p>
+<p>The cluster assignment vector can also be directly extracted:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>labels <span class="op">=</span> db.getbyname(<span class="st">"cluster"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>labels</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1,</span></span>
@@ -144,7 +156,7 @@ script.</p>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,</span></span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])</span></span></code></pre></div>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32)</span></span></code></pre></div>
 <p>Cluster label <code>0</code> identifies noise; positive integers
 identify clusters.</p>
 <p>Plot the clustering with matplotlib, showing noise points in

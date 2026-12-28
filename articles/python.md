@@ -28,7 +28,7 @@ from rpy2.robjects import packages
 packname = 'dbscan'
 utils = packages.importr('utils')
 utils.chooseCRANmirror(ind=1) # Select the first mirror
-#> <rpy2.rinterface_lib.sexp.NULLType object at 0x7efddc375350> [0]
+#> <rpy2.rinterface_lib.sexp.NULLType object at 0x7f94560b6810> [0]
 
 if not packages.isinstalled(packname):
   print("Installing: ", packname)
@@ -37,7 +37,10 @@ if not packages.isinstalled(packname):
 
 ## Running a small example
 
-You can run this code from a Jupyter Notebook or as a Python script.
+You can run this code from a Jupyter Notebook, e.g., via [Google
+Colab](https://colab.research.google.com/), or as a Python script.
+
+**rpy2** provides automatic conversion between Python and R objects.
 
 ``` python
 import pandas as pd
@@ -45,6 +48,7 @@ import numpy as np
 import rpy2.robjects as ro
 from rpy2.robjects import packages
 from rpy2.robjects import pandas2ri
+from rpy2.robjects import numpy2ri
 
 # Load dbscan package
 dbscan = packages.importr("dbscan")
@@ -57,20 +61,29 @@ iris = pd.read_csv(
 )
 iris_numeric = iris[["SepalLength", "SepalWidth", "PetalLength", "PetalWidth"]]
 
-# Convert the pandas data frame using local conversion rules.
-conversion_rules = ro.default_converter + pandas2ri.converter
+# Use automatic Python <-> R conversion
+conversion_rules = ro.default_converter + pandas2ri.converter + numpy2ri.converter
 with conversion_rules.context():
-    iris_r = ro.conversion.get_conversion().py2rpy(iris_numeric)
+    db = dbscan.dbscan(iris_numeric, eps=0.5, minPts=5)
 
-db = dbscan.dbscan(iris_r, eps=0.5, minPts=5)
-
-print(db)
+print(dict(zip(db.names(), db)))
+#> {np.str_('cluster'): array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+#>        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1,
+#>        1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2,
+#>        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,
+#>        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,
+#>        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,
+#>        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32), np.str_('eps'): array([0.5]), np.str_('minPts'): array([5], dtype=int32), np.str_('metric'): array(['euclidean'], dtype='<U9'), np.str_('borderPoints'): <rpy2.robjects.vectors.BoolVector object at 0x7f9452e26d10> [10]
+#> R classes: ('logical',)
+#> [       1]}
 ```
 
-Extract the cluster assignment vector as a NumPy array:
+The resulting bdscan object can be converted into a Python `dict`.
+
+The cluster assignment vector can also be directly extracted:
 
 ``` python
-labels = np.asarray(db.rx2("cluster"), dtype=int)
+labels = db.getbyname("cluster")
 labels
 #> array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 #>        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1,
@@ -78,7 +91,7 @@ labels
 #>        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,
 #>        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,
 #>        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,
-#>        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+#>        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32)
 ```
 
 Cluster label `0` identifies noise; positive integers identify clusters.

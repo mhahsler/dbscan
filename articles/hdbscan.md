@@ -16,7 +16,7 @@ data("moons")
 plot(moons, pch=20, asp = 1)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-1-1.png)
+![](hdbscan_files/figure-html/data-1.png)
 
 To run HDBSCAN, pass the data and the single parameter `minPts` to
 [`hdbscan()`](https://michael.hahsler.net/dbscan/reference/hdbscan.md).
@@ -45,7 +45,7 @@ indices.
 clplot(moons, cl = cl, pch=20, cex = 1)
 ```
 
-![](hdbscan_files/figure-html/clust-1.png)
+![](hdbscan_files/figure-html/clplot-1.png)
 
 The clustering recovers the intuitive, arbitrarily shaped groups in the
 data.
@@ -150,10 +150,10 @@ plot method for `hclust` objects from the stats package:
 
 ``` r
 
-plot(cl$hc, main="HDBSCAN* Hierarchy")
+plot(cl$hc, labels = FALSE, main="HDBSCAN* Hierarchy")
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-4-1.png)
+![](hdbscan_files/figure-html/plot_dendrogram-1.png)
 
 Note that a global cut of the HDBSCAN\* hierarchy at height
 \\\varepsilon\\ is equivalent to running
@@ -174,27 +174,21 @@ default visualization:
  plot(cl)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-5-1.png)
+![](hdbscan_files/figure-html/plot_hdbscan-1.png)
 
 The color gradient can be changed and the branch width can be scaled.
-
-``` r
-
- plot(cl, scale = 1.5, gradient = c("yellow", "orange", "red", "blue"))
-```
-
-![](hdbscan_files/figure-html/unnamed-chunk-6-1.png)
-
-The clusters selected for the flat solution (those with maximal
+Also, the clusters selected for the flat solution (those with maximal
 stability ([R. J. G. B. Campello et al.
-2013](#ref-campello2013framework))) can be outlined:
+2013](#ref-campello2013framework))) can be outlined.
 
 ``` r
 
-plot(cl, show_flat = TRUE)
+ plot(cl, scale = 1.5, 
+      gradient = c("yellow", "orange", "red", "blue"), 
+      show_flat = TRUE)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-7-1.png)
+![](hdbscan_files/figure-html/plot_hdbscan_colors-1.png)
 
 ## Cluster stability scores
 
@@ -299,7 +293,7 @@ opacity.
 clplot(DS3, cl = cl2)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-12-1.png)
+![](hdbscan_files/figure-html/ds3_plot-1.png)
 
 The simplified cluster tree is particularly useful for larger datasets:
 
@@ -308,7 +302,7 @@ The simplified cluster tree is particularly useful for larger datasets:
   plot(cl2, scale = 5, show_flat = TRUE)
 ```
 
-![](hdbscan_files/figure-html/unnamed-chunk-13-1.png)
+![](hdbscan_files/figure-html/ds3_dendrogram-1.png)
 
 ## Performance
 

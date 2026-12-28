@@ -66,52 +66,112 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/python.Rmd" class="external-link"><code>vignettes/python.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/articles/python.Rmd" class="external-link"><code>vignettes/articles/python.Rmd</code></a></small>
       <div class="d-none name"><code>python.Rmd</code></div>
     </div>
 
     
     
-<p>R, the R package <strong>dbscan</strong> <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al. 2019</a>)</span>, and the
-Python package <strong>rpy2</strong> need to be installed. The following
-example reads the iris data and calls the R implementation of DBSCAN
-from Python.</p>
-<p>The Python chunks are not run during a normal package build. To
-execute them while rendering this vignette, set the environment variable
-<code>DBSCAN_RUN_PYTHON_VIGNETTE=true</code>. The first run uses
-<strong>reticulate</strong> to create a managed Python environment and
-install <strong>numpy</strong>, <strong>pandas</strong>, and
-<strong>rpy2</strong>. The environment is cached for later use, and all
-Python chunks run in one shared session.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="im">import</span> rpy2.robjects <span class="im">as</span> ro</span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co"># Prepare data.</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>iris <span class="op">=</span> pd.read_csv(</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>    <span class="st">"https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>    header<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>    names<span class="op">=</span>[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>, <span class="st">"Species"</span>],</span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>)</span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>iris_numeric <span class="op">=</span> iris[[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>]]</span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co"># Import the R dbscan package.</span></span>
-<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> packages</span>
-<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> pandas2ri</span>
-<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>dbscan <span class="op">=</span> packages.importr(<span class="st">"dbscan"</span>)</span>
-<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co"># Convert the pandas data frame using local conversion rules.</span></span>
-<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>conversion_rules <span class="op">=</span> ro.default_converter <span class="op">+</span> pandas2ri.converter</span>
-<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="cf">with</span> conversion_rules.context():</span>
-<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a>    iris_r <span class="op">=</span> ro.conversion.get_conversion().py2rpy(iris_numeric)</span>
-<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a>db <span class="op">=</span> dbscan.dbscan(iris_r, eps<span class="op">=</span><span class="fl">0.5</span>, minPts<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a><span class="bu">print</span>(db)</span></code></pre></div>
+<p>This vignette shows how to use <strong>dbscan</strong> <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al.
+2019</a>)</span> from Python.</p>
+<div class="section level2">
+<h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a>
+</h2>
+<div class="section level3">
+<h3 id="python">Python<a class="anchor" aria-label="anchor" href="#python"></a>
+</h3>
+<p>You need Python 3.9 or newer and install the packages
+<strong>numpy</strong>, <strong>pandas</strong>,
+<strong>matplotlib</strong> and <strong>rpy2</strong>. For example via
+the shell in your active environment:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">pip</span> install numpy pandas rpy2</span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="r">R<a class="anchor" aria-label="anchor" href="#r"></a>
+</h3>
+<p>You need R on your system and install the packages:
+<strong>dbscan</strong> <span class="citation">(<a href="#ref-hahsler2019dbscan">Hahsler et al. 2019</a>)</span>. You can
+install it from Python using:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="im">import</span> rpy2.robjects <span class="im">as</span> ro</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> packages</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>packname <span class="op">=</span> <span class="st">'dbscan'</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>utils <span class="op">=</span> packages.importr(<span class="st">'utils'</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>utils.chooseCRANmirror(ind<span class="op">=</span><span class="dv">1</span>) <span class="co"># Select the first mirror</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; &lt;rpy2.rinterface_lib.sexp.NULLType object at 0x7efddc375350&gt; [0]</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> packages.isinstalled(packname):</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>  <span class="bu">print</span>(<span class="st">"Installing: "</span>, packname)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  utils.install_packages(packname)</span></code></pre></div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="running-a-small-example">Running a small example<a class="anchor" aria-label="anchor" href="#running-a-small-example"></a>
+</h2>
+<p>You can run this code from a Jupyter Notebook or as a Python
+script.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="im">import</span> rpy2.robjects <span class="im">as</span> ro</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> packages</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="im">from</span> rpy2.robjects <span class="im">import</span> pandas2ri</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co"># Load dbscan package</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>dbscan <span class="op">=</span> packages.importr(<span class="st">"dbscan"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co"># Prepare data.</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>iris <span class="op">=</span> pd.read_csv(</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>    <span class="st">"https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>    header<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>    names<span class="op">=</span>[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>, <span class="st">"Species"</span>],</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>)</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>iris_numeric <span class="op">=</span> iris[[<span class="st">"SepalLength"</span>, <span class="st">"SepalWidth"</span>, <span class="st">"PetalLength"</span>, <span class="st">"PetalWidth"</span>]]</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co"># Convert the pandas data frame using local conversion rules.</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>conversion_rules <span class="op">=</span> ro.default_converter <span class="op">+</span> pandas2ri.converter</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="cf">with</span> conversion_rules.context():</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>    iris_r <span class="op">=</span> ro.conversion.get_conversion().py2rpy(iris_numeric)</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>db <span class="op">=</span> dbscan.dbscan(iris_r, eps<span class="op">=</span><span class="fl">0.5</span>, minPts<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="bu">print</span>(db)</span></code></pre></div>
 <p>Extract the cluster assignment vector as a NumPy array:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>labels <span class="op">=</span> np.asarray(db.rx2(<span class="st">"cluster"</span>), dtype<span class="op">=</span><span class="bu">int</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>labels</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>labels <span class="op">=</span> np.asarray(db.rx2(<span class="st">"cluster"</span>), dtype<span class="op">=</span><span class="bu">int</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>labels</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1,</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;        1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2,</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])</span></span></code></pre></div>
 <p>Cluster label <code>0</code> identifies noise; positive integers
 identify clusters.</p>
+<p>Plot the clustering with matplotlib, showing noise points in
+gray:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">4.5</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>noise <span class="op">=</span> labels <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>ax.scatter(</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    iris_numeric.loc[noise, <span class="st">"PetalLength"</span>],</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>    iris_numeric.loc[noise, <span class="st">"PetalWidth"</span>],</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>    c<span class="op">=</span><span class="st">"lightgray"</span>, marker<span class="op">=</span><span class="st">"x"</span>, label<span class="op">=</span><span class="st">"noise"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>scatter <span class="op">=</span> ax.scatter(</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>    iris_numeric.loc[<span class="op">~</span>noise, <span class="st">"PetalLength"</span>],</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>    iris_numeric.loc[<span class="op">~</span>noise, <span class="st">"PetalWidth"</span>],</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>    c<span class="op">=</span>labels[<span class="op">~</span>noise], cmap<span class="op">=</span><span class="st">"tab10"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">9</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>)</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>ax.legend(</span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>    <span class="op">*</span>scatter.legend_elements(), title<span class="op">=</span><span class="st">"cluster"</span>, loc<span class="op">=</span><span class="st">"upper left"</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>)</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Petal length"</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Petal width"</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>ax.set_title(<span class="st">"DBSCAN clustering of the iris data"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>plt.show()</span></code></pre></div>
+<p><img src="python_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="Scatter plot of petal length and petal width colored by DBSCAN cluster; noise points are gray." width="576"></p>
+</div>
 <div class="section level2 unnumbered">
 <h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>

@@ -83,7 +83,7 @@ introduces the corresponding interface.</p>
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/dbscan" class="external-link">"dbscan"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"moons"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">moons</span>, pch<span class="op">=</span><span class="fl">20</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="hdbscan_files/figure-html/data-1.png" class="r-plt" alt="" width="384"></p>
 <p>To run HDBSCAN, pass the data and the single parameter
 <code>minPts</code> to <code><a href="../reference/hdbscan.html">hdbscan()</a></code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -103,7 +103,7 @@ Noise points are assigned the cluster id 0, so we add 1 to obtain valid
 color indices.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">moons</span>, cl <span class="op">=</span> <span class="va">cl</span>, pch<span class="op">=</span><span class="fl">20</span>, cex <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/clust-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="hdbscan_files/figure-html/clplot-1.png" class="r-plt" alt="" width="384"></p>
 <p>The clustering recovers the intuitive, arbitrarily shaped groups in
 the data.</p>
 <div class="section level2">
@@ -198,8 +198,8 @@ It is called the “HDBSCAN* hierarchy” in <span class="citation">(<a href="#r
 and can be visualized with the plot method for <code>hclust</code>
 objects from the stats package:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">hc</span>, main<span class="op">=</span><span class="st">"HDBSCAN* Hierarchy"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="576"></p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">hc</span>, labels <span class="op">=</span> <span class="cn">FALSE</span>, main<span class="op">=</span><span class="st">"HDBSCAN* Hierarchy"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="hdbscan_files/figure-html/plot_dendrogram-1.png" class="r-plt" alt="" width="480"></p>
 <p>Note that a global cut of the HDBSCAN* hierarchy at height <span class="math inline">\(\varepsilon\)</span> is equivalent to running</p>
 </div>
 <div class="section level2">
@@ -214,18 +214,16 @@ which displays <strong>cluster-wide</strong> changes over all values of
 visualization:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="576"></p>
-<p>The color gradient can be changed and the branch width can be
-scaled.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span>, scale <span class="op">=</span> <span class="fl">1.5</span>, gradient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"yellow"</span>, <span class="st">"orange"</span>, <span class="st">"red"</span>, <span class="st">"blue"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="576"></p>
-<p>The clusters selected for the flat solution (those with maximal
+<p><img src="hdbscan_files/figure-html/plot_hdbscan-1.png" class="r-plt" alt="" width="480"></p>
+<p>The color gradient can be changed and the branch width can be scaled.
+Also, the clusters selected for the flat solution (those with maximal
 stability <span class="citation">(<a href="#ref-campello2013framework">R. J. G. B. Campello et al.
-2013</a>)</span>) can be outlined:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span>, show_flat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="576"></p>
+2013</a>)</span>) can be outlined.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl</span>, scale <span class="op">=</span> <span class="fl">1.5</span>, </span>
+<span>      gradient <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"yellow"</span>, <span class="st">"orange"</span>, <span class="st">"red"</span>, <span class="st">"blue"</span><span class="op">)</span>, </span>
+<span>      show_flat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p><img src="hdbscan_files/figure-html/plot_hdbscan_colors-1.png" class="r-plt" alt="" width="480"></p>
 </div>
 <div class="section level2">
 <h2 id="cluster-stability-scores">Cluster stability scores<a class="anchor" aria-label="anchor" href="#cluster-stability-scores"></a>
@@ -235,23 +233,23 @@ condensed tree. These labels differ from the cluster ids in the
 <code>cluster</code> component. The scores are the stability values
 <em>before</em> the bottom-up traversal of the tree that updates them
 based on the stability of the child clusters.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster_scores</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         1         2         3 </span></span>
 <span><span class="co">#&gt;  45.62762  90.86559 110.70613</span></span></code></pre></div>
 <p>The membership “probabilities” of the individual points are stored in
 <code>membership_prob</code>. They are derived from the core distances
 and are not probabilities in a statistical sense.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">membership_prob</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.4354753 0.2893287 0.4778663 0.4035933 0.4574012 0.4904582</span></span></code></pre></div>
 <p>They can be used to visualize the degree of cluster membership, for
 example, by mapping it to the transparency of the points.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span>  <span class="va">colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">col</span>, <span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/adjustcolor.html" class="external-link">adjustcolor</a></span><span class="op">(</span><span class="va">col</span>, alpha.f <span class="op">=</span> <span class="va">cl</span><span class="op">$</span><span class="va">membership_prob</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">+</span> <span class="fl">.2</span><span class="op">)</span>, </span>
 <span>                   <span class="fu"><a href="https://rdrr.io/r/grDevices/palette.html" class="external-link">palette</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">+</span><span class="fl">1</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">moons</span>, col<span class="op">=</span><span class="va">colors</span>, pch<span class="op">=</span><span class="fl">20</span>, asp <span class="op">=</span> <span class="fl">1</span>, cex <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/membership-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="hdbscan_files/figure-html/membership-1.png" class="r-plt" alt="" width="384"></p>
 </div>
 <div class="section level2">
 <h2 id="global-local-outlier-score-from-hierarchies">Global-local outlier score from hierarchies<a class="anchor" aria-label="anchor" href="#global-local-outlier-score-from-hierarchies"></a>
@@ -267,14 +265,14 @@ not simply the complement of the membership probabilities, which are
 based on the core distances of the points within the selected clusters.
 Noise points (points not assigned to any cluster) are taken into account
 in the definition of an outlier.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span>  <span class="va">colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">col</span>, <span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/adjustcolor.html" class="external-link">adjustcolor</a></span><span class="op">(</span><span class="va">col</span>, alpha.f <span class="op">=</span> <span class="va">cl</span><span class="op">$</span><span class="va">outlier_scores</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>                   <span class="fu"><a href="https://rdrr.io/r/grDevices/palette.html" class="external-link">palette</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">+</span><span class="fl">1</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">cluster</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">moons</span>, col<span class="op">=</span><span class="va">colors</span>, pch<span class="op">=</span><span class="fl">20</span>, asp <span class="op">=</span> <span class="fl">1</span>, cex <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
 <span>  </span>
 <span>  <span class="va">top_outliers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">cl</span><span class="op">$</span><span class="va">outlier_scores</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">moons</span><span class="op">[</span><span class="va">top_outliers</span>, <span class="op">]</span>, labels <span class="op">=</span> <span class="va">top_outliers</span>, pos<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/glosh-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="hdbscan_files/figure-html/glosh-1.png" class="r-plt" alt="" width="384"></p>
 </div>
 <div class="section level2">
 <h2 id="a-larger-example">A larger example<a class="anchor" aria-label="anchor" href="#a-larger-example"></a>
@@ -285,11 +283,11 @@ Chameleon clustering algorithm <span class="citation">(<a href="#ref-karypis1999
 contains 800 points forming several shapes that are easy to identify
 visually, but with noise, many clustering algorithms fail to recover
 them.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"DS3"</span><span class="op">)</span></span></code></pre></div>
 <p>With <code>minPts = 25</code>, HDBSCAN finds the 6 clusters in the
 data:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cl2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hdbscan.html">hdbscan</a></span><span class="op">(</span><span class="va">DS3</span>, minPts <span class="op">=</span> <span class="fl">25</span><span class="op">)</span></span>
 <span><span class="va">cl2</span></span>
 <span><span class="co">#&gt; HDBSCAN clustering for 8000 objects.</span></span>
@@ -303,14 +301,14 @@ data:</p>
 <span><span class="co">#&gt;                   membership_prob, outlier_scores, hc</span></span></code></pre></div>
 <p>As before, we mark noise points and map the membership probabilities
 to opacity.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">DS3</span>, cl <span class="op">=</span> <span class="va">cl2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="hdbscan_files/figure-html/ds3_plot-1.png" class="r-plt" alt="" width="480"></p>
 <p>The simplified cluster tree is particularly useful for larger
 datasets:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">cl2</span>, scale <span class="op">=</span> <span class="fl">5</span>, show_flat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="hdbscan_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="hdbscan_files/figure-html/ds3_dendrogram-1.png" class="r-plt" alt="" width="480"></p>
 </div>
 <div class="section level2">
 <h2 id="performance">Performance<a class="anchor" aria-label="anchor" href="#performance"></a>

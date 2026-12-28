@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/articles/python.Rmd" class="external-link"><code>vignettes/articles/python.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/dbscan_1.3.2/vignettes/articles/python.Rmd" class="external-link"><code>vignettes/articles/python.Rmd</code></a></small>
       <div class="d-none name"><code>python.Rmd</code></div>
     </div>
 
@@ -98,7 +98,7 @@ install it from Python using:</p>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>packname <span class="op">=</span> <span class="st">'dbscan'</span></span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>utils <span class="op">=</span> packages.importr(<span class="st">'utils'</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>utils.chooseCRANmirror(ind<span class="op">=</span><span class="dv">1</span>) <span class="co"># Select the first mirror</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; &lt;rpy2.rinterface_lib.sexp.NULLType object at 0x7f94560b6810&gt; [0]</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; &lt;rpy2.rinterface_lib.sexp.NULLType object at 0x7ffa8c3060d0&gt; [0]</span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> packages.isinstalled(packname):</span>
 <span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>  <span class="bu">print</span>(<span class="st">"Installing: "</span>, packname)</span>
@@ -142,7 +142,7 @@ and R objects.</p>
 <span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
 <span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,</span></span>
 <span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt;        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,</span></span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32), np.str_('eps'): array([0.5]), np.str_('minPts'): array([5], dtype=int32), np.str_('metric'): array(['euclidean'], dtype='&lt;U9'), np.str_('borderPoints'): &lt;rpy2.robjects.vectors.BoolVector object at 0x7f9452e26d10&gt; [10]</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32), np.str_('eps'): array([0.5]), np.str_('minPts'): array([5], dtype=int32), np.str_('metric'): array(['euclidean'], dtype='&lt;U9'), np.str_('borderPoints'): &lt;rpy2.robjects.vectors.BoolVector object at 0x7ffa8c49cad0&gt; [10]</span></span>
 <span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt; R classes: ('logical',)</span></span>
 <span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt; [       1]}</span></span></code></pre></div>
 <p>The resulting bdscan object can be converted into a Python

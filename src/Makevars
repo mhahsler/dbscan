@@ -18,7 +18,6 @@ SOURCES = \
 	mst.cpp \
 	lof.cpp \
 	dbcv.cpp \
-	init.cpp \
 	RcppExports.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)

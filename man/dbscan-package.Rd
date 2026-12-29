@@ -24,7 +24,6 @@ Hahsler M, Piekenbrock M, Doran D (2019). dbscan: Fast Density-Based Clustering 
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/mhahsler/dbscan}
   \item \url{https://michael.hahsler.net/dbscan/}
   \item Report bugs at \url{https://github.com/mhahsler/dbscan/issues}
 }

@@ -4,8 +4,12 @@ template:
   math-rendering: mathjax
 
 articles:
+- title: Introduction
+  desc: >
+    [Package introduction vignette (PDF)](https://cran.r-project.org/web/packages/dbscan/vignettes/dbscan_paper_vignette.pdf)
+  contents: [dbscan]
 - title: Clustering
-  contents: [dbscan, hdbscan, optics, nnclustering]
+  contents: [hdbscan, optics, nnclustering]
 - title: Other topics
   contents: [outlier, knn, tidyverse, articles/python]
 

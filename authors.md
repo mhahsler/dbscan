@@ -16,18 +16,18 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mhahsler/dbscan/blob/dbscan_1.3.2/inst/CITATION)
+[`inst/CITATION`](https://github.com/mhahsler/dbscan/blob/master/inst/CITATION)
 
 Hahsler M, Piekenbrock M (2026). *dbscan: Density-Based Spatial
 Clustering of Applications with Noise (DBSCAN) and Related Algorithms*.
-R package version 1.3.2, <https://github.com/mhahsler/dbscan>.
+R package version 1.3.2, <https://michael.hahsler.net/dbscan/>.
 
     @Manual{,
       title = {dbscan: Density-Based Spatial Clustering of Applications with Noise (DBSCAN) and Related Algorithms},
       author = {Michael Hahsler and Matthew Piekenbrock},
       year = {2026},
       note = {R package version 1.3.2},
-      url = {https://github.com/mhahsler/dbscan},
+      url = {https://michael.hahsler.net/dbscan/},
     }
 
 Hahsler M, Piekenbrock M, Doran D (2019). “dbscan: Fast Density-Based

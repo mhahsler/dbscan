@@ -1,9 +1,15 @@
 # Articles
 
-### Clustering
+### Introduction
+
+[Package introduction vignette
+(PDF)](https://cran.r-project.org/web/packages/dbscan/vignettes/dbscan_paper_vignette.pdf)
 
 - [Getting started with
   dbscan](https://michael.hahsler.net/dbscan/articles/dbscan.md):
+
+### Clustering
+
 - [HDBSCAN: Using Hierarchical
   DBSCAN](https://michael.hahsler.net/dbscan/articles/hdbscan.md):
 - [OPTICS: Ordering Points With

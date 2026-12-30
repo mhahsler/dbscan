@@ -41,8 +41,6 @@ Clustering with R. Journal of Statistical Software, 91(1), 1-30.
 
 Useful links:
 
-- <https://github.com/mhahsler/dbscan>
-
 - <https://michael.hahsler.net/dbscan/>
 
 - Report bugs at <https://github.com/mhahsler/dbscan/issues>

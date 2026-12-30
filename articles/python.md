@@ -28,7 +28,7 @@ from rpy2.robjects import packages
 packname = 'dbscan'
 utils = packages.importr('utils')
 utils.chooseCRANmirror(ind=1) # Select the first mirror
-#> <rpy2.rinterface_lib.sexp.NULLType object at 0x7ffa8c3060d0> [0]
+#> <rpy2.rinterface_lib.sexp.NULLType object at 0x7f6b2bfc8490> [0]
 
 if not packages.isinstalled(packname):
   print("Installing: ", packname)
@@ -73,7 +73,7 @@ print(dict(zip(db.names(), db)))
 #>        2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0,
 #>        2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 0, 0,
 #>        2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0,
-#>        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32), np.str_('eps'): array([0.5]), np.str_('minPts'): array([5], dtype=int32), np.str_('metric'): array(['euclidean'], dtype='<U9'), np.str_('borderPoints'): <rpy2.robjects.vectors.BoolVector object at 0x7ffa8c49cad0> [10]
+#>        2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], dtype=int32), np.str_('eps'): array([0.5]), np.str_('minPts'): array([5], dtype=int32), np.str_('metric'): array(['euclidean'], dtype='<U9'), np.str_('borderPoints'): <rpy2.robjects.vectors.BoolVector object at 0x7f6b1e5d26d0> [10]
 #> R classes: ('logical',)
 #> [       1]}
 ```

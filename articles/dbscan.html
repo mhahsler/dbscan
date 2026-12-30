@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/dbscan_1.3.2/vignettes/dbscan.Rmd" class="external-link"><code>vignettes/dbscan.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/dbscan/blob/master/vignettes/dbscan.Rmd" class="external-link"><code>vignettes/dbscan.Rmd</code></a></small>
       <div class="d-none name"><code>dbscan.Rmd</code></div>
     </div>
 
@@ -86,7 +86,7 @@ be a better choice.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"dbscan"</span><span class="op">)</span></span></code></pre></div>
 <p>Load the package in each R session where you want to use it:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/mhahsler/dbscan" class="external-link">dbscan</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://michael.hahsler.net/dbscan/">dbscan</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="a-first-clustering">A first clustering<a class="anchor" aria-label="anchor" href="#a-first-clustering"></a>
@@ -286,7 +286,7 @@ extracts stable clusters from a density hierarchy:</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">hdb</span>, show_flat <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">hdb</span>, main <span class="op">=</span> <span class="st">"HDBSCAN clustering"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/hdbscan-1.png" class="r-plt" alt="" width="49%"><img src="dbscan_files/figure-html/hdbscan-2.png" class="r-plt" alt="" width="49%"></p>
+<p><img src="dbscan_files/figure-html/hdbscan-1.png" class="r-plt" alt="" width="47%"><img src="dbscan_files/figure-html/hdbscan-2.png" class="r-plt" alt="" width="47%"></p>
 <p>The HDBSCAN result also contains membership strengths, outlier
 scores, and a cluster hierarchy.</p>
 <p>OPTICS creates an ordering whose reachability plot exposes clustering
@@ -299,7 +299,7 @@ rerunning OPTICS.</p>
 <span></span>
 <span><span class="va">opt_cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/optics.html">extractDBSCAN</a></span><span class="op">(</span><span class="va">opt</span>, eps_cl <span class="op">=</span> <span class="fl">0.45</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/hullplot.html">clplot</a></span><span class="op">(</span><span class="va">x</span>, cl <span class="op">=</span> <span class="va">opt_cl</span><span class="op">)</span></span></code></pre></div>
-<p><img src="dbscan_files/figure-html/optics-1.png" class="r-plt" alt="" width="49%"><img src="dbscan_files/figure-html/optics-2.png" class="r-plt" alt="" width="49%"></p>
+<p><img src="dbscan_files/figure-html/optics-1.png" class="r-plt" alt="" width="47%"><img src="dbscan_files/figure-html/optics-2.png" class="r-plt" alt="" width="47%"></p>
 </div>
 <div class="section level2">
 <h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>

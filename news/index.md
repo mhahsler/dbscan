@@ -1,5 +1,10 @@
 # Changelog
 
+## dbscan 1.3.2.9000 (unpublished)
+
+- fix(reachability): use the leaf index instead of parsing its label-
+  [\#104](https://github.com/mhahsler/dbscan/issues/104) (m-mueke)
+
 ## dbscan 1.3.2 (2026-12-26)
 
 CRAN release: 2026-12-28

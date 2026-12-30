@@ -194,10 +194,9 @@ HDBSCAN requires only `minPts` for a basic analysis and extracts stable
 clusters from a density hierarchy:
 
 ```{r hdbscan}
-#| fig-show: hold
-#| out-width: 49%
-#| fig-align: default
-#| layout-ncol: 2
+#| fig.show: hold
+#| out.width: 47%
+#| fig.align: default
 hdb <- hdbscan(x, minPts = 5)
 hdb
 
@@ -214,10 +213,9 @@ clustering can then be extracted at different thresholds without rerunning
 OPTICS.
 
 ```{r optics}
-#| fig-show: hold
-#| out-width: 49%
-#| fig-align: default
-#| layout-ncol: 2
+#| fig.show: hold
+#| out.width: 47%
+#| fig.align: default
 opt <- optics(x, minPts = 5)
 plot(opt)
 

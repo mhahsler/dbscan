@@ -17,7 +17,7 @@ using namespace Rcpp;
 
 // faster implementation of counting point densities from a matrix
 // using a k-d tree
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 IntegerVector dbscan_density_int(
     NumericMatrix data, double eps,
     int type, int bucketSize, int splitRule, int shrinkRule, double approx) {

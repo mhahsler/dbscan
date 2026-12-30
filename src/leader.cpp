@@ -22,7 +22,7 @@ using namespace Rcpp;
 // eps, but only one range query per leader is needed and no neighbor lists
 // are stored.
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List leader_int(NumericMatrix data, double eps, int type, int bucketSize,
     int splitRule, int shrinkRule, double approx) {
 

@@ -59,7 +59,7 @@ void update(
 }
 
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List optics_int(NumericMatrix data, double eps, int minPts,
   int type, int bucketSize, int splitRule, int shrinkRule, double approx, List frNN) {
 
@@ -268,7 +268,7 @@ static List optics_prim_impl(const R_xlen_t n, const NumericVector &coredist,
 }
 
 // Data matrix: Euclidean distances are computed on the fly.
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List optics_prim(const NumericMatrix x, const NumericVector coredist) {
   const R_xlen_t n = x.nrow();
   const R_xlen_t d = x.ncol();
@@ -293,7 +293,7 @@ List optics_prim(const NumericMatrix x, const NumericVector coredist) {
 }
 
 // dist object (lower triangle vector) with n points.
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List optics_prim_dist(const NumericVector x_dist, const R_xlen_t n,
                       const NumericVector coredist) {
   if (n < 1) stop("x needs to contain at least 1 object.");

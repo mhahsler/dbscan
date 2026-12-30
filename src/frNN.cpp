@@ -16,7 +16,7 @@
 
 using namespace Rcpp;
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List frNN_int(NumericMatrix data, double eps, int type,
   int bucketSize, int splitRule, int shrinkRule, double approx) {
 
@@ -80,7 +80,7 @@ List frNN_int(NumericMatrix data, double eps, int type,
   return ret;
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List frNN_query_int(NumericMatrix data, NumericMatrix query, double eps, int type,
   int bucketSize, int splitRule, int shrinkRule, double approx) {
 

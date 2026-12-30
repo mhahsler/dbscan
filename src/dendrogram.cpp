@@ -23,7 +23,7 @@ int which_int(IntegerVector x, int target) {
 }
 
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List reach_to_dendrogram(const Rcpp::List reachability, const NumericVector pl_order) {
 
   // Set up sorted reachability distance
@@ -116,7 +116,7 @@ int DFS(List d, List& rp, int pnode, NumericVector stack) {
   }
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List dendrogram_to_reach(const Rcpp::List x) {
   Rcpp::List rp = List::create(_["order"] = IntegerVector::create(),
                                _["reachdist"] = NumericVector::create());
@@ -127,7 +127,7 @@ List dendrogram_to_reach(const Rcpp::List x) {
   return(res);
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List mst_to_dendrogram(const NumericMatrix mst) {
 
   // Set up sorted vector values

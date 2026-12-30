@@ -18,7 +18,7 @@
 using namespace Rcpp;
 
 // returns knn-dist and the neighborhood size as a matrix
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List lof_kNN(NumericMatrix data, int minPts,
   int type, int bucketSize, int splitRule, int shrinkRule, double approx) {
 

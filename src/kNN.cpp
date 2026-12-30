@@ -70,7 +70,7 @@ List kNN_int(NumericMatrix data, int k,
 }
 
 // returns knn + dist using data and query
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List kNN_query_int(NumericMatrix data, NumericMatrix query, int k,
   int type, int bucketSize, int splitRule, int shrinkRule, double approx) {
 

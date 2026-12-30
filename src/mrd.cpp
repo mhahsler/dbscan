@@ -25,7 +25,7 @@ using namespace Rcpp;
 //
 // Returns:
 // a vector (dist object) in the same order as dm
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 NumericVector mrd(NumericVector dm, NumericVector cd) {
   R_xlen_t n = cd.length();
   if (dm.length() != (n * (n-1) / 2))

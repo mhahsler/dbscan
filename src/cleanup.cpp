@@ -12,7 +12,7 @@
 
 using namespace Rcpp;
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 void ANN_cleanup() {
   annClose();
 }

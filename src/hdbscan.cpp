@@ -28,7 +28,7 @@ using namespace Rcpp;
 // Given a dist vector of "should-link" (1), "should-not-link" (-1), and "don't care" (0)
 // constraints in the form of integers, convert constraints to a more compact adjacency list
 // representation.
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List distToAdjacency(IntegerVector constraints, const int N){
   std::unordered_map<int, std::vector<int> > key_map = std::unordered_map<int, std::vector<int> >();
   for (int i = 0; i < N; ++i){
@@ -46,7 +46,7 @@ List distToAdjacency(IntegerVector constraints, const int N){
 }
 
 // Given an hclust object, convert to a dendrogram object (but much faster).
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List buildDendrogram(List hcl) {
 
   // Extract hclust info
@@ -135,7 +135,7 @@ List buildDendrogram(List hcl) {
 }
 
 // Simple function to iteratively get the sub-children of a nested integer-hierarchy
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 IntegerVector all_children(List hier, int key, bool leaves_only = false){
   IntegerVector res = IntegerVector();
 
@@ -196,7 +196,7 @@ IntegerVector getSalientAssignments(List cl_tree, List cl_hierarchy, std::list<i
 }
 
 // Retrieve node (x, y) positions in a cluster tree
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 NumericMatrix node_xy(List cl_tree, List cl_hierarchy, int cid = 0){
 
   // Initialize
@@ -246,7 +246,7 @@ NumericMatrix node_xy(List cl_tree, List cl_hierarchy, int cid = 0){
 }
 
 // Given a cluster tree, convert to a simplified dendrogram
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List simplifiedTree(List cl_tree) {
 
   // Hierarchical information
@@ -339,7 +339,7 @@ List simplifiedTree(List cl_tree) {
  * 3. order := the point indices of the original data the negative entries in merge refer to
  * Notation: eps is used to arbitrarily refer to the dissimilarity distance used
 */
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List computeStability(const List hcl, const int minPts, bool compute_glosh = false){
   // Extract hclust info
   NumericMatrix merge = hcl["merge"];
@@ -486,7 +486,7 @@ List computeStability(const List hcl, const int minPts, bool compute_glosh = fal
 // Validates a given list of instance-level constraints for symmetry. Since the number of
 // constraints might change dramatically based on the problem, and initial loop is performed
 // to figure out whether it would be faster to check via an adjacencty list or matrix
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List validateConstraintList(List& constraints, int n){
   std::vector< std::string > keys = as< std::vector< std::string > >(constraints.names());
   bool is_valid = true, tmp_valid, use_matrix = false;
@@ -598,7 +598,7 @@ List validateConstraintList(List& constraints, int n){
   return(constraints);
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 double computeVirtualNode(IntegerVector noise, List constraints){
   if (noise.length() == 0) return(0);
   if (Rf_isNull(constraints)) return(0);
@@ -634,7 +634,7 @@ double computeVirtualNode(IntegerVector noise, List constraints){
 // - Unsupervised soln: the 'most stable' clusters following the give linkage criterion
 // - SS soln w/ instance level Constraints: constraint-based w/ unsupervised tiebreaker
 // - SS soln w/ mixed objective function: maximizes J = α JU + (1 − α) JSS
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 NumericVector fosc(List cl_tree, std::string cid, std::list<int>& sc, List cl_hierarchy,
                    bool prune_unstable_leaves=false, // whether to prune -very- unstable subbranches
                    double cluster_selection_epsilon = 0.0, // whether to prune subbranches below a given epsilon
@@ -759,7 +759,7 @@ NumericVector fosc(List cl_tree, std::string cid, std::list<int>& sc, List cl_hi
 // Given a cluster tree object with computed stability precomputed scores from computeStability,
 // extract the 'most stable' or salient flat cluster assignments. The large number of derivable
 // arguments due to fosc being a recursive function
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List extractUnsupervised(List cl_tree, bool prune_unstable = false, double cluster_selection_epsilon = 0.0){
   // Compute Salient Clusters
   std::list<int> sc = std::list<int>();
@@ -773,7 +773,7 @@ List extractUnsupervised(List cl_tree, bool prune_unstable = false, double clust
   return(cl_tree);
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List extractSemiSupervised(List cl_tree, List constraints, float alpha = 0, bool prune_unstable_leaves = false, double cluster_selection_epsilon = 0.0){
   // Rcout << "Starting semisupervised extraction..." << std::endl;
   List root = cl_tree["0"];

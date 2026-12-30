@@ -15,7 +15,6 @@ IntegerVector JP_int(IntegerMatrix nn, unsigned int kt);
 RcppExport SEXP _dbscan_JP_int(SEXP nnSEXP, SEXP ktSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type nn(nnSEXP);
     Rcpp::traits::input_parameter< unsigned int >::type kt(ktSEXP);
     rcpp_result_gen = Rcpp::wrap(JP_int(nn, kt));
@@ -27,7 +26,6 @@ IntegerMatrix SNN_sim_int(IntegerMatrix nn, LogicalVector jp);
 RcppExport SEXP _dbscan_SNN_sim_int(SEXP nnSEXP, SEXP jpSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type nn(nnSEXP);
     Rcpp::traits::input_parameter< LogicalVector >::type jp(jpSEXP);
     rcpp_result_gen = Rcpp::wrap(SNN_sim_int(nn, jp));
@@ -38,7 +36,6 @@ END_RCPP
 void ANN_cleanup();
 RcppExport SEXP _dbscan_ANN_cleanup() {
 BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
     ANN_cleanup();
     return R_NilValue;
 END_RCPP
@@ -48,7 +45,6 @@ IntegerVector comps_kNN(IntegerMatrix nn, bool mutual);
 RcppExport SEXP _dbscan_comps_kNN(SEXP nnSEXP, SEXP mutualSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type nn(nnSEXP);
     Rcpp::traits::input_parameter< bool >::type mutual(mutualSEXP);
     rcpp_result_gen = Rcpp::wrap(comps_kNN(nn, mutual));
@@ -60,7 +56,6 @@ IntegerVector comps_frNN(List nn, bool mutual);
 RcppExport SEXP _dbscan_comps_frNN(SEXP nnSEXP, SEXP mutualSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type nn(nnSEXP);
     Rcpp::traits::input_parameter< bool >::type mutual(mutualSEXP);
     rcpp_result_gen = Rcpp::wrap(comps_frNN(nn, mutual));
@@ -72,7 +67,6 @@ StringVector intToStr(IntegerVector iv);
 RcppExport SEXP _dbscan_intToStr(SEXP ivSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerVector >::type iv(ivSEXP);
     rcpp_result_gen = Rcpp::wrap(intToStr(iv));
     return rcpp_result_gen;
@@ -83,7 +77,6 @@ NumericVector dist_subset(const NumericVector& dist, IntegerVector idx);
 RcppExport SEXP _dbscan_dist_subset(SEXP distSEXP, SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericVector& >::type dist(distSEXP);
     Rcpp::traits::input_parameter< IntegerVector >::type idx(idxSEXP);
     rcpp_result_gen = Rcpp::wrap(dist_subset(dist, idx));
@@ -95,7 +88,6 @@ Rcpp::LogicalVector XOR(Rcpp::LogicalVector lhs, Rcpp::LogicalVector rhs);
 RcppExport SEXP _dbscan_XOR(SEXP lhsSEXP, SEXP rhsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Rcpp::LogicalVector >::type lhs(lhsSEXP);
     Rcpp::traits::input_parameter< Rcpp::LogicalVector >::type rhs(rhsSEXP);
     rcpp_result_gen = Rcpp::wrap(XOR(lhs, rhs));
@@ -107,7 +99,6 @@ NumericMatrix dspc(const List& cl_idx, const List& internal_nodes, const Integer
 RcppExport SEXP _dbscan_dspc(SEXP cl_idxSEXP, SEXP internal_nodesSEXP, SEXP all_cl_idsSEXP, SEXP mrd_distSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const List& >::type cl_idx(cl_idxSEXP);
     Rcpp::traits::input_parameter< const List& >::type internal_nodes(internal_nodesSEXP);
     Rcpp::traits::input_parameter< const IntegerVector& >::type all_cl_ids(all_cl_idsSEXP);
@@ -121,7 +112,6 @@ IntegerVector dbscan_int(NumericMatrix data, double eps, int minPts, NumericVect
 RcppExport SEXP _dbscan_dbscan_int(SEXP dataSEXP, SEXP epsSEXP, SEXP minPtsSEXP, SEXP weightsSEXP, SEXP borderPointsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP, SEXP frNNSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
     Rcpp::traits::input_parameter< int >::type minPts(minPtsSEXP);
@@ -142,7 +132,6 @@ List reach_to_dendrogram(const Rcpp::List reachability, const NumericVector pl_o
 RcppExport SEXP _dbscan_reach_to_dendrogram(SEXP reachabilitySEXP, SEXP pl_orderSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const Rcpp::List >::type reachability(reachabilitySEXP);
     Rcpp::traits::input_parameter< const NumericVector >::type pl_order(pl_orderSEXP);
     rcpp_result_gen = Rcpp::wrap(reach_to_dendrogram(reachability, pl_order));
@@ -154,7 +143,6 @@ List dendrogram_to_reach(const Rcpp::List x);
 RcppExport SEXP _dbscan_dendrogram_to_reach(SEXP xSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const Rcpp::List >::type x(xSEXP);
     rcpp_result_gen = Rcpp::wrap(dendrogram_to_reach(x));
     return rcpp_result_gen;
@@ -165,7 +153,6 @@ List mst_to_dendrogram(const NumericMatrix mst);
 RcppExport SEXP _dbscan_mst_to_dendrogram(SEXP mstSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericMatrix >::type mst(mstSEXP);
     rcpp_result_gen = Rcpp::wrap(mst_to_dendrogram(mst));
     return rcpp_result_gen;
@@ -176,7 +163,6 @@ IntegerVector dbscan_density_int(NumericMatrix data, double eps, int type, int b
 RcppExport SEXP _dbscan_dbscan_density_int(SEXP dataSEXP, SEXP epsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
     Rcpp::traits::input_parameter< int >::type type(typeSEXP);
@@ -193,7 +179,6 @@ List frNN_int(NumericMatrix data, double eps, int type, int bucketSize, int spli
 RcppExport SEXP _dbscan_frNN_int(SEXP dataSEXP, SEXP epsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
     Rcpp::traits::input_parameter< int >::type type(typeSEXP);
@@ -210,7 +195,6 @@ List frNN_query_int(NumericMatrix data, NumericMatrix query, double eps, int typ
 RcppExport SEXP _dbscan_frNN_query_int(SEXP dataSEXP, SEXP querySEXP, SEXP epsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< NumericMatrix >::type query(querySEXP);
     Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
@@ -228,7 +212,6 @@ List distToAdjacency(IntegerVector constraints, const int N);
 RcppExport SEXP _dbscan_distToAdjacency(SEXP constraintsSEXP, SEXP NSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerVector >::type constraints(constraintsSEXP);
     Rcpp::traits::input_parameter< const int >::type N(NSEXP);
     rcpp_result_gen = Rcpp::wrap(distToAdjacency(constraints, N));
@@ -240,7 +223,6 @@ List buildDendrogram(List hcl);
 RcppExport SEXP _dbscan_buildDendrogram(SEXP hclSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type hcl(hclSEXP);
     rcpp_result_gen = Rcpp::wrap(buildDendrogram(hcl));
     return rcpp_result_gen;
@@ -251,7 +233,6 @@ IntegerVector all_children(List hier, int key, bool leaves_only);
 RcppExport SEXP _dbscan_all_children(SEXP hierSEXP, SEXP keySEXP, SEXP leaves_onlySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type hier(hierSEXP);
     Rcpp::traits::input_parameter< int >::type key(keySEXP);
     Rcpp::traits::input_parameter< bool >::type leaves_only(leaves_onlySEXP);
@@ -264,7 +245,6 @@ NumericMatrix node_xy(List cl_tree, List cl_hierarchy, int cid);
 RcppExport SEXP _dbscan_node_xy(SEXP cl_treeSEXP, SEXP cl_hierarchySEXP, SEXP cidSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type cl_tree(cl_treeSEXP);
     Rcpp::traits::input_parameter< List >::type cl_hierarchy(cl_hierarchySEXP);
     Rcpp::traits::input_parameter< int >::type cid(cidSEXP);
@@ -277,7 +257,6 @@ List simplifiedTree(List cl_tree);
 RcppExport SEXP _dbscan_simplifiedTree(SEXP cl_treeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type cl_tree(cl_treeSEXP);
     rcpp_result_gen = Rcpp::wrap(simplifiedTree(cl_tree));
     return rcpp_result_gen;
@@ -288,7 +267,6 @@ List computeStability(const List hcl, const int minPts, bool compute_glosh);
 RcppExport SEXP _dbscan_computeStability(SEXP hclSEXP, SEXP minPtsSEXP, SEXP compute_gloshSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const List >::type hcl(hclSEXP);
     Rcpp::traits::input_parameter< const int >::type minPts(minPtsSEXP);
     Rcpp::traits::input_parameter< bool >::type compute_glosh(compute_gloshSEXP);
@@ -301,7 +279,6 @@ List validateConstraintList(List& constraints, int n);
 RcppExport SEXP _dbscan_validateConstraintList(SEXP constraintsSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List& >::type constraints(constraintsSEXP);
     Rcpp::traits::input_parameter< int >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(validateConstraintList(constraints, n));
@@ -313,7 +290,6 @@ double computeVirtualNode(IntegerVector noise, List constraints);
 RcppExport SEXP _dbscan_computeVirtualNode(SEXP noiseSEXP, SEXP constraintsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerVector >::type noise(noiseSEXP);
     Rcpp::traits::input_parameter< List >::type constraints(constraintsSEXP);
     rcpp_result_gen = Rcpp::wrap(computeVirtualNode(noise, constraints));
@@ -325,7 +301,6 @@ NumericVector fosc(List cl_tree, std::string cid, std::list<int>& sc, List cl_hi
 RcppExport SEXP _dbscan_fosc(SEXP cl_treeSEXP, SEXP cidSEXP, SEXP scSEXP, SEXP cl_hierarchySEXP, SEXP prune_unstable_leavesSEXP, SEXP cluster_selection_epsilonSEXP, SEXP alphaSEXP, SEXP useVirtualSEXP, SEXP n_constraintsSEXP, SEXP constraintsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type cl_tree(cl_treeSEXP);
     Rcpp::traits::input_parameter< std::string >::type cid(cidSEXP);
     Rcpp::traits::input_parameter< std::list<int>& >::type sc(scSEXP);
@@ -345,7 +320,6 @@ List extractUnsupervised(List cl_tree, bool prune_unstable, double cluster_selec
 RcppExport SEXP _dbscan_extractUnsupervised(SEXP cl_treeSEXP, SEXP prune_unstableSEXP, SEXP cluster_selection_epsilonSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type cl_tree(cl_treeSEXP);
     Rcpp::traits::input_parameter< bool >::type prune_unstable(prune_unstableSEXP);
     Rcpp::traits::input_parameter< double >::type cluster_selection_epsilon(cluster_selection_epsilonSEXP);
@@ -358,7 +332,6 @@ List extractSemiSupervised(List cl_tree, List constraints, float alpha, bool pru
 RcppExport SEXP _dbscan_extractSemiSupervised(SEXP cl_treeSEXP, SEXP constraintsSEXP, SEXP alphaSEXP, SEXP prune_unstable_leavesSEXP, SEXP cluster_selection_epsilonSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< List >::type cl_tree(cl_treeSEXP);
     Rcpp::traits::input_parameter< List >::type constraints(constraintsSEXP);
     Rcpp::traits::input_parameter< float >::type alpha(alphaSEXP);
@@ -373,7 +346,6 @@ List kNN_query_int(NumericMatrix data, NumericMatrix query, int k, int type, int
 RcppExport SEXP _dbscan_kNN_query_int(SEXP dataSEXP, SEXP querySEXP, SEXP kSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< NumericMatrix >::type query(querySEXP);
     Rcpp::traits::input_parameter< int >::type k(kSEXP);
@@ -391,7 +363,6 @@ List kNN_int(NumericMatrix data, int k, int type, int bucketSize, int splitRule,
 RcppExport SEXP _dbscan_kNN_int(SEXP dataSEXP, SEXP kSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< int >::type k(kSEXP);
     Rcpp::traits::input_parameter< int >::type type(typeSEXP);
@@ -408,7 +379,6 @@ List leader_int(NumericMatrix data, double eps, int type, int bucketSize, int sp
 RcppExport SEXP _dbscan_leader_int(SEXP dataSEXP, SEXP epsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
     Rcpp::traits::input_parameter< int >::type type(typeSEXP);
@@ -425,7 +395,6 @@ List lof_kNN(NumericMatrix data, int minPts, int type, int bucketSize, int split
 RcppExport SEXP _dbscan_lof_kNN(SEXP dataSEXP, SEXP minPtsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< int >::type minPts(minPtsSEXP);
     Rcpp::traits::input_parameter< int >::type type(typeSEXP);
@@ -442,7 +411,6 @@ NumericVector mrd(NumericVector dm, NumericVector cd);
 RcppExport SEXP _dbscan_mrd(SEXP dmSEXP, SEXP cdSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type dm(dmSEXP);
     Rcpp::traits::input_parameter< NumericVector >::type cd(cdSEXP);
     rcpp_result_gen = Rcpp::wrap(mrd(dm, cd));
@@ -454,7 +422,6 @@ NumericVector lt_pos_cpp(const double n, const IntegerVector i, const IntegerVec
 RcppExport SEXP _dbscan_lt_pos_cpp(SEXP nSEXP, SEXP iSEXP, SEXP jSEXP, SEXP one_basedSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const double >::type n(nSEXP);
     Rcpp::traits::input_parameter< const IntegerVector >::type i(iSEXP);
     Rcpp::traits::input_parameter< const IntegerVector >::type j(jSEXP);
@@ -468,7 +435,6 @@ Rcpp::NumericMatrix mst_dist_cpp(const NumericVector x_dist, const R_xlen_t n);
 RcppExport SEXP _dbscan_mst_dist_cpp(SEXP x_distSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericVector >::type x_dist(x_distSEXP);
     Rcpp::traits::input_parameter< const R_xlen_t >::type n(nSEXP);
     rcpp_result_gen = Rcpp::wrap(mst_dist_cpp(x_dist, n));
@@ -480,7 +446,6 @@ Rcpp::NumericMatrix mst_matrix_cpp(const NumericMatrix x);
 RcppExport SEXP _dbscan_mst_matrix_cpp(SEXP xSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericMatrix >::type x(xSEXP);
     rcpp_result_gen = Rcpp::wrap(mst_matrix_cpp(x));
     return rcpp_result_gen;
@@ -491,7 +456,6 @@ Rcpp::NumericMatrix mst_mrd(const NumericMatrix x, const NumericVector coredist)
 RcppExport SEXP _dbscan_mst_mrd(SEXP xSEXP, SEXP coredistSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericMatrix >::type x(xSEXP);
     Rcpp::traits::input_parameter< const NumericVector >::type coredist(coredistSEXP);
     rcpp_result_gen = Rcpp::wrap(mst_mrd(x, coredist));
@@ -503,7 +467,6 @@ List hclustMergeOrder(NumericMatrix mst, IntegerVector o);
 RcppExport SEXP _dbscan_hclustMergeOrder(SEXP mstSEXP, SEXP oSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type mst(mstSEXP);
     Rcpp::traits::input_parameter< IntegerVector >::type o(oSEXP);
     rcpp_result_gen = Rcpp::wrap(hclustMergeOrder(mst, o));
@@ -515,7 +478,6 @@ List optics_int(NumericMatrix data, double eps, int minPts, int type, int bucket
 RcppExport SEXP _dbscan_optics_int(SEXP dataSEXP, SEXP epsSEXP, SEXP minPtsSEXP, SEXP typeSEXP, SEXP bucketSizeSEXP, SEXP splitRuleSEXP, SEXP shrinkRuleSEXP, SEXP approxSEXP, SEXP frNNSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
     Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
     Rcpp::traits::input_parameter< int >::type minPts(minPtsSEXP);
@@ -534,7 +496,6 @@ List optics_prim(const NumericMatrix x, const NumericVector coredist);
 RcppExport SEXP _dbscan_optics_prim(SEXP xSEXP, SEXP coredistSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericMatrix >::type x(xSEXP);
     Rcpp::traits::input_parameter< const NumericVector >::type coredist(coredistSEXP);
     rcpp_result_gen = Rcpp::wrap(optics_prim(x, coredist));
@@ -546,7 +507,6 @@ List optics_prim_dist(const NumericVector x_dist, const R_xlen_t n, const Numeri
 RcppExport SEXP _dbscan_optics_prim_dist(SEXP x_distSEXP, SEXP nSEXP, SEXP coredistSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericVector >::type x_dist(x_distSEXP);
     Rcpp::traits::input_parameter< const R_xlen_t >::type n(nSEXP);
     Rcpp::traits::input_parameter< const NumericVector >::type coredist(coredistSEXP);
@@ -559,7 +519,6 @@ IntegerVector lowerTri(IntegerMatrix m);
 RcppExport SEXP _dbscan_lowerTri(SEXP mSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type m(mSEXP);
     rcpp_result_gen = Rcpp::wrap(lowerTri(m));
     return rcpp_result_gen;

@@ -33,7 +33,7 @@
 
 // Position in a dist object (lower triangle vector) of the pair (i, j) with n objects.
 // Used to test the LT_POS0/LT_POS1 macros for long dist objects.
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 NumericVector lt_pos_cpp(const double n, const IntegerVector i, const IntegerVector j,
                          const bool one_based) {
   if (i.length() != j.length()) stop("i and j need to have the same length.");
@@ -46,7 +46,7 @@ NumericVector lt_pos_cpp(const double n, const IntegerVector i, const IntegerVec
 
 // Prim's Algorithm
 // this implementation for dense dist objects avoids the use of a min-heap.
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Rcpp::NumericMatrix mst_dist_cpp(const NumericVector x_dist, const R_xlen_t n) {
   if (n < 1)
     stop("x needs to contain at least 1 object.");
@@ -114,7 +114,7 @@ Rcpp::NumericMatrix mst_dist_cpp(const NumericVector x_dist, const R_xlen_t n) {
 // Same tie-breaking as mst_dist_cpp(): the lowest index wins.
 // Returns the MST as a matrix with columns from, to, weight; the attribute
 // "order" contains the order in which the objects were added (1-based).
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Rcpp::NumericMatrix mst_matrix_cpp(const NumericMatrix x) {
   const R_xlen_t n = x.nrow();
   if (n < 2)
@@ -179,7 +179,7 @@ Rcpp::NumericMatrix mst_matrix_cpp(const NumericMatrix x) {
 // * coredist: core distances (length n)
 //
 // Returns: the MST as a matrix with columns from, to, weight (as in mst_dist_cpp()).
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Rcpp::NumericMatrix mst_mrd(const NumericMatrix x, const NumericVector coredist) {
   const R_xlen_t n = x.nrow();
   const R_xlen_t d = x.ncol();
@@ -296,7 +296,7 @@ IntegerVector extractOrder(const IntegerMatrix& merge){
   return order;
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 List hclustMergeOrder(NumericMatrix mst, IntegerVector o){
   int npoints = mst.nrow() + 1;
   NumericVector dist = mst(_, 2);

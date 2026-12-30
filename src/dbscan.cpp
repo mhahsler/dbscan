@@ -21,7 +21,7 @@ using namespace Rcpp;
 // or
 // * empty data and a frNN id list (including selfmatches and using C numbering)
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 IntegerVector dbscan_int(
     NumericMatrix data, double eps, int minPts, NumericVector weights,
     int borderPoints, int type, int bucketSize, int splitRule, int shrinkRule, double approx,

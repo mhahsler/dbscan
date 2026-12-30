@@ -25,7 +25,7 @@ bool contains(const T& container, const C& key) {
 }
 
 // extract the lower triangle from a matrix
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 IntegerVector lowerTri(IntegerMatrix m);
 
 // internal c (combine) for Rcpp vectors

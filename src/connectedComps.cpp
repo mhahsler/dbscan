@@ -13,7 +13,7 @@ using namespace Rcpp;
 
 // Find connected components in kNN and frNN objects.
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 IntegerVector comps_kNN(IntegerMatrix nn, bool mutual) {
   R_xlen_t n = nn.nrow();
 
@@ -65,7 +65,7 @@ IntegerVector comps_kNN(IntegerMatrix nn, bool mutual) {
   return wrap(label);
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 IntegerVector comps_frNN(List nn, bool mutual) {
   R_xlen_t n = nn.length();
 

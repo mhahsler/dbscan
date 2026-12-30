@@ -21,7 +21,7 @@
 using namespace Rcpp;
 // [[Rcpp::plugins(cpp11)]]
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 StringVector intToStr(IntegerVector iv){
   StringVector res = StringVector(iv.length());
   int ci = 0;
@@ -61,7 +61,7 @@ NumericVector dist_subset_arma(const NumericVector& dist, IntegerVector idx){
 
 // Provides a fast of extracting subsets of a dist object. Expects as input the full dist
 // object to subset 'dist', and a (1-based!) integer vector 'idx' of the points to keep in the subset
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 NumericVector dist_subset(const NumericVector& dist, IntegerVector idx){
   const R_xlen_t n = as<int>(dist.attr("Size"));
   const R_xlen_t cl_n = idx.length();
@@ -204,7 +204,7 @@ ANNdist inv_density(ANNdist cdist){
 
 
 // RCPP does not provide xor!
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 Rcpp::LogicalVector XOR(Rcpp::LogicalVector lhs, Rcpp::LogicalVector rhs) {
   R_xlen_t i = 0, n = lhs.size();
   Rcpp::LogicalVector result(n);
@@ -212,7 +212,7 @@ Rcpp::LogicalVector XOR(Rcpp::LogicalVector lhs, Rcpp::LogicalVector rhs) {
   return result;
 }
 
-// [[Rcpp::export]]
+// [[Rcpp::export(rng = false)]]
 NumericMatrix dspc(const List& cl_idx, const List& internal_nodes, const IntegerVector& all_cl_ids, const NumericVector& mrd_dist) {
 
   // Setup variables

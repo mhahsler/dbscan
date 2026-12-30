@@ -14,16 +14,6 @@
 
 using namespace Rcpp;
 
-// Ditto with atoi!
-int fast_atoi( const char * str )
-{
-  int val = 0;
-  while( *str ) {
-    val = val*10 + (*str++ - '0');
-  }
-  return val;
-}
-
 int which_int(IntegerVector x, int target) {
   int size = (int) x.size();
   for (int i = 0; i < size; ++i) {
@@ -94,8 +84,8 @@ List reach_to_dendrogram(const Rcpp::List reachability, const NumericVector pl_o
 
 int DFS(List d, List& rp, int pnode, NumericVector stack) {
   if (d.hasAttribute("leaf")) { // If at a leaf node, compare to previous node
-    std::string leaf_label = as<std::string>( d.attr("label") );
-    rp[leaf_label] = stack; // Record the ancestors reachability values
+    const int leaf_id = as<int>(d[0]);
+    rp[std::to_string(leaf_id)] = stack; // Record the ancestors reachability values
     std::string pnode_label = std::to_string(pnode);
     double new_reach = 0.0f;
     if(!rp.containsElementNamed(pnode_label.c_str())) { // 1st time seeing this point
@@ -107,11 +97,10 @@ int DFS(List d, List& rp, int pnode, NumericVector stack) {
     NumericVector reachdist = rp["reachdist"];
     IntegerVector order = rp["order"];
     reachdist.push_back(new_reach);
-    int res = fast_atoi(leaf_label.c_str());
-    order.push_back(res);
+    order.push_back(leaf_id);
     rp["order"] = order;
     rp["reachdist"] = reachdist;
-    return(res);
+    return(leaf_id);
   } else {
     double cheight = d.attr("height");
     stack.push_back(cheight);

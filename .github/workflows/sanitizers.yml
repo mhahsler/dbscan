@@ -5,7 +5,7 @@ name: Sanitizers
 
 on:
   push:
-    branches: ["master"]
+    branches: [master, devel]
     paths:
       - "src/**"
       - "R/**"
